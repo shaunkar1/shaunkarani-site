@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
 <style>html.kl-intro-pending body{visibility:hidden}</style><script>(function(){try{var q=new URLSearchParams(location.search),v=q.get('intro'),f=/^[abcd]$/.test(v||'');if(!f)v=localStorage.getItem('kl-intro-variant')||'a';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('nointro')&&!q.has('introAt')&&(f||!location.hash)){var d=document.documentElement;d.classList.add('kl-intro-pending');d.style.background={a:'#1b2a41',b:'#ecdcb9',c:'#1f5d63',d:'#0b0b0b'}[v]||'#1b2a41';window.__klUnhide=function(){d.classList.remove('kl-intro-pending');d.style.background=''};setTimeout(window.__klUnhide,4000)}}catch(e){}})()</script><script src="assets/intro-loader.js?v=4"></script></head>
 <body>
-<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="campus.html">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
 <main>
 <div class="top">
  <div class="herocol">
@@ -20,9 +20,12 @@
  </div>
  <div class="wallcol">
   <div id="wallview">
+   <div id="wallhead">
    <p class="lab k" style="margin:0 0 6px">The poster wall</p>
    <h2>Seven destinations, <i>one fare.</i></h2>
    <p>Every place Shaun has worked or studied, printed as a travel poster. Pick a poster, or a station on the map, and the line takes you there.</p>
+   </div>
+   <script>if(new URLSearchParams(location.search).get("head")=="off")document.getElementById("wallhead").hidden=true</script>
    <div class="wall" id="wall"></div>
   </div>
   <div id="detail" hidden></div>
