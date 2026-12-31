@@ -223,18 +223,18 @@ var BUL={'private-equity':['Built partnerships with private equity firms.','Led 
  'career-development':['Hosted over 200 coffee chats for first- and second-year students, teaching them about internships, LinkedIn and networking.','Ran workshops on resumes, networking, and breaking into tech and finance.'],
  'bse-interactors':[TBD],'outdoor-action':[TBD],'tower-club':['Built and maintain the club\u2019s website and member tools.'],
  'daily-princetonian':[TBD],'u-store':[TBD],
- 'league-of-presidents':[TBD,TBD],'math-bulletin':[TBD,TBD],'senate':[TBD,TBD],
+ 'league-of-presidents':['Directed the school\u2019s 120 clubs and organizations, overseeing new club charters, elections and funding requests.','Ran the biannual club fair and new student orientation fairs, drawing over 2,000 attendees.'],'math-bulletin':[TBD,TBD],'senate':[TBD,TBD],
  'cybersecurity-club':['Founded the school\u2019s largest programming club, with 50+ members.','Designed and taught sessions on cryptography and social engineering.','Top 5% of 50,000 in the CyberStart competition.'],
  'advisory-board':[TBD],'big-sibs':[TBD],'national-honor-society':[TBD],
  'congressional-debate':['3\u00d7 national and 6\u00d7 regional finalist.','2\u00d7 Tournament of Champions qualifier.'],'research-program':[TBD]};
 
-var TOP={princeton:['claude-builder-club','hackprinceton','business-today','career-development'],'bronx-science':['senate','congressional-debate','cybersecurity-club','league-of-presidents']},ROLEFIX={'claude-builder-club':'President'};
+var TOP={princeton:['claude-builder-club','hackprinceton','business-today','career-development'],'bronx-science':['congressional-debate','cybersecurity-club','league-of-presidents']},ROLEFIX={'claude-builder-club':'President'};
 var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
  'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
  'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};
 window.campusStart=function(){
  var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
- var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS]],P=ROLES.concat(HS),n=P.length;
+ var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS.filter(function(p){return p.id!='senate'})]],P=ROLES.concat(HS),n=P.length;
  COLS.forEach(function(c){c[2].forEach(function(p){p.sch=c[1];p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}})});
  [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site. The posters are generic scenes, not the organizations\u2019 own artwork.'});
  $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2><div class="cgrid'+(TEXTMODE?' tx':'')+'">'+(TEXTMODE?(function(){var T=TOP[c[0]]||[],L=c[2],top=T.map(function(id){return L.filter(function(p){return p.id==id})[0]}).filter(Boolean),rest=L.filter(function(p){return T.indexOf(p.id)<0});
