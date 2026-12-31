@@ -228,7 +228,7 @@ var BUL={'private-equity':['Built partnerships with private equity firms.','Led 
  'advisory-board':[TBD],'big-sibs':[TBD],'national-honor-society':[TBD],
  'congressional-debate':['3\u00d7 national and 6\u00d7 regional finalist.','2\u00d7 Tournament of Champions qualifier.'],'research-program':[TBD]};
 
-var TOP={princeton:['claude-builder-club','hackprinceton','business-today'],'bronx-science':['cybersecurity-club','congressional-debate','math-bulletin']},ROLEFIX={'claude-builder-club':'President and Founder'};
+var TOP={princeton:['claude-builder-club','hackprinceton','business-today','career-development'],'bronx-science':['senate','congressional-debate','cybersecurity-club','league-of-presidents']},ROLEFIX={'claude-builder-club':'President and Founder'};
 var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
  'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
  'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};
