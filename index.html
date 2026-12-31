@@ -10,6 +10,11 @@
 .go3 a:hover{background:var(--red);transform:translate(-2px,-2px)}
 @media(max-width:700px){.go3{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 12px}}
 @media(prefers-reduced-motion:reduce){.go3 a{transition:none}.go3 a:hover{transform:none}}</style>
+<style>/* The Line: posters and map are display only */
+#wall .po,#m,#m *{cursor:default!important}#wall .po{pointer-events:none}#m svg *{pointer-events:none}</style>
+<script>if(location.hash&&location.hash!='#campus')history.replaceState(null,'',location.pathname+location.search);addEventListener('hashchange',function(e){e.stopImmediatePropagation()},true);
+['click','keydown','pointerdown'].forEach(function(t){document.addEventListener(t,function(e){var el=e.target&&e.target.closest&&e.target.closest('#wall .po,#m');if(!el)return;if(t=='keydown'&&e.key!='Enter'&&e.key!=' ')return;e.stopImmediatePropagation();if(t!='pointerdown')e.preventDefault()},true)});
+document.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){document.querySelectorAll('#wall .po,#m [tabindex]').forEach(function(b){b.tabIndex=-1;b.setAttribute('aria-disabled','true')})}).observe(document.body,{childList:true,subtree:true})});</script>
 </head>
 <body>
 <nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
