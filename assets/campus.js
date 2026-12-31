@@ -219,10 +219,10 @@ window.campusStart=function(){
  COLS.forEach(function(c){c[2].forEach(function(p){p.sch=c[1];p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}})});
  [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site. The posters are generic scenes, not the organizations\u2019 own artwork.'});
  $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2><div class="cgrid">'+c[2].map(function(p){
-   return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span></button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p><p>'+esc(p.about)+'</p>'+(p.mine?'<p class="mine"><b>What I did</b>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</div></section>'}).join('<div class="cbar" aria-hidden="true"></div>');
+   return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span></button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p>'+(p.mine?'<p>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</div></section>'}).join('<div class="cbar" aria-hidden="true"></div>');
  function openP(id){var i=P.map(function(p){return p.id}).indexOf(id);if(i<0)return;var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];
   KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">'+esc(p.sch)+'</p><h2>'+esc(p.org)+'</h2><p class="tagline">'+esc(p.role)+'</p>'+
-   '<p class="lead">'+esc(p.about)+'</p>'+(p.mine?'<p class="csec">What I did</p><p class="lead">'+esc(p.mine)+'</p>':'')+
+   (p.mine?'<p class="lead">'+esc(p.mine)+'</p>':'')+
    '<p class="terms">The small print: the picture is a generic scene, not the organization\u2019s own artwork, and this site is not affiliated with the organization.</p>'+
    '<div class="pn"><button data-go="'+pv.id+'">&larr; '+esc(pv.short)+'</button><button data-go="'+nx.id+'">'+esc(nx.short)+' &rarr;</button></div></div></div>','Poster: '+p.org,'#'+p.id,{prev:function(){openP(pv.id)},next:function(){openP(nx.id)},go:openP})}
  $$('#ccols [data-id]').forEach(function(b){b.addEventListener('click',function(){openP(b.dataset.id)})});
