@@ -25,10 +25,10 @@ var ROLES=[
   s+='<path d="M0,214Q80,190 160,206T300,196V272H0Z" fill="#6b9a6a"/>';
   [[34,52],[82,84],[130,118],[178,156],[226,196]].forEach(function(c,i){var x=c[0],h=c[1],f=i%2?N:T;s+=R(x,272-h,40,h,f)+R(x-3,268-h,46,6,i%2?T:N)+grid(x+8,286-h,2,Math.floor((h-18)/17),9,9,6,8,i%2?Y:C)});
   s+=line('M20,196L62,170L106,180L154,116L198,128L257.3,68.9',Rd,5.5,' stroke-linejoin="round" stroke-linecap="round"')+poly('268,52 264.9,73.7 249.7,64.1',Rd);return s}}},
-{id:'claude-builder-club',g:0,org:'Claude Builder Club @ Princeton',short:'Claude Builder Club',role:'Founder and President',
+{id:'claude-builder-club',g:0,org:'Claude Builder Club @ Princeton',short:'Claude Builder Club',role:'President',
  about:'Claude Builder Clubs are student-led clubs for AI builders, set up on campus in collaboration with Anthropic. The students who lead them organize workshops, hackathons and demo nights.',
  mine:'',
- d:{verb:'Build something at the',lines:['Claude','Builder Club'],sub:'Founder and President',bg:'#f2c9a0',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Y='#e9b44c',Rd='#c8452c',s='';
+ d:{verb:'Build something at the',lines:['Claude','Builder Club'],sub:'President',bg:'#f2c9a0',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Y='#e9b44c',Rd='#c8452c',s='';
   s+=circ(150,116,98,'#f6dc9a')+star(52,52,11,C)+star(96,30,7,C);
   s+=R(239,0,2.5,50,N)+line('M240,50v6a6,6 0 1 1 -6,6',N,2.5)+R(222,64,36,28,Rd)+R(222,64,36,5,N);
   s+=R(16,172,42,42,T)+R(22,136,34,36,Y)+R(20,106,28,30,Rd)+R(236,176,44,38,Y)+R(242,146,34,30,T);
@@ -228,7 +228,7 @@ var BUL={'private-equity':['Built partnerships with private equity firms.','Led 
  'advisory-board':[TBD],'big-sibs':[TBD],'national-honor-society':[TBD],
  'congressional-debate':['3\u00d7 national and 6\u00d7 regional finalist.','2\u00d7 Tournament of Champions qualifier.'],'research-program':[TBD]};
 
-var TOP={princeton:['claude-builder-club','hackprinceton','business-today','career-development'],'bronx-science':['senate','congressional-debate','cybersecurity-club','league-of-presidents']},ROLEFIX={'claude-builder-club':'President and Founder'};
+var TOP={princeton:['claude-builder-club','hackprinceton','business-today','career-development'],'bronx-science':['senate','congressional-debate','cybersecurity-club','league-of-presidents']},ROLEFIX={'claude-builder-club':'President'};
 var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
  'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
  'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};

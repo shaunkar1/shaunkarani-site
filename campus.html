@@ -20,7 +20,7 @@
 <script>
 (function(L){var i=0;function load(k){if(i>=L.length)return campusStart();var s=document.createElement('script');s.src=L[i]+(k?(L[i].indexOf('?')<0?'?':'&')+'r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<(/chero/.test(L[i])?1:5))setTimeout(function(){load(k+1)},200);else{i++;load(0)}};document.head.appendChild(s)}load(0)})
-(['assets/poster.js?v=7','assets/campus.js?v=17']);
+(['assets/poster.js?v=7','assets/campus.js?v=18']);
 </script>
 <script src="assets/palette.js?v=3" defer></script>
 </body></html>
