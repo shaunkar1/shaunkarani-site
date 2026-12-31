@@ -18,8 +18,7 @@ function apply(n){if(n=='classic')root.removeAttribute('data-palette');else root
 /* apply as early as this script runs */
 var q=null;try{q=new URLSearchParams(location.search).get('palette')}catch(e){}
 if(q)q=q.toLowerCase();
-var cur=ok(q)?q:ok(get())?get():'seaside';
-if(ok(q))put(q);
+var cur='seaside';
 apply(cur);
 
 function build(){
@@ -42,5 +41,5 @@ function build(){
  addEventListener('storage',function(e){if(e.key==KEY&&ok(e.newValue))choose(e.newValue)});
  if(/[?&]palettes?=open\b/.test(location.search)||/[?&]picker=open\b/.test(location.search))open(true,false);
 }
-if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+/* picker removed: Seaside is the site's palette */
 })();
