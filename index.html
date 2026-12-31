@@ -56,12 +56,12 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus Loop<small>Ten stops at Princeton</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav></div></div>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus<small>Princeton and Bronx Science</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
- var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','Ten stops on the Campus Loop: what he has run and joined at Princeton.','var(--tag3)']];
- $('#ltags').innerHTML=TAGS.map(function(t){var LK={Projects:['projects.html','Take the branch line'],Campus:['campus.html','Ride the Campus Loop']},prj=LK[t[0]],in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?prj[1]:'Open the tag')+' &rarr;</em>';
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','What he has run and joined at Princeton and at Bronx Science.','var(--tag3)']];
+ $('#ltags').innerHTML=TAGS.map(function(t){var LK={Projects:['projects.html','Take the branch line'],Campus:['campus.html','See the campus page']},prj=LK[t[0]],in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?prj[1]:'Open the tag')+' &rarr;</em>';
   return '<div class="ltagw">'+(prj?'<a class="ltag" href="'+prj[0]+'" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
  $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
  function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];if(!t)return;if(cur)back(1);

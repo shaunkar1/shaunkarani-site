@@ -130,7 +130,48 @@ var ROLES=[
   s+=R(132,160,36,90,N)+R(137,166,26,48,'#8fc2b4')+R(137,220,26,24,T)+circ(162,217,2.2,C);
   s+=R(0,250,300,22,'#e9d7ad')+R(0,250,300,3,N);return s}}}
 ];
-var GROUPS=['Founded','Conferences and hackathons','Advising and leading','Club, paper and store'];
+/* ---------- Bronx Science: five posters. Facts are from Shaun's own profile; pictures are generic scenes. ---------- */
+var HS=[
+{id:'math-bulletin',org:'Math Bulletin',short:'Math Bulletin',role:'Editor-in-Chief',
+ about:'The student math publication at Bronx Science.',mine:'',
+ d:{verb:'Bronx Science',lines:['Math','Bulletin'],sub:'Editor-in-Chief',bg:'#f1c453',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',s='';
+  s+=circ(236,58,34,C)+R(40,44,170,200,C)+R(40,44,170,200,'none',' stroke="'+N+'" stroke-width="4"')+R(40,44,170,30,N);
+  for(var i=1;i<7;i++)s+=R(52+i*22,84,1.5,150,'#d9c9a0')+R(52,84+i*22,146,1.5,'#d9c9a0');
+  s+=R(52,84,3,150,N)+R(52,231,146,3,N)+line('M58,222Q118,60 192,96',Rd,5,' stroke-linecap="round"')+circ(118,146,6,T)+circ(170,100,6,T);
+  s+=poly('226,236 286,236 226,150',T)+R(226,222,14,14,'none',' stroke="'+C+'" stroke-width="2.5"')+R(222,112,60,8,N)+R(232,120,7,26,N)+R(264,120,7,26,N)+R(0,246,300,26,N);return s}}},
+{id:'cybersecurity-club',org:'Cybersecurity and Ethical Hacking Club',short:'Cybersecurity Club',role:'President',
+ about:'A student club for cybersecurity and ethical hacking at Bronx Science.',
+ mine:'National Cybersecurity Scholarship Foundation Scholar, twice. Top 5% of 50,000 in CyberStart.',
+ d:{verb:'Bronx Science',lines:['Cybersecurity','Club'],sub:'President',bg:'#16303a',blk:'#c8452c',ink:C,acc:'#f6dc9a',art:function(){var T='#2f8f83',Y='#f6c544',s='';
+  for(var j=0;j<9;j++)for(var i=0;i<12;i++)if((i*7+j*5)%3)s+=R(14+i*24,16+j*28,(i+j)%2?10:4,5,'#24505c');
+  s+='<path d="M150,36L232,64V140Q232,206 150,244Q68,206 68,140V64Z" fill="'+T+'" stroke="'+C+'" stroke-width="5"/>';
+  s+='<path d="M124,128V104a26,26 0 0 1 52,0V128" fill="none" stroke="'+C+'" stroke-width="11"/>'+R(108,126,84,66,Y,' rx="8"')+circ(150,152,9,N)+R(146.5,154,7,20,N);
+  s+=R(0,252,300,20,'#0e2028');return s}}},
+{id:'congressional-debate',org:'Congressional Debate',short:'Congressional Debate',role:'Debater',
+ about:'A speech and debate event modelled on a legislature: students write bills and argue them on the floor.',
+ mine:'3\u00d7 national and 6\u00d7 regional finalist, 2\u00d7 Tournament of Champions qualifier.',
+ d:{verb:'Bronx Science',lines:['Congressional','Debate'],sub:'Debater',bg:'#a9cdc7',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',s='';
+  s+=circ(150,96,84,'#f6dc9a')+'<path d="M96,150a54,62 0 0 1 108,0Z" fill="'+C+'"/>'+R(145,62,10,30,C)+circ(150,60,7,Rd)+R(88,148,124,10,N);
+  for(var i=0;i<7;i++)s+=R(96+i*17.5,158,8,52,C);
+  s+=R(60,208,180,10,N)+R(44,218,212,16,C)+R(30,234,240,38,T);
+  s+=R(132,196,36,62,Rd)+R(126,190,48,8,N)+R(148.5,160,3,32,N)+circ(150,158,6,N);return s}}},
+{id:'congressional-clash',org:'The Congressional Clash',short:'Congressional Clash',role:'Director',
+ about:'Debate tournaments for high-schoolers where every registration dollar goes to Doctors Without Borders.',
+ mine:'Director since 2021.',
+ d:{verb:'Now presenting',lines:['Congressional','Clash'],sub:'Director',bg:'#e8684a',blk:'#1f5d63',ink:C,acc:'#f6dc9a',art:function(){var Y='#f6c544',T='#1f5d63',s='';
+  s+=poly('0,0 300,0 300,40 0,70',N);for(var i=0;i<9;i++)s+=poly((6+i*34)+',48 '+(34+i*34)+',45 '+(20+i*34)+',76',i%2?Y:C);
+  s+=star(150,116,30,Y);
+  [[70,1],[230,-1]].forEach(function(q){var x=q[0];s+=poly((x-30)+',170 '+(x+30)+',170 '+(x+22)+',250 '+(x-22)+',250',N)+R(x-36,162,72,10,C)+R(x-1.5,128,3,36,C)+circ(x,126,6,C)+line('M'+(x+q[1]*44)+',150 q'+(q[1]*14)+',-12 '+(q[1]*4)+',-26',C,4,' stroke-linecap="round"')});
+  s+=R(0,250,300,22,T);return s}}},
+{id:'research-program',org:'Math and Computer Science Research Program',short:'Research Program',role:'Student researcher',
+ about:'Bronx Science\u2019s research program in mathematics and computer science.',mine:'',
+ d:{verb:'Bronx Science',lines:['Research','Program'],sub:'Math and Computer Science',bg:'#f2c9a0',blk:'#1f5d63',ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',Y='#e9b44c',s='';
+  s+=circ(70,62,36,C);
+  var P=[[150,60],[86,128],[214,128],[54,206],[122,206],[182,206],[250,206]];
+  [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(function(e){s+=line('M'+P[e[0]]+'L'+P[e[1]],N,5)});
+  P.forEach(function(q,i){s+=circ(q[0],q[1],i?18:22,i%3==0?Rd:i%3==1?T:Y)+circ(q[0],q[1],i?7:9,C)});
+  s+=R(0,240,300,32,N)+gear(262,60,20,8,T,C);return s}}}
+];
 /* Where the "about" lines come from (general facts about each organisation, read Dec 2026):
    Business Today: businesstoday.org/international-conference; en.wikipedia.org/wiki/Business_Today_(student_magazine)
    HackPrinceton: admission.princeton.edu/blogs/36-hours-hackprinceton; princeton.edu/news/2016/04/26/build-and-play-hackprinceton-draws-college-participants-nationwide
@@ -144,56 +185,18 @@ var GROUPS=['Founded','Conferences and hackathons','Advising and leading','Club,
    Princeton Private Equity: no public source found; the line says only what the home page already says. */
 
 window.campusStart=function(){
- var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},P=ROLES,n=P.length;
- P.forEach(function(p,i){p.n=i+1;p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}});
- [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site, not an official transit map. The posters are generic scenes, not the organizations\u2019 own artwork.'});
-
- /* ---- hero: the loop. Stops 1-5 run down the right side, 6-10 back up the left. ---- */
- var YS=[215,285,355,425,495],s='';
- P.forEach(function(p,i){p.x=i<5?344:256;p.y=i<5?YS[i]:YS[9-i]});
- s+='<svg viewBox="0 0 600 574" role="group" aria-label="Diagram of the Campus Loop: ten stops on a loop off the main line"><rect class="cbg" width="600" height="574"/>';
- s+='<circle class="cglow" cx="300" cy="356" r="168"/><path class="clawn" d="M0,574V548Q150,520 300,542T600,534V574Z"/>';
- s+='<path class="ccase" d="M-10,84H610"/><path class="cseg cmain" d="M-10,84H610"/>';
- s+='<path class="ccase" d="M430,84Q430,136 500,136H610"/><path class="cseg" style="stroke:var(--cS)" d="M430,84Q430,136 500,136H610"/>';
- s+='<path class="ccase" style="stroke-width:16" d="M300,84V156"/><path class="cwalk" d="M300,96V150"/>';
- s+='<path class="ccase" style="stroke-linecap:butt" d="M256,200V510A44,44 0 0 0 344,510V200A44,44 0 0 0 256,200Z"/>';
- s+='<path class="cseg g1" d="M300,156A44,44 0 0 1 344,200V320"/><path class="cseg g2" d="M344,320V460"/><path class="cseg g3" d="M344,460V510A44,44 0 0 1 256,510V390"/><path class="cseg g4" d="M256,390V200A44,44 0 0 1 300,156"/>';
- s+='<a href="index.html" aria-label="Main line: back to the Karani Line"><circle class="cjn" cx="300" cy="84" r="15"/><text class="cink" x="34" y="54" font-size="26" font-weight="900" letter-spacing="1.5">MAIN LINE</text><text class="cmut" x="34" y="122" font-size="12.5" font-weight="700" letter-spacing="2.5">CHANGE FOR THE STATIONS</text></a>';
- s+='<a href="projects.html" aria-label="Projects branch"><circle class="cbul" cx="470" cy="136" r="15" style="fill:var(--cS)"/><text class="cbult" x="470" y="143">P</text><text class="cmut" x="578" y="170" font-size="12.5" font-weight="700" letter-spacing="2.5" text-anchor="end">PROJECTS BRANCH</text></a>';
- s+='<circle class="cbul" cx="340" cy="124" r="15" style="fill:var(--teal)"/><text class="cbult" x="340" y="131">C</text>';
- P.forEach(function(p,i){var r=i<5,tx=r?p.x+26:p.x-26,an=r?'start':'end';
-  s+='<g class="cst" tabindex="0" role="button" data-id="'+p.id+'" aria-label="Stop '+p.n+', '+esc(p.org)+': open the poster"><rect x="'+(r?p.x-22:20)+'" y="'+(p.y-30)+'" width="'+(r?258:258)+'" height="60" fill="transparent"/>'+
-   '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="14"/><text class="num" x="'+p.x+'" y="'+(p.y+4.6)+'">'+p.n+'</text>'+
-   '<text class="cnm cink chalo" x="'+tx+'" y="'+(p.y-1)+'" text-anchor="'+an+'">'+esc(p.short.toUpperCase())+'</text>'+
-   '<text class="csub cmut chalo" x="'+tx+'" y="'+(p.y+15)+'" text-anchor="'+an+'">'+esc(p.d.sub.toUpperCase())+'</text></g>'});
- $('#cm').innerHTML=s+'</svg>';
- /* draft: alternative hero posters, chosen with ?hero=<id> (assets/chero-*.js) */
- (function(){var C=window.CHERO||{},ids=['map','ring','board','strip'].filter(function(k){return C[k]}),q=new URLSearchParams(location.search).get('hero'),h=C[q];
-  if(h){var H=$('.chero');H.classList.add('chero-'+q);if(h.css){var st=document.createElement('style');st.textContent=h.css;document.head.appendChild(st)}
-   $('#cm').innerHTML=h.render(P);var t=h.title||{},h1=H.querySelector('header h1'),sp=H.querySelector('header p');
-   if(t.big)h1.innerHTML=(t.small?'<small>'+esc(t.small)+'</small>':'')+esc(t.big);if(t.sub&&sp)sp.textContent=t.sub}
-  if(ids.length){var b=document.createElement('div');b.style.cssText='position:fixed;left:8px;bottom:44px;z-index:50;background:#fff;border:1.5px solid #111;border-radius:99px;padding:5px 10px;font:700 12px Helvetica,Arial,sans-serif;display:flex;gap:8px;align-items:center';
-   b.innerHTML='Poster &middot; draft '+[['','Current']].concat(ids.map(function(k){return [k,C[k].name||k]})).map(function(x){return '<a href="campus.html'+(x[0]?'?hero='+x[0]:'')+'" style="color:#111;padding:2px 7px;border-radius:99px;text-decoration:none;border:1px solid #111;'+((q||'')==x[0]||(!h&&!x[0])?'background:#111;color:#fff':'')+'">'+esc(x[1])+'</a>'}).join('');document.body.appendChild(b)}})();
-
- /* ---- wall of ten ---- */
- $('#cwall').innerHTML=P.map(function(p){return '<button class="po" data-id="'+p.id+'" aria-label="Stop '+p.n+', '+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span><span class="cap"><span>'+esc(p.org)+'<small>'+esc(p.role)+'</small></span></span></button>'}).join('');
-
- /* ---- stop by stop ---- */
- $('#clist').innerHTML=GROUPS.map(function(g,gi){var L=P.filter(function(p){return p.g==gi});
-  return '<h3 class="cgrp g'+(gi+1)+'" id="part-'+(gi+1)+'"><span>'+esc(g)+' <small>'+(L.length>1?'Stops '+L[0].n+' to '+L[L.length-1].n:'Stop '+L[0].n)+'</small></span></h3><ol class="cstops g'+(gi+1)+'" start="'+L[0].n+'">'+L.map(function(p){
-   return '<li><span class="dot" aria-hidden="true">'+p.n+'</span><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p><p>'+esc(p.about)+'</p>'+(p.mine?'<p class="mine"><b>What I did</b>'+esc(p.mine)+'</p>':'')+
-    '<button class="cmore" data-id="'+p.id+'" aria-label="'+esc(p.org)+': read the small print">Read the small print</button></div>'+
-    '<button class="cmini" data-id="'+p.id+'" tabindex="-1" aria-hidden="true"><span class="pw grain">'+p.svg()+'</span></button></li>'}).join('')+'</ol>'}).join('');
-
- /* ---- detail dialog ---- */
+ var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+ var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS]],P=ROLES.concat(HS),n=P.length;
+ COLS.forEach(function(c){c[2].forEach(function(p){p.sch=c[1];p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}})});
+ [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site. The posters are generic scenes, not the organizations\u2019 own artwork.'});
+ $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2>'+c[2].map(function(p){
+   return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span></button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p><p>'+esc(p.about)+'</p>'+(p.mine?'<p class="mine"><b>What I did</b>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</section>'}).join('<div class="cbar" aria-hidden="true"></div>');
  function openP(id){var i=P.map(function(p){return p.id}).indexOf(id);if(i<0)return;var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];
-  $$('.cst,.cwall .po').forEach(function(g){g.classList.toggle('on',g.dataset.id==id)});
-  KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">Stop '+p.n+' of '+n+' &middot; Campus Loop &middot; '+esc(GROUPS[p.g])+'</p><h2>'+esc(p.org)+'</h2><p class="tagline">'+esc(p.role)+'</p>'+
-   '<p class="csec">About the stop</p><p class="lead">'+esc(p.about)+'</p>'+(p.mine?'<p class="csec">What I did</p><p class="lead">'+esc(p.mine)+'</p>':'')+
-   '<p class="terms">The small print: this poster is one of '+n+' on the Campus Loop of the Karani Line, a personal site and not a real railway. The picture is a generic scene, not the organization\u2019s own artwork, and this site is not affiliated with the organization. No ticket required.</p>'+
+  KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">'+esc(p.sch)+'</p><h2>'+esc(p.org)+'</h2><p class="tagline">'+esc(p.role)+'</p>'+
+   '<p class="lead">'+esc(p.about)+'</p>'+(p.mine?'<p class="csec">What I did</p><p class="lead">'+esc(p.mine)+'</p>':'')+
+   '<p class="terms">The small print: the picture is a generic scene, not the organization\u2019s own artwork, and this site is not affiliated with the organization.</p>'+
    '<div class="pn"><button data-go="'+pv.id+'">&larr; '+esc(pv.short)+'</button><button data-go="'+nx.id+'">'+esc(nx.short)+' &rarr;</button></div></div></div>','Poster: '+p.org,'#'+p.id,{prev:function(){openP(pv.id)},next:function(){openP(nx.id)},go:openP})}
- KL.onclose=function(){$$('.cst,.cwall .po').forEach(function(g){g.classList.remove('on')})};
- $$('[data-id]').forEach(function(b){b.addEventListener('click',function(){openP(b.dataset.id)});if(b.classList.contains('cst'))b.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();openP(b.dataset.id)}})});
+ $$('#ccols [data-id]').forEach(function(b){b.addEventListener('click',function(){openP(b.dataset.id)})});
  function route(){var h=location.hash.slice(1);if(!h)return;if(P.some(function(p){return p.id==h}))return openP(h);var el=document.getElementById(h);if(el){var r=document.documentElement.style;r.scrollBehavior='auto';el.scrollIntoView();r.scrollBehavior=''}}
  route();addEventListener('hashchange',route);
 };

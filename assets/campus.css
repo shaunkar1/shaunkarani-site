@@ -80,3 +80,16 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 }
 @media(max-width:520px){.cwall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.cmini,.cwall .po{transition:none}.cmini:hover,.cwall .po:hover,.cwall .po.on{transform:none}}
+
+/* two columns: Princeton | Bronx Science (replaces the loop poster, wall and stop list) */
+.cpage{max-width:1500px;margin:0 auto;padding:34px 34px 10px}
+.ccols{display:grid;grid-template-columns:minmax(0,1fr) 3px minmax(0,1fr);gap:0 36px;align-items:start}
+.cbar{background:var(--navy);border-radius:2px;align-self:stretch}
+.ccol h2{font-size:clamp(38px,4.4vw,64px);color:var(--teal);margin:0 0 22px;padding-bottom:10px;border-bottom:3px double var(--navy)}
+.crow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 22px;align-items:start;margin:0 0 26px}
+.crow h3{font-size:27px;letter-spacing:.02em;line-height:1.05}
+.crow .rl{font-style:italic;margin:4px 0 8px}
+.crow p{margin:0 0 8px;max-width:38em}
+.crow .mine{border-left:4px solid var(--orange);padding-left:12px}
+.crow .mine b{display:block;font:700 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+@media(max-width:1000px){.cpage{padding:20px 14px 6px}.ccols{grid-template-columns:minmax(0,1fr);gap:26px 0}.cbar{height:3px}.crow{grid-template-columns:108px minmax(0,1fr);gap:0 14px}.crow h3{font-size:22px}}
