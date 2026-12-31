@@ -4,7 +4,7 @@
    When one option is chosen for good: set DEFAULT, delete the others and the chooser. */
 (function(){
 'use strict';
-var OPTS=[['a','Platform'],['b','The Map'],['c','The Ride'],['d','Signage']],DEFAULT='a';
+var OPTS=[['a','Platform'],['b','The Map'],['c','The Ride'],['d','Signage']],DEFAULT='a',DRAFT=true; /* DRAFT: play on every visit while options are being compared */
 var q=new URLSearchParams(location.search),ids=OPTS.map(function(o){return o[0]});
 var forced=q.get('intro'),id=forced;
 try{if(ids.indexOf(id)<0)id=localStorage.getItem('kl-intro-variant')}catch(e){}
@@ -12,13 +12,17 @@ if(ids.indexOf(id)<0)id=DEFAULT;
 if(ids.indexOf(forced)>=0){try{localStorage.setItem('kl-intro-variant',id)}catch(e){}}else forced=null;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var seen=false;try{seen=!!sessionStorage.getItem('kl-intro-seen')}catch(e){}
-var auto=!reduce&&!q.has('nointro')&&!q.has('introAt')&&(forced||(!location.hash&&!seen));
+var auto=!reduce&&!q.has('nointro')&&!q.has('introAt')&&(forced||(!location.hash&&(DRAFT||!seen)));
 function play(){try{sessionStorage.setItem('kl-intro-seen','1')}catch(e){}
-  try{window.KLIntro&&window.KLIntro.play()}catch(e){}}
-var l=document.createElement('link');l.rel='stylesheet';l.href='assets/intro-'+id+'.css';document.head.appendChild(l);
-var s=document.createElement('script');s.src='assets/intro-'+id+'.js';
-s.onload=function(){if(!auto)return;
-  if(l.sheet)play();else{var done=false,go=function(){if(!done){done=true;play()}};l.onload=go;setTimeout(go,1200)}};
+  try{window.KLIntro&&window.KLIntro.play()}catch(e){}
+  if(window.__klUnhide)window.__klUnhide()}
+var l=document.createElement('link');l.rel='stylesheet';l.href='assets/intro-'+id+'.css?v=3';document.head.appendChild(l);
+var s=document.createElement('script');s.src='assets/intro-'+id+'.js?v=3';
+function unhide(){if(window.__klUnhide)window.__klUnhide()}
+s.onerror=unhide;
+s.onload=function(){if(!auto)return unhide();
+  var done=false,go=function(){if(done)return;if(!document.body)return document.addEventListener('DOMContentLoaded',go);done=true;play()};
+  if(l.sheet)go();else{l.onload=go;l.onerror=go;setTimeout(go,1200)}};
 document.head.appendChild(s);
 function ui(){
   var f=document.querySelector('footer.end');
