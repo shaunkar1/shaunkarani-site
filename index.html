@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
 <style>html.kl-intro-pending body{visibility:hidden}</style><script>(function(){try{var q=new URLSearchParams(location.search),v=q.get('intro'),f=/^[abcd]$/.test(v||'');if(!f)v=localStorage.getItem('kl-intro-variant')||'a';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('nointro')&&!q.has('introAt')&&(f||!location.hash)){var d=document.documentElement;d.classList.add('kl-intro-pending');d.style.background={a:'#1b2a41',b:'#ecdcb9',c:'#1f5d63',d:'#0b0b0b'}[v]||'#1b2a41';window.__klUnhide=function(){d.classList.remove('kl-intro-pending');d.style.background=''};setTimeout(window.__klUnhide,4000)}}catch(e){}})()</script><script src="assets/intro-loader.js?v=5"></script></head>
 <body>
-<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <main>
 <div class="top">
  <div class="herocol">
@@ -28,9 +28,9 @@
 </div>
 <section class="blk" id="sidetrips"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
 <section class="blk" id="luggage"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
-<section class="blk" id="postcard"><div class="rule"><h2><small>Contact</small>Send a Postcard</h2></div><div class="card" id="card"></div></section>
+
 </main>
-<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
 <script>if(location.hash=='#campus')location.replace('campus.html');
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
@@ -56,7 +56,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus<small>Princeton and Bronx Science</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav></div></div>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus<small>Princeton and Bronx Science</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
@@ -71,9 +71,6 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  $('#sidelead').textContent='Four stops off the main line: '+PRJ.map(function(p){return p.name}).join(', ').replace(/, ([^,]*)$/,' and one platform marked $1')+'.';
  $('#strip4').innerHTML=PRJ.map(function(p){return '<a class="po" href="projects.html#'+p.id+'" aria-label="Project poster: '+esc(p.name)+'"><span class="pw grain">'+p.svg()+'</span><span class="cap"><span>'+esc(p.name)+'<small>'+esc(p.tag||p.d.sub)+'</small></span></span></a>'}).join('');
 
- /* postcard */
- var tmp=document.createElement('div');tmp.innerHTML=page('Contact');var links=tmp.querySelector('.links');links.remove();
- $('#card').innerHTML='<div class="msg">'+tmp.innerHTML+'<p class="sig">'+esc(SITE.name.split(' ')[0])+'</p></div><div class="addr"><div class="stamps"><div class="pmark"><span>Karani<br>Line<br>'+esc(SITE.place)+'</span></div><div class="stamp">'+poster('li',1)+'</div></div><p class="to" style="margin:0">Write back to</p>'+links.outerHTML+'</div>';
 
  /* ---- the map reacts to the selected experience ---- */
  var vb=FULL.slice(),raf=0,ZOOM={bal:.4,nbc:.4,li:.4,dot:.46,ffm:.5,bx:.5,pr:.52},pulse=null;
