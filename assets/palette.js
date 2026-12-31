@@ -3,7 +3,7 @@
    - Otherwise the stored choice (localStorage "kl-palette") is used, so it carries between pages.
    - "classic" is the site as designed, with no overrides. */
 (function(){
-var KEY='kl-palette',root=document.documentElement;
+var KEY='kl-palette2',root=document.documentElement;
 var LIST=[['classic','Classic',['#1b2a41','#f3e6c8','#e9a93a','#c8452c','#1f5d63']],
  ['letterpress','Letterpress',['#c22f18','#f2ead8','#1a1613','#e6b948']],
  ['parkway','Parkway',['#1d3b2a','#f0e8d0','#e9b530','#a8451f','#b9c688']],
@@ -18,7 +18,7 @@ function apply(n){if(n=='classic')root.removeAttribute('data-palette');else root
 /* apply as early as this script runs */
 var q=null;try{q=new URLSearchParams(location.search).get('palette')}catch(e){}
 if(q)q=q.toLowerCase();
-var cur=ok(q)?q:ok(get())?get():'classic';
+var cur=ok(q)?q:ok(get())?get():'seaside';
 if(ok(q))put(q);
 apply(cur);
 
