@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani</title>
+<meta name="description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map.">
+<meta property="og:title" content="Shaun Karani"><meta property="og:description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css">
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#itinerary">Itinerary</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#writing">Writing</a></li><li><a href="index.html#postcard">Contact</a></li><li><a href="index.html#timetable">R&eacute;sum&eacute;</a></li></ul></nav>
+<main>
+<div class="top">
+ <div>
+  <div class="hero grain">
+   <header><h1><small>See the</small>Karani Line</h1><p id="hsub"></p></header>
+   <div id="m"></div>
+   <footer><b id="hname"></b><span id="hkey"></span></footer>
+  </div>
+  <p class="fine"></p>
+ </div>
+ <div class="wallcol">
+  <p class="lab" style="color:var(--red);margin:0 0 6px">The poster wall</p>
+  <h2>Seven destinations, <i>one fare.</i></h2>
+  <p>Every place Shaun has worked or studied, printed as a travel poster. Pick a poster, or a station on the map, to read the small print.</p>
+  <div class="wall" id="wall"></div>
+ </div>
+</div>
+<section class="blk" id="sidetrips"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
+<section class="blk" id="itinerary"><div class="rule"><h2><small>All eight engagements, in date order</small>The Itinerary</h2></div><ol class="itin" id="itin"></ol></section>
+<section class="blk" id="luggage"><div class="rule"><h2><small>Four tags, four more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
+<section class="blk" id="postcard"><div class="rule"><h2><small>Contact</small>Send a Postcard</h2></div><div class="card" id="card"></div></section>
+<section class="blk" id="timetable"><div class="rule"><h2><small>R&eacute;sum&eacute;</small>The Timetable</h2></div><div class="sheet" id="sheet"></div></section>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="index.html#itinerary">Itinerary</a> &middot; <a href="index.html#postcard">Contact</a> &middot; <a href="index.html#timetable">R&eacute;sum&eacute;</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/content.js','assets/map.js','assets/geo.js','assets/core.js','assets/poster.js']);
+var W,ORDER,M,cur=null;
+function span(st){var a=W.at(st);return a.length>1?'Summers '+a.map(function(x){return x.when.replace('Summer ','')}).join(' & '):a[0].when}
+function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function poster(st,decor){return KL.station(st,!decor)}var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+ ORDER=[];W.ITEMS.forEach(function(x){if(ORDER.indexOf(x.st)<0)ORDER.push(x.st)});
+ KL.foot();$('#hname').textContent=SITE.name;
+ $('#hsub').textContent=ORDER.length+' stations · '+W.ITEMS.length+' engagements · New York & New Jersey';
+ $('#hkey').innerHTML=W.bul('W')+'Work line&nbsp;&nbsp;'+W.bul('S')+'School line';
+ var mob=matchMedia('(max-width:1000px)').matches;M=W.map($('#m'),{vbox:mob?[14,6,1052,930]:[62,6,972,930],casing:1,roundBul:1,radius:30});
+ M.on(function(st,src){$$('.po').forEach(function(p){p.classList.toggle('hl',p.dataset.st==st)});if(src=='map')openPoster(st)});
+
+ /* wall */
+ $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="Open poster: '+esc(s.stop)+', '+esc(s.name)+'"><span class="pw grain">'+poster(st,1)+'</span><span class="cap">'+W.bul(s.ln)+'<span>'+esc(s.name)+'<small>'+esc(span(st))+'</small></span></span></button>'}).join('')+
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="#itinerary">Itinerary<small>All eight roles in date order</small></a><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="#luggage">Luggage tags<small>About, Campus, Writing</small></a><a href="#postcard">Postcard<small>Contact</small></a><a href="#timetable">Timetable<small>R&eacute;sum&eacute;</small></a></nav>';
+ $$('.po').forEach(function(b){b.onclick=function(){openPoster(b.dataset.st)}});
+
+ /* itinerary */
+ $('#itin').innerHTML=W.ITEMS.map(function(x,i){var s=W.STN[x.st];return '<li style="--lc:'+W.LN[x.ln].c+'"><div class="wh"><small>Leg '+(i+1)+' of '+W.ITEMS.length+'</small>'+esc(x.when)+'</div><span class="dot"></span><div class="body"><h3>'+esc(x.org)+'</h3><p class="rl">'+esc(x.role)+'</p><p class="where">'+W.bul(x.ln)+esc(s.stop)+' '+W.trains(x.st)+'</p><p>'+esc(x.what)+'</p><p class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p></div>'+
+  '<button class="mini" data-st="'+x.st+'" aria-label="Open the '+esc(s.stop)+' poster"><span class="pw">'+poster(x.st,1)+'</span><small>See poster</small></button></li>'}).join('');
+ $$('.mini').forEach(function(b){b.onclick=function(){openPoster(b.dataset.st)}});
+
+ /* luggage tags */
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','#e9a93a'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','#8fc2b4'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','#ee9a7a'],['Writing','WRT','A note written every May about the year just finished.','#c9cf8e']];
+ $('#ltags').innerHTML=TAGS.map(function(t){var prj=t[0]=='Projects',in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?'Take the branch line':'Open the tag')+' &rarr;</em>';
+  return '<div class="ltagw">'+(prj?'<a class="ltag" href="projects.html" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
+ $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
+ function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];cur=null;
+  KL.show('<div class="leaf"><p class="lab k">Luggage tag &middot; '+t[1]+'</p><h2>'+sec+'</h2><div class="pg">'+page(sec)+'</div></div>',sec,'#'+sec.toLowerCase())}
+
+ /* side trips */
+ $('#sidelead').textContent='Four stops off the main line: '+PRJ.map(function(p){return p.name}).join(', ').replace(/, ([^,]*)$/,' and one platform marked $1')+'.';
+ $('#strip4').innerHTML=PRJ.map(function(p){return '<a class="po" href="projects.html#'+p.id+'" aria-label="Project poster: '+esc(p.name)+'"><span class="pw grain">'+p.svg()+'</span><span class="cap"><span>'+esc(p.name)+'<small>'+esc(p.tag||p.d.sub)+'</small></span></span></a>'}).join('');
+
+ /* postcard */
+ var tmp=document.createElement('div');tmp.innerHTML=page('Contact');var links=tmp.querySelector('.links');links.remove();
+ $('#card').innerHTML='<div class="msg">'+tmp.innerHTML+'<p class="sig">'+esc(SITE.name.split(' ')[0])+'</p></div><div class="addr"><div class="stamps"><div class="pmark"><span>Karani<br>Line<br>'+esc(SITE.place)+'</span></div><div class="stamp">'+poster('li',1)+'</div></div><p class="to" style="margin:0">Write back to</p>'+links.outerHTML+'</div>';
+
+ /* timetable */
+ (function(){var L=SITE.resume.split('\n'),out='',sec=null,rows=[];
+  function isT(r){return /\d{4}/.test(r)&&r.length<14}
+  function flush(){if(sec)out+='<section><h3>'+esc(sec)+'</h3>'+rows.map(function(r){return '<div class="tr"><b>'+esc(r.l)+'</b>'+(r.r&&isT(r.r)?'<span class="tm">'+esc(r.r)+'</span>':'')+(r.r&&!isT(r.r)?'<span class="ds">'+esc(r.r)+'</span>':'')+(r.d?'<i>'+esc(r.d)+'</i>':'')+'</div>'}).join('')+'</section>';rows=[]}
+  L.slice(2).forEach(function(ln){if(!ln.trim())return;var ind=ln.match(/^ */)[0].length,last=rows[rows.length-1];
+   if(ind==0){flush();sec=ln.trim()}else if(ind<4||!last){var p=ln.trim().split(/\s{2,}/);rows.push({l:p[0],r:p.slice(1).join(' '),d:''})}
+   else if(ind>=10&&last.r&&!isT(last.r))last.r+=' '+ln.trim();else last.d+=(last.d?' ':'')+ln.trim()});flush();
+  var h=L[1].split('|').map(function(x){return x.trim()});
+  $('#sheet').innerHTML='<header><h3>'+esc(L[0])+'</h3><p>'+esc(h[0])+'<br><a href="'+SITE.linkedin+'" target="_blank" rel="noopener">'+esc(h[1]||'')+'</a></p></header><div class="tt">'+out+'</div>'})();
+
+ /* dialog */
+ KL.onclose=function(){cur=null};
+ function openPoster(st){cur=st;var s=W.STN[st],a=W.at(st),i=ORDER.indexOf(st),n=ORDER.length,pv=ORDER[(i+n-1)%n],nx=ORDER[(i+1)%n];
+  if(M.sel!=st)M.pick(st,'panel');
+  var vis=a.map(function(x,k){return '<div class="visit"><p class="wh">'+(a.length>1?(k?'Return visit':'First visit')+' &middot; ':'')+esc(x.when)+'</p><h3>'+esc(x.org)+'</h3><p class="rl">'+esc(x.role)+'</p><p>'+esc(x.what)+'</p><p class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p></div>'}).join('');
+  KL.show('<div class="big"><span class="pw grain">'+poster(st)+'</span><div class="small"><p class="lab k">Destination '+(i+1)+' of '+n+' &middot; '+W.LN[s.ln].name+' line</p><h2>'+esc(s.name)+'</h2><p class="stop">'+W.bul(s.ln)+esc(s.stop)+' '+W.trains(st)+'</p>'+vis+
+   '<p class="terms">The small print: this poster is one of '+n+' on the Karani Line, a personal site and not a real railway. The picture is a generic scene, not a likeness of any building. '+(a.length>1?'One poster covers both summers here. ':'')+'Dates and details are as listed in the itinerary on the home page. No ticket required.</p>'+
+   '<div class="pn"><button data-go="'+pv+'">&larr; '+esc(W.STN[pv].name)+'</button><button data-go="'+nx+'">'+esc(W.STN[nx].name)+' &rarr;</button></div></div></div>','Poster: '+s.stop,'#'+st,{prev:function(){openPoster(pv)},next:function(){openPoster(nx)},go:openPoster})}
+ function route(){var h=location.hash.slice(1);if(!h)return;if(h=='projects')return location.replace('projects.html');if(W.STN[h])return openPoster(h);var t=TAGS.filter(function(x){return x[0].toLowerCase()==h})[0];if(t)return openLeaf(t[0]);
+  var el=document.getElementById(h);if(el){var r=document.documentElement.style;r.scrollBehavior='auto';el.scrollIntoView();r.scrollBehavior=''}}
+ route();addEventListener('hashchange',route);
+}
+</script>
+</body></html>

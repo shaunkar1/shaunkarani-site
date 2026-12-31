@@ -1,0 +1,19 @@
+/* Shared content styles for the train layouts. Each page sets the variables on .pg. */
+.bul{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;font:700 1em/1 Helvetica,Arial,sans-serif;flex:none}
+.pg{--ink:#111;--mut:#555;--acc:#b933ad;--card:#fff;--rule:#111;--inv:#fff;color:var(--ink);font:17px/1.5 Helvetica,Arial,sans-serif}
+.pg .kick{font-weight:700;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0}
+.pg h2{font:700 2.4em/1.05 Helvetica,Arial,sans-serif;letter-spacing:-.02em;margin:.05em 0 .45em;padding-bottom:.25em;border-bottom:.14em solid var(--acc)}
+.pg h3{font-weight:700;font-size:.8em;letter-spacing:.1em;margin:1.6em 0 .5em;color:var(--mut)}
+.pg p{margin:0 0 .75em}.pg ul{margin:0 0 .75em;padding-left:1.2em}.pg li{margin-bottom:.35em}
+.pg dl{display:grid;grid-template-columns:auto 1fr;gap:.55em 1.1em;margin:0 0 .75em}
+.pg dt{font-weight:700;font-size:.8em;line-height:1.9;color:var(--mut);white-space:nowrap}.pg dd{margin:0}.pg dd b{display:block}
+.pg .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7em}
+.pg .cards div{background:var(--card);border:2px solid var(--rule);border-top:.5em solid var(--acc);padding:.6em .75em;display:grid;gap:.25em;align-content:start;font-size:.92em}
+.pg .cards b{font-size:1.1em}.pg .cards em{font-style:normal;font-weight:700;font-size:.78em;color:var(--mut)}
+.pg .cards .new{border-style:dashed;background:none;min-height:7em}
+.pg .posts{display:grid;gap:.6em}.pg .posts a{display:grid;gap:.1em;color:inherit;text-decoration:none;border-left:.4em solid var(--acc);padding:.2em 0 .2em .8em}
+.pg .posts a:hover b{text-decoration:underline}.pg .posts small{font-weight:700;font-size:.75em;color:var(--mut);letter-spacing:.08em}
+.pg .chips{display:flex;flex-wrap:wrap;gap:.35em}.pg .chips span{border:2px solid var(--rule);border-radius:1em;padding:0 .7em;font-size:.85em;font-weight:700}
+.pg .links{display:flex;flex-wrap:wrap;gap:.6em}.pg .links a{background:var(--ink);color:var(--inv);text-decoration:none;font-weight:700;padding:.45em 1.1em}
+.pg .links a.todo{background:none;color:var(--mut);outline:2px dashed var(--mut);outline-offset:-2px}
+.pg pre{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0}
