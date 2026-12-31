@@ -1,0 +1,195 @@
+/* ============================================================================
+   The Karani Line: DRAFT colour options.  Loaded after poster.css.
+   Pick one with <html data-palette="NAME"> (assets/palette.js does this).
+   Names: classic (default, no overrides) · letterpress · parkway · dusk · seaside · night
+   To ship one palette: copy its variables into :root in poster.css, fold the
+   "bridge" rules below into poster.css, then delete this file and palette.js.
+
+   How it works
+   1. Each palette re-declares the variables poster.css already defines
+      (--paper, --navy, --teal, --red, --must, --water, --land ...), plus a few
+      new --k-* variables for places where poster.css hard-codes a colour.
+   2. One shared "bridge" block applies the --k-* variables. It only runs for
+      the five non-classic palettes, so the classic look is untouched.
+   Train bullets (.b) and the poster artwork (.psvg) are never restyled.
+   ============================================================================ */
+
+/* ---------- 1. LETTERPRESS: cream stock, black ink, one tomato-red run ---------- */
+html[data-palette="letterpress"]{
+ --paper:#f2ead8;--paper2:#e4d8bd;--navy:#1a1613;--teal:#1a1613;--red:#c22f18;--must:#ff7558;--orange:#c22f18;--mut:#5a5144;
+ --bg:var(--paper);--ink:var(--navy);
+ --water:#1a1613;--land:#f2ead8;--park:#dccfae;--rail:#8a7a5a;--geo:#857555;--halo:#f2ead8;--lab:#1a1613;--hl:#e0b44c;
+ --cW:#e6b948;--cS:#d23a1e;--tag1:#e6b948;--tag2:#ee8d74;--tag3:#c9bfa6;
+ --k-surf:#1a1613;--k-surf-ink:#f2ead8;--k-surf-acc:#ff7558;--k-surf-hover:#c22f18;
+ --k-btn:#1a1613;--k-btn-ink:#f2ead8;
+ --k-hero:#c22f18;--k-hero-ink:#fff6e6;--k-title:#f7efdc;--k-title2:#1a1613;--k-frame:#f2ead8;--k-frame-line:#1a1613;
+ --k-case:#1a1613;--k-mk:#f2ead8;--k-mkline:#1a1613;--k-wtr:#b9ad93;--k-railtx:#4a4136;--k-wave:#6b6152;--k-sun:#d23a1e;
+ --k-card:#fbf6ea;--k-card-ink:#1a1613;--k-card-red:#c22f18;--k-tagink:#1a1613;--k-row:#efe5cd;
+ --k-shadow:#1a161333;--k-hair:#1a161355;--k-focus:#0b3fa8;--k-hero-focus:#fff;--k-backdrop:#1a1613d9}
+
+/* ---------- 2. PARKWAY: forest green, gold leaf, cream, a little rust ---------- */
+html[data-palette="parkway"]{
+ --paper:#f0e8d0;--paper2:#e2d7b6;--navy:#1d3b2a;--teal:#1f5a3a;--red:#a8451f;--must:#e9b530;--orange:#c9571f;--mut:#4a4a36;
+ --bg:var(--paper);--ink:var(--navy);
+ --water:#2b5d4c;--land:#f0e8d0;--park:#b9c688;--rail:#a8451f;--geo:#8c8552;--halo:#f0e8d0;--lab:#16301f;--hl:#e9b530;
+ --cW:#e9b530;--cS:#b5491f;--tag1:#e9b530;--tag2:#b3c58c;--tag3:#e39a6c;
+ --k-surf:#1d3b2a;--k-surf-ink:#f0e8d0;--k-surf-acc:#e9b530;--k-surf-hover:#a8451f;
+ --k-btn:#1d3b2a;--k-btn-ink:#f0e8d0;
+ --k-hero:#1d3b2a;--k-hero-ink:#f0e8d0;--k-title:#e9b530;--k-title2:#f0e8d0;--k-frame:#f0e8d0;--k-frame-line:#1d3b2a;
+ --k-case:#16301f;--k-mk:#f0e8d0;--k-mkline:#16301f;--k-wtr:#cfe3cf;--k-railtx:#6f2f16;--k-wave:#6fa58c;--k-sun:#e9b530;
+ --k-card:#faf5e3;--k-card-ink:#1d3b2a;--k-card-red:#a8451f;--k-tagink:#16301f;--k-row:#ebe1c2;
+ --k-shadow:#1d3b2a38;--k-hair:#1d3b2a55;--k-focus:#0b3fa8;--k-hero-focus:#fff;--k-backdrop:#0f2017d9}
+
+/* ---------- 3. DUSK: plum, coral, sand, apricot ---------- */
+html[data-palette="dusk"]{
+ --paper:#f3e3cc;--paper2:#e8d2b4;--navy:#35203f;--teal:#7a4a76;--red:#ad3a2a;--must:#f6b651;--orange:#e8604c;--mut:#5a4650;
+ --bg:var(--paper);--ink:var(--navy);
+ --water:#4c3059;--land:#f6dcbc;--park:#e6b596;--rail:#ad3a2a;--geo:#a8795f;--halo:#f6dcbc;--lab:#2a1833;--hl:#f6b651;
+ --cW:#f6b651;--cS:#d9483a;--tag1:#f6b651;--tag2:#d6a6c4;--tag3:#f29078;
+ --k-surf:#35203f;--k-surf-ink:#f3e3cc;--k-surf-acc:#f6b651;--k-surf-hover:#7a4a76;
+ --k-btn:#35203f;--k-btn-ink:#f3e3cc;
+ --k-hero:#35203f;--k-hero-ink:#f3e3cc;--k-title:#f58a70;--k-title2:#f6c98a;--k-frame:#f3e3cc;--k-frame-line:#35203f;
+ --k-case:#2a1833;--k-mk:#fbeeda;--k-mkline:#2a1833;--k-wtr:#dbbfd6;--k-railtx:#7a2a20;--k-wave:#9a6f9c;--k-sun:#f58a70;
+ --k-card:#fbf1e0;--k-card-ink:#35203f;--k-card-red:#ad3a2a;--k-tagink:#2a1833;--k-row:#f0dcc0;
+ --k-shadow:#35203f38;--k-hair:#35203f55;--k-focus:#0b3fa8;--k-hero-focus:#fff;--k-backdrop:#1f1226d9}
+
+/* ---------- 4. SEASIDE: pale sky, navy, signal orange, white poster ---------- */
+html[data-palette="seaside"]{
+ --paper:#dfecef;--paper2:#c9dde3;--navy:#12305a;--teal:#1f5f8b;--red:#b83a0c;--must:#ffcf3f;--orange:#f15a22;--mut:#40505c;
+ --bg:var(--paper);--ink:var(--navy);
+ --water:#6fb0d2;--land:#fdfbf3;--park:#cfe2b6;--rail:#12305a;--geo:#8aa0ad;--halo:#fdfbf3;--lab:#12305a;--hl:#ffcf3f;
+ --cW:#ffcf3f;--cS:#e8501a;--tag1:#ffcf3f;--tag2:#fdfbf3;--tag3:#f7a57c;
+ --k-surf:#12305a;--k-surf-ink:#f4f9fb;--k-surf-acc:#ffcf3f;--k-surf-hover:#1f5f8b;
+ --k-btn:#12305a;--k-btn-ink:#f4f9fb;
+ --k-hero:#fdfbf3;--k-hero-ink:#12305a;--k-title:#12305a;--k-title2:#d9481a;--k-frame:#fdfbf3;--k-frame-line:#12305a;
+ --k-case:#12305a;--k-mk:#fdfbf3;--k-mkline:#12305a;--k-wtr:#0f3557;--k-railtx:#12305a;--k-wave:#fdfbf3;--k-sun:#ffcf3f;
+ --k-card:#fffdf7;--k-card-ink:#12305a;--k-card-red:#c8410f;--k-tagink:#12305a;--k-row:#e9f1f2;
+ --k-shadow:#12305a33;--k-hair:#12305a55;--k-focus:#0b3fa8;--k-hero-focus:#0b3fa8;--k-backdrop:#0b1f3bd9}
+
+/* ---------- 5. NIGHT EDITION: black page, signal yellow, warm white, one orange ---------- */
+html[data-palette="night"]{color-scheme:dark;
+ --paper:#131313;--paper2:#262522;--navy:#f1e9d2;--teal:#fccc0a;--red:#ff7a33;--must:#fccc0a;--orange:#ff6319;--mut:#b9b29e;
+ --bg:var(--paper);--ink:var(--navy);
+ --water:#0b0b0b;--land:#2c2b27;--park:#3a4030;--rail:#8f8975;--geo:#8c8672;--halo:#2c2b27;--lab:#f1e9d2;--hl:#fccc0a;
+ --cW:#fccc0a;--cS:#ff6319;--tag1:#fccc0a;--tag2:#f1e9d2;--tag3:#ff7a33;
+ --k-surf:#000;--k-surf-ink:#f1e9d2;--k-surf-acc:#fccc0a;--k-surf-hover:#2c2b27;
+ --k-btn:#fccc0a;--k-btn-ink:#131313;
+ --k-hero:#fccc0a;--k-hero-ink:#131313;--k-title:#131313;--k-title2:#131313;--k-frame:#fccc0a;--k-frame-line:#000;
+ --k-case:#000;--k-mk:#131313;--k-mkline:#f1e9d2;--k-wtr:#77725f;--k-railtx:#c9c2ab;--k-wave:#3d3b35;--k-sun:#fccc0a;
+ --k-card:#f1e9d2;--k-card-ink:#131313;--k-card-red:#c22f18;--k-tagink:#131313;--k-row:#1e1d1b;
+ --k-shadow:#000;--k-hair:#f1e9d244;--k-focus:#fccc0a;--k-hero-focus:#0b3fa8;--k-backdrop:#000000d9}
+
+/* ============================================================================
+   Bridge: places where poster.css hard-codes a colour. Non-classic palettes only.
+   P = html[data-palette]:not([data-palette="classic"])
+   ============================================================================ */
+/* dark surfaces: nav bar, ticket office, footer, return-journey cards */
+html[data-palette]:not([data-palette="classic"]) :is(.bar,.office,footer.end,.ret a,.sheet>header){--navy:var(--k-surf);--paper:var(--k-surf-ink);--must:var(--k-surf-acc)}
+html[data-palette]:not([data-palette="classic"]) .office{box-shadow:3px 4px 0 var(--k-shadow)}
+html[data-palette]:not([data-palette="classic"]) .office h3{border-bottom-color:color-mix(in srgb,var(--k-surf-ink) 50%,transparent)}
+html[data-palette]:not([data-palette="classic"]) .office a{border-bottom-color:color-mix(in srgb,var(--k-surf-ink) 25%,transparent)}
+html[data-palette]:not([data-palette="classic"]) footer.end .fine{color:color-mix(in srgb,var(--k-surf-ink) 86%,var(--k-surf))}
+html[data-palette]:not([data-palette="classic"]) .ret a{box-shadow:3px 4px 0 var(--k-shadow)}
+html[data-palette]:not([data-palette="classic"]) .ret a:hover{background:var(--k-surf-hover)}
+/* welcome animation (assets/intro.css): it is a dark surface too */
+html[data-palette]:not([data-palette="classic"]) .kl-intro{--navy:var(--k-surf);--paper:var(--k-surf-ink);--must:var(--k-surf-acc);--red:var(--k-intro-red,var(--orange))}
+html[data-palette]:not([data-palette="classic"]).kl-intro-pending::before{background:var(--k-surf)}
+/* buttons */
+html[data-palette]:not([data-palette="classic"]) :is(.btn,.pn button,.dx){--navy:var(--k-btn);--paper:var(--k-btn-ink)}
+/* small grey print */
+html[data-palette]:not([data-palette="classic"]) :is(.top .fine,.po .cap small,.terms,.tt .ds,.tt .tr i){color:var(--mut)}
+/* posters and framed things: shadows */
+html[data-palette]:not([data-palette="classic"]) .pw{box-shadow:3px 4px 0 var(--k-shadow)}
+html[data-palette]:not([data-palette="classic"]) .visit{border-bottom-color:var(--k-hair)}
+
+/* hero poster (both pages) */
+html[data-palette]:not([data-palette="classic"]) .hero{background:var(--k-hero);color:var(--k-hero-ink);border-color:var(--k-frame);outline-color:var(--k-frame-line);box-shadow:5px 7px 0 var(--k-shadow)}
+html[data-palette]:not([data-palette="classic"]) .hero h1{color:var(--k-title)}
+html[data-palette]:not([data-palette="classic"]) .hero h1 small{color:var(--k-title2)}
+html[data-palette]:not([data-palette="classic"]) .hero footer b{color:var(--k-title)}
+html[data-palette]:not([data-palette="classic"]) .hero footer a{color:var(--k-hero-ink)}
+html[data-palette]:not([data-palette="classic"]) .hero :focus-visible{outline-color:var(--k-hero-focus)}
+/* hero map, home page (drawn by WORK.map) */
+html[data-palette]:not([data-palette="classic"]) .case{stroke:var(--k-case)}
+html[data-palette]:not([data-palette="classic"]) .st.ring .mk{fill:var(--k-mk);stroke:var(--k-mkline)}
+html[data-palette]:not([data-palette="classic"]) .st:hover .mk{fill:var(--hl)}
+html[data-palette]:not([data-palette="classic"]) .st.on .mk{fill:var(--orange)}
+html[data-palette]:not([data-palette="classic"]) .st:focus-visible .mk{stroke:var(--k-focus);stroke-width:5}
+html[data-palette]:not([data-palette="classic"]) .st .sv{fill:var(--mut)}
+html[data-palette]:not([data-palette="classic"]) .boro{fill:var(--geo)}
+html[data-palette]:not([data-palette="classic"]) .wtr{fill:var(--k-wtr)}
+html[data-palette]:not([data-palette="classic"]) .railtx{fill:var(--k-railtx)}
+html[data-palette]:not([data-palette="classic"]) .home polygon{stroke:var(--k-mkline)}
+html[data-palette]:not([data-palette="classic"]) .train rect{fill:var(--k-mkline);stroke:var(--k-mk)}
+html[data-palette]:not([data-palette="classic"]) .train .win{fill:var(--cW);stroke:none}
+/* hero diagram, projects page: colours are written into the SVG as attributes, so match on those */
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#f3e6c8"]{fill:var(--land)}
+html[data-palette]:not([data-palette="classic"]) #bm [stroke="#f3e6c8"]{stroke:var(--halo)}
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#1f5d63"]{fill:var(--water)}
+html[data-palette]:not([data-palette="classic"]) #bm [stroke="#5fa8b8"]{stroke:var(--k-wave)}
+html[data-palette]:not([data-palette="classic"]) #bm [stroke="#e9a93a"]{stroke:var(--cW)}
+html[data-palette]:not([data-palette="classic"]) #bm :is([fill="#fccc0a"],[fill="#e9a93a"]){fill:var(--cW)}
+html[data-palette]:not([data-palette="classic"]) #bm [stroke="#fccc0a"]{stroke:var(--cW)}
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#e9a93a"][opacity]{fill:var(--k-sun)}
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#c8452c"]{fill:var(--cS)}
+html[data-palette]:not([data-palette="classic"]) #bm [stroke="#c8452c"]{stroke:var(--cS)}
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#1b2a41"]{fill:var(--lab)}
+html[data-palette]:not([data-palette="classic"]) #bm [fill="#4b4636"]{fill:var(--mut)}
+html[data-palette]:not([data-palette="classic"]) #bm path[stroke="#1b2a41"]{stroke:var(--k-case)}
+html[data-palette]:not([data-palette="classic"]) #bm path[stroke="#1b2a41"]:is([stroke-dasharray],[stroke-width="3"]){stroke:var(--lab)}
+html[data-palette]:not([data-palette="classic"]) #bm circle[stroke="#1b2a41"]{stroke:var(--k-mkline)}
+html[data-palette]:not([data-palette="classic"]) #bm circle[fill="#f3e6c8"]{fill:var(--k-mk)}
+html[data-palette]:not([data-palette="classic"]) #bm .bst:is(:hover,.on) .ring{fill:var(--orange)}
+html[data-palette]:not([data-palette="classic"]) #bm .bst:focus-visible .ring{stroke:var(--k-focus);stroke-width:7}
+
+/* luggage tags: ink on a coloured tag, hole shows the page */
+html[data-palette]:not([data-palette="classic"]) .ltag{color:var(--k-tagink)}
+html[data-palette]:not([data-palette="classic"]) .ltag::before{box-shadow:0 0 0 4px var(--k-tagink)}
+/* postcard and timetable sheet: their own card stock */
+html[data-palette]:not([data-palette="classic"]) :is(.card,.sheet){--navy:var(--k-card-ink);--red:var(--k-card-red);background:var(--k-card);color:var(--k-card-ink);box-shadow:5px 6px 0 var(--k-shadow)}
+html[data-palette]:not([data-palette="classic"]) .card .stamp{outline-color:var(--k-card)}
+html[data-palette]:not([data-palette="classic"]) .pmark{box-shadow:inset 0 0 0 4px var(--k-card),inset 0 0 0 5.5px var(--k-card-red)}
+html[data-palette]:not([data-palette="classic"]) .tt .tr{border-bottom-color:var(--k-hair)}
+html[data-palette]:not([data-palette="classic"]) .tt .tr:nth-child(odd){background:color-mix(in srgb,var(--k-card-ink) 8%,var(--k-card))}
+/* dialog and the luggage-tag pages inside it */
+html[data-palette]:not([data-palette="classic"]) dialog#dlg::backdrop{background:var(--k-backdrop)}
+html[data-palette]:not([data-palette="classic"]) .leaf .pg{--ink:var(--navy);--mut:inherit;--acc:var(--red);--card:var(--k-row);--rule:var(--navy);--inv:var(--paper)}
+
+/* letterpress only: borough names get a paper halo so they survive the black water */
+html[data-palette="letterpress"] .boro{paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round}
+
+/* night edition only */
+html[data-palette="night"] :focus-visible{outline-color:#fccc0a}
+html[data-palette="night"] .hero :focus-visible{outline-color:#0b3fa8}
+html[data-palette="night"] .bar{border-bottom:3px solid #fccc0a}
+html[data-palette="night"] footer.end{border-top:3px solid #fccc0a}
+html[data-palette="night"] .office{background:#1e1d1b;outline-color:#f1e9d2}
+html[data-palette="night"] .ret a{background:#1e1d1b;outline:1.5px solid #f1e9d2}
+html[data-palette="night"] .ret a:hover{background:#2c2b27}
+html[data-palette="night"] :is(.btn,.pn button,.dx):hover{color:#131313}
+html[data-palette="night"] dialog#dlg{box-shadow:0 0 0 2px #fccc0a,10px 12px 0 #000}
+html[data-palette="night"] body::after{opacity:.16;mix-blend-mode:screen}
+
+/* ============================================================================
+   DRAFT TOOL: the "Colours" picker built by assets/palette.js. Delete with it.
+   ============================================================================ */
+.kpal{position:fixed;left:8px;bottom:8px;z-index:60;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;letter-spacing:0;text-transform:none;max-width:calc(100vw - 16px)}
+.kpal button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.kpal :focus-visible{outline:3px solid #0b3fa8;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.kpal-tab{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #111;border-radius:99px;padding:5px 11px 5px 7px;box-shadow:0 2px 8px #0005}
+.kpal-tab i{width:14px;height:14px;border-radius:50%;border:1.5px solid #111;background:conic-gradient(#c22f18 0 20%,#e9b530 0 40%,#1f5a3a 0 60%,#6fb0d2 0 80%,#35203f 0)}
+.kpal-tab small{font-weight:400;font-size:10.5px;opacity:.75}
+.kpal-panel{background:#fff;border:1.5px solid #111;border-radius:10px;padding:8px 10px 10px;box-shadow:0 4px 18px #0006;margin-bottom:6px;width:max-content;max-width:100%}
+.kpal-panel[hidden]{display:none}
+.kpal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 7px}
+.kpal-head b{font-size:12px}.kpal-head span{font-weight:400;font-size:10.5px;color:#555}
+.kpal-x{background:none;border:0;padding:2px 4px;font-size:12px;text-decoration:underline}
+.kpal-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kpal-sw{display:grid;gap:4px;justify-items:center;background:#fff;border:1.5px solid #bbb;border-radius:7px;padding:5px 5px 4px;min-width:74px}
+.kpal-sw:hover{border-color:#111}
+.kpal-sw[aria-pressed="true"]{border-color:#111;box-shadow:inset 0 0 0 1.5px #111;font-weight:700}
+.kpal-sw span.chips{display:flex;width:60px;height:22px;border:1px solid #1118;border-radius:3px;overflow:hidden}
+.kpal-sw span.chips i{flex:1}
+.kpal-sw span.nm{font-size:11px;white-space:nowrap}
+@media(max-width:560px){.kpal-list{grid-template-columns:repeat(3,minmax(0,1fr))}.kpal-sw{min-width:0}.kpal-panel{width:auto}.kpal-tab small{display:none}}
+@media print{.kpal{display:none}}

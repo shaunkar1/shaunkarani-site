@@ -1,0 +1,75 @@
+/* The Karani Line: welcome animation (pairs with intro.js).
+   intro.js adds these classes to <html>:
+     kl-intro-pending  from the moment the script runs until the overlay exists (navy cover, self-removing)
+     kl-intro-on       while the overlay is up and the page behind must not scroll */
+
+/* first-paint cover. The animation is the failsafe: if the script dies, the cover lets go by itself. */
+html.kl-intro-pending::before{content:"";position:fixed;inset:0;z-index:2147482999;background:var(--navy,#1b2a41);pointer-events:none;
+ animation:kl-cover-failsafe .5s 3.5s both}
+@keyframes kl-cover-failsafe{to{opacity:0;visibility:hidden}}
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html.kl-intro-pending::before{display:none}}
+
+.kl-intro{position:fixed;inset:0;z-index:2147483000;margin:0;color:var(--paper,#f3e6c8);outline:none;cursor:pointer;
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.kl-intro *{box-sizing:border-box}
+.kl-intro.kl-leaving{pointer-events:none}
+/* the bottom hem of the shutter, seen only while it lifts */
+.kl-intro::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;
+ background:linear-gradient(var(--must,#e9a93a) 0 12px,var(--red,#c8452c) 12px 22px,var(--navy,#1b2a41) 22px 30px)}
+.kl-in{position:absolute;inset:0;overflow:hidden;background:var(--navy,#1b2a41)}
+/* paper grain, same recipe as the posters */
+.kl-in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* beat 1: his sentence */
+.kl-s1{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:clamp(22px,5vw,72px);padding-bottom:clamp(70px,12vh,120px);pointer-events:none}
+.kl-kick{margin:0 0 clamp(14px,2.4vh,26px);font:700 clamp(12px,1.05vw,15px)/1.3 var(--disp,sans-serif);letter-spacing:.26em;text-transform:uppercase;color:var(--paper,#f3e6c8)}
+.kl-kick b{color:var(--must,#e9a93a);font-weight:700;letter-spacing:0;margin-right:.6em;font-size:1.25em}
+.kl-say{margin:0;max-width:15.5em;font:800 clamp(35px,6.3vw,96px)/.98 var(--disp,sans-serif);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.kl-say span{display:inline-block}
+.kl-say .kl-hi{color:var(--must,#e9a93a)}
+.kl-rule{width:clamp(70px,9vw,130px);height:6px;margin-top:clamp(18px,3vh,34px);background:var(--red,#c8452c);transform-origin:50% 50%}
+
+/* beats 2 to 4: headline slot, the line, the caption */
+.kl-stage{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(6px,1.6vh,18px);padding:clamp(18px,4vw,56px);padding-bottom:clamp(64px,10vh,96px);text-align:center}
+.kl-head{display:grid;width:100%;max-width:1200px;justify-items:center;align-items:end}
+.kl-head>*{grid-area:1/1;margin:0;min-width:0}
+.kl-own{align-self:center;font:800 clamp(38px,6.4vw,98px)/.95 var(--disp,sans-serif);text-transform:uppercase;letter-spacing:.01em}
+.kl-own i{font-style:normal;color:var(--must,#e9a93a)}
+.kl-ttl{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.kl-pre{margin:0 0 .5em;font:700 clamp(13px,1.5vw,21px)/1 var(--disp,sans-serif);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:var(--paper,#f3e6c8)}
+.kl-name{display:block;margin:0;overflow:hidden;white-space:nowrap;padding:.05em .09em .09em;
+ font:800 64px/.9 var(--disp,sans-serif);letter-spacing:.01em;text-transform:uppercase;color:var(--must,#e9a93a);text-shadow:.035em .04em 0 var(--red,#c8452c)}
+.kl-name span{display:inline-block}.kl-name .kl-sp{width:.24em}
+.kl-route{display:block;width:100%;max-width:1200px;height:auto;overflow:visible;flex:none}
+.kl-route .kl-ln{fill:none;stroke:var(--must,#e9a93a);stroke-linejoin:round}
+.kl-route .kl-dot{fill:var(--paper,#f3e6c8);stroke:var(--navy,#1b2a41);transform-box:fill-box;transform-origin:50% 50%}
+.kl-route text{font-family:var(--disp,sans-serif);font-weight:800;text-transform:uppercase;letter-spacing:.05em;fill:var(--paper,#f3e6c8)}
+.kl-route .kl-car{fill:var(--paper,#f3e6c8);stroke:var(--navy,#1b2a41)}.kl-route .kl-win{fill:var(--navy,#1b2a41)}.kl-route .kl-lamp{fill:var(--red,#c8452c)}
+.kl-cap{margin:0;max-width:33em;font:400 clamp(16.5px,1.55vw,22px)/1.5 var(--serif,Georgia,"Times New Roman",serif);color:var(--paper,#f3e6c8)}
+.kl-cap b{display:block;font-weight:400;font-style:italic;color:var(--must,#e9a93a)}
+
+.kl-skip{position:absolute;z-index:5;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8);border:2px solid var(--paper,#f3e6c8);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.kl-skip:hover{background:var(--paper,#f3e6c8);color:var(--navy,#1b2a41)}
+.kl-skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* still version: reduced motion, shown only from "Replay intro" */
+.kl-intro.kl-static{cursor:default;-webkit-user-select:text;user-select:text}
+.kl-static .kl-in{overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.kl-static .kl-in::after{position:fixed}
+.kl-static .kl-s1,.kl-static .kl-stage{position:static;flex:none;width:100%;pointer-events:auto}
+.kl-static .kl-s1{margin-top:auto;padding-bottom:0}.kl-static .kl-stage{margin-bottom:auto}
+.kl-static .kl-say{font-size:clamp(22px,2.6vw,36px);line-height:1.05;max-width:22em}
+.kl-static .kl-rule{height:4px}
+.kl-static .kl-own{display:none}
+.kl-static .kl-skip{position:fixed}
+
+/* "Replay intro" in the site footer */
+.kl-replay{background:none;border:0;padding:4px 6px;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer}
+.kl-replay:hover{color:var(--must,#e9a93a)}
