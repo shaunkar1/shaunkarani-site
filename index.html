@@ -4,7 +4,7 @@
 <meta name="description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map.">
 <meta property="og:title" content="Shaun Karani"><meta property="og:description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
 <style>html.kl-intro-pending body{visibility:hidden}</style><script>(function(){try{var q=new URLSearchParams(location.search),v=q.get('intro'),f=/^[abcd]$/.test(v||'');if(!f)v=localStorage.getItem('kl-intro-variant')||'a';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('nointro')&&!q.has('introAt')&&(f||!location.hash)){var d=document.documentElement;d.classList.add('kl-intro-pending');d.style.background={a:'#1b2a41',b:'#ecdcb9',c:'#1f5d63',d:'#0b0b0b'}[v]||'#1b2a41';window.__klUnhide=function(){d.classList.remove('kl-intro-pending');d.style.background=''};setTimeout(window.__klUnhide,4000)}}catch(e){}})()</script><script src="assets/intro-loader.js?v=4"></script></head>
 <body>
 <nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="campus.html">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
@@ -39,7 +39,7 @@
 (['assets/content.js','assets/map.js','assets/geo.js','assets/core.js','assets/poster.js']);
 var W,ORDER,M,cur=null;
 function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function poster(st,decor){return KL.station(st,!decor)}var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
- ORDER=[];W.ITEMS.forEach(function(x){if(ORDER.indexOf(x.st)<0)ORDER.push(x.st)});
+ ORDER=['bx','pr','ffm','dot','bal','nbc','li']; /* school first, then work in date order */
  KL.foot();$('#hname').textContent=SITE.name;$('#htag').textContent=SITE.tagline;
  var mob=matchMedia('(max-width:1000px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),FULL=mob.matches?[14,6,1052,930]:[62,6,972,930];
  M=W.map($('#m'),{vbox:FULL,casing:1,roundBul:1,radius:30,train:1});
@@ -54,8 +54,10 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
   (H.tr||'').split(' ').filter(Boolean).forEach(function(t,i){var c=W.TC[t]||'#555',R=big?9:6.6,bx=x+(big?24:19)+i*(R*2+1.5);M.el('circle',{class:'hb',cx:bx,cy:y,r:R,style:'fill:'+c},g);M.el('text',{class:'hbt',x:bx,y:y+R*.4,'text-anchor':'middle',style:'font-size:'+(R*1.25)+'px;fill:'+(c=='#fccc0a'?'#000':'#fff')},g).textContent=t})})();
 
  /* wall */
- $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(KL.stopName(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'}).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus Loop<small>Ten stops at Princeton</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav>';
+ var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(KL.stopName(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
+ $('#wall').classList.add('split');
+ $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus Loop<small>Ten stops at Princeton</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */

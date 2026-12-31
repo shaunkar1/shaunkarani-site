@@ -170,3 +170,16 @@ dialog#dlg::backdrop{background:#101a2bd9}
  #detail{max-height:none;overflow:visible;padding:0}.dgrid{grid-template-columns:1fr}.dgrid .pw{max-width:230px}
 }
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;transform:scale(1.25)}}
+
+/* poster wall split: school | bar | work in date order */
+.wall.split{grid-template-columns:calc((100% - 67px)/4) 3px minmax(0,1fr);gap:0 16px}
+.wall.split .grp{display:grid;gap:14px 16px;align-content:start;min-width:0}
+.wall.split .wkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}
+.wall.split .gbar{background:var(--navy);border-radius:2px}
+.wall.split .glab{font:700 12px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin:0 0 -4px}
+@media(max-width:1000px){
+ .wall.split{grid-template-columns:minmax(0,1fr);gap:14px 0}
+ .wall.split .sch,.wall.split .wkg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wall.split .sch .glab{grid-column:1/-1}
+ .wall.split .gbar{height:3px}
+}
