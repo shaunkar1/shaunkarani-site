@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Campus</title>
+<meta name="description" content="What Shaun Karani has run and joined at Princeton, drawn as ten travel posters on one campus loop: clubs founded, a conference, a hackathon, advising, and more.">
+<meta property="og:title" content="Shaun Karani — Campus"><meta property="og:description" content="What Shaun Karani has run and joined at Princeton, drawn as ten travel posters on one campus loop: clubs founded, a conference, a hackathon, advising, and more."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/campus.css"><link rel="stylesheet" href="assets/palettes.css">
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="campus.html" aria-current="page">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
+<main>
+<div class="top">
+ <div>
+  <div class="hero chero grain">
+   <header><h1><small>All aboard the</small>Campus Loop</h1><p>Ten stops &middot; Princeton, N.J.</p></header>
+   <div id="cm"></div>
+   <footer><b>Shaun Karani</b><span><a href="index.html">&larr; Back to the main line</a></span></footer>
+  </div>
+ </div>
+ <div class="wallcol">
+  <p class="lab k" style="margin:0 0 6px">The campus loop</p>
+  <h2>Ten stops, <i>one loop.</i></h2>
+  <p>What I&rsquo;ve run and joined at Princeton, printed as ten posters. Pick a poster, or a stop on the loop, to read the small print.</p>
+  <div class="cwall" id="cwall"></div>
+ </div>
+</div>
+<noscript><ol>
+ <li>Princeton Private Equity: Co-Founder and Director</li><li>Claude Builder Club @ Princeton: Founder and President</li>
+ <li>Business Today: Asst. Director of 50th International Conference</li><li>HackPrinceton: Director of Partnerships, Fall 2023 and Spring 2024</li>
+ <li>Princeton Center for Career Development: Peer Career Advisor</li><li>BSE Interactor Program: Engineering Adviser</li><li>Outdoor Action: OA Leader</li>
+ <li>Tower Club: Technology Chair</li><li>The Daily Princetonian: Writer</li><li>University Store Board of Trustees: Student Trustee</li></ol></noscript>
+<section class="blk" id="stops"><div class="rule"><h2><small>Ten stops in four parts</small>Stop by Stop</h2></div><div id="clist"></div></section>
+<section class="blk" id="return"><div class="rule"><h2><small>Back on the main line</small>Return Journey</h2></div><div class="ret cret">
+ <a href="index.html"><b>The Line</b><small>The map and the station posters: every place Shaun has worked or studied.</small></a>
+ <a href="projects.html"><b>Projects Branch</b><small>Side trips: the things he has built.</small></a>
+ <a href="index.html#postcard"><b>Send a Postcard</b><small>Contact.</small></a></div></section>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return campusStart();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/poster.js','assets/campus.js']);
+</script>
+<script src="assets/palette.js" defer></script>
+</body></html>

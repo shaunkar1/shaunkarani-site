@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css"><link rel="stylesheet" href="assets/intro.css">
 </head>
 <body>
-<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="campus.html">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
 <main>
 <div class="top">
  <div class="herocol">
@@ -32,8 +32,8 @@
 <section class="blk" id="luggage"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
 <section class="blk" id="postcard"><div class="rule"><h2><small>Contact</small>Send a Postcard</h2></div><div class="card" id="card"></div></section>
 </main>
-<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
-<script>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>if(location.hash=='#campus')location.replace('campus.html');
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
 (['assets/content.js','assets/map.js','assets/geo.js','assets/core.js','assets/poster.js']);
@@ -55,13 +55,13 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
 
  /* wall */
  $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(KL.stopName(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'}).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="#luggage">Luggage tags<small>About, Campus</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus Loop<small>Ten stops at Princeton</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
- var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','var(--tag3)']];
- $('#ltags').innerHTML=TAGS.map(function(t){var prj=t[0]=='Projects',in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?'Take the branch line':'Open the tag')+' &rarr;</em>';
-  return '<div class="ltagw">'+(prj?'<a class="ltag" href="projects.html" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','Ten stops on the Campus Loop: what he has run and joined at Princeton.','var(--tag3)']];
+ $('#ltags').innerHTML=TAGS.map(function(t){var LK={Projects:['projects.html','Take the branch line'],Campus:['campus.html','Ride the Campus Loop']},prj=LK[t[0]],in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?prj[1]:'Open the tag')+' &rarr;</em>';
+  return '<div class="ltagw">'+(prj?'<a class="ltag" href="'+prj[0]+'" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
  $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
  function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];if(!t)return;if(cur)back(1);
   KL.show('<div class="leaf"><p class="lab k">Luggage tag &middot; '+t[1]+'</p><h2>'+sec+'</h2><div class="pg">'+page(sec)+'</div></div>',sec,'#'+sec.toLowerCase())}
