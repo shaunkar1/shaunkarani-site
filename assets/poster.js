@@ -64,7 +64,7 @@ pr:{verb:'Change at the Junction for',lines:['Princeton'],bg:'#ea8226',blk:'#1d1
  s+=R(0,252,300,24,G)+poly('118,252 182,252 214,276 86,276',C);
  s+=tree(14,196,34,G2,K)+circ(40,222,22,G)+tree(288,188,36,G2,K)+circ(262,224,20,G);
  s+=gull(120,44,.8,K)+gull(92,28,.6,K);return s}},
-nbc:{verb:'Meet me at',lines:['NBCUniversal'],bg:'#14213d',blk:'#c8362a',ink:C,acc:'#f0c96a',top:1,art:function(){var B2='#223a66',B3='#2f4f8c',Y='#f0c96a',Y2='#d9a441',Y3='#b8842f',Rd='#c8362a',s='';
+nbc:{verb:'Meet me at',lines:['NBCUniversal'],bg:'#14213d',blk:'#c8362a',ink:C,acc:'#f0c96a',art:function(){var B2='#223a66',B3='#2f4f8c',Y='#f0c96a',Y2='#d9a441',Y3='#b8842f',Rd='#c8362a',s='';
  s+=poly('150,276 10,0 66,0',B2)+poly('150,276 234,0 290,0',B2)+poly('150,276 120,0 150,0','#1b2c52');
  s+=R(14,118,66,158,B3)+grid(22,128,5,10,6,8,5,6,Y)+R(220,100,66,176,B3)+grid(228,110,5,11,6,8,5,6,Y)+R(60,160,34,116,'#1b2c52')+R(206,150,34,126,'#1b2c52');
  s+=R(98,156,104,120,Y3)+R(110,96,80,180,Y2)+R(126,26,48,250,Y)+R(147,6,6,22,Y);
