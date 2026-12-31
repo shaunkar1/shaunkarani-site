@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — tab icon options (draft)</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;padding:28px;background:#dfe9ea;color:#1b2a41;font:16px/1.45 system-ui,sans-serif}
+h1{font:900 30px/1.1 Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+p{margin:0 0 20px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border:2px solid #1b2a41;padding:16px;box-shadow:5px 6px 0 #1b2a4125}
+.card h2{font:800 17px/1.2 system-ui;margin:0 0 4px}.card small{display:block;color:#445;margin:0 0 12px}
+.row{display:flex;align-items:flex-end;gap:16px;margin:0 0 12px}
+.row svg{display:block}
+.tab{display:flex;align-items:center;gap:8px;background:#e9edf2;border-radius:9px 9px 0 0;padding:8px 12px;font:13px system-ui;width:210px;border:1px solid #c5ccd6;border-bottom:0}
+.tab.dark{background:#2b2f36;color:#eee;border-color:#111}
+.tab svg{flex:none}
+</style></head><body>
+<h1>Tab icon options</h1>
+<p>Each icon is shown large, at phone home-screen size, and at the real 32 and 16 pixel sizes it has in a browser tab, on a light and a dark tab.</p>
+<div class="grid" id="g"></div>
+<script>
+var N='#1b2a41',C='#f3e6c8',Y='#fccc0a',O='#ff6319',B='#2f6d9a',R='#c8452c';
+function star(cx,cy,r1,r2){var s=[];for(var k=0;k<10;k++){var r=k%2?r2:r1,a=-Math.PI/2+k*Math.PI/5;s.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return s.join(' ')}
+var ICONS=[
+ ['A','K bullet','A subway-style route bullet for your own line: gold K on navy.',
+  '<circle cx="32" cy="32" r="30" fill="'+N+'"/><text x="32" y="46" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="40" fill="'+Y+'">K</text>'],
+ ['B','SK bullet','Your initials in an orange route bullet.',
+  '<circle cx="32" cy="32" r="30" fill="'+O+'"/><text x="32" y="43" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" letter-spacing="-1.5" fill="#fff">SK</text>'],
+ ['C','Two lines','The yellow and orange lines crossing at one station, on the map\u2019s blue.',
+  '<rect width="64" height="64" rx="12" fill="'+B+'"/><path d="M-4 50 Q22 48 32 32 T68 12" fill="none" stroke="'+O+'" stroke-width="9" stroke-linecap="round"/><path d="M14 -4 Q18 22 32 32 T54 68" fill="none" stroke="'+Y+'" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="'+N+'" stroke-width="5"/>'],
+ ['D','Home star','The Forest Hills star from the poster.',
+  '<rect width="64" height="64" rx="12" fill="'+N+'"/><polygon points="'+star(32,34,25,10.5)+'" fill="'+R+'" stroke="'+C+'" stroke-width="3" stroke-linejoin="round"/>'],
+ ['E','Mini poster','A tiny travel poster: sun, skyline band, and the line running through.',
+  '<rect width="64" height="64" rx="8" fill="'+C+'"/><rect x="6" y="6" width="52" height="52" fill="'+B+'"/><circle cx="43" cy="21" r="9" fill="'+C+'"/><rect x="6" y="44" width="52" height="14" fill="'+N+'"/><path d="M6 40 Q24 40 32 30 T58 20" fill="none" stroke="'+Y+'" stroke-width="6"/><circle cx="32" cy="30" r="5.5" fill="#fff" stroke="'+N+'" stroke-width="3.5"/>'],
+ ['F','Train front','The front of a train with your K in the route window.',
+  '<rect width="64" height="64" rx="12" fill="'+C+'"/><path d="M12 54V22Q12 8 32 8T52 22V54Z" fill="'+B+'" stroke="'+N+'" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="24" width="28" height="14" rx="2" fill="#dff1f5" stroke="'+N+'" stroke-width="3"/><circle cx="32" cy="15.5" r="5.5" fill="'+Y+'" stroke="'+N+'" stroke-width="2"/><circle cx="20" cy="46" r="3.5" fill="'+Y+'"/><circle cx="44" cy="46" r="3.5" fill="'+Y+'"/><path d="M8 58H56" stroke="'+N+'" stroke-width="4" stroke-linecap="round"/>']
+];
+function svg(body,s){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="'+s+'" height="'+s+'">'+body+'</svg>'}
+document.getElementById('g').innerHTML=ICONS.map(function(i){return '<div class="card"><h2>'+i[0]+' \u00b7 '+i[1]+'</h2><small>'+i[2]+'</small><div class="row">'+svg(i[3],96)+svg(i[3],60)+svg(i[3],32)+svg(i[3],16)+'</div>'+
+ '<div class="tab">'+svg(i[3],16)+'<span>Shaun Karani</span></div><div class="tab dark">'+svg(i[3],16)+'<span>Shaun Karani</span></div></div>'}).join('');
+</script>
+</body></html>
