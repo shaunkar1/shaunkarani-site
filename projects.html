@@ -41,7 +41,7 @@
 <script>
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
-(['assets/content.js?v=5','assets/poster.js?v=7']);
+(['assets/content.js?v=6','assets/poster.js?v=7']);
 function start(){var esc=KL.esc,P=KL.projects();KL.foot();
  var COL=[['var(--red)','#f3e6c8'],['var(--teal)','#f3e6c8'],['var(--must)','#1b2a41'],['#f3e6c8','#1b2a41']],N='var(--navy)';
  function engine(name,c,ink){var up=name.toUpperCase(),w=up.split(' '),lines=[up];
@@ -52,7 +52,7 @@ function start(){var esc=KL.esc,P=KL.projects();KL.foot();
    '<path d="M30,62Q40,30 72,22H88V62Z" fill="#fccc0a" stroke="'+N+'" stroke-width="4" stroke-linejoin="round"/><path d="M8,80H292" stroke="'+N+'" stroke-width="4"/><path d="M8,88H292" stroke="#fccc0a" stroke-width="5"/>'+
    '<circle cx="16" cy="74" r="6" fill="#fff6c9" stroke="'+N+'" stroke-width="3"/>'+t+
    [44,74,236,266].map(function(x){return '<circle cx="'+x+'" cy="107" r="11" fill="#f3e6c8" stroke="'+N+'" stroke-width="5"/><path d="M'+(x-5)+',107h10" stroke="'+N+'" stroke-width="3"/>'}).join('')+'</svg>'}
- document.getElementById('pt').innerHTML=P.map(function(p,i){var c=COL[i%COL.length];
+ document.getElementById('pt').innerHTML=P.map(function(p,i){var c=COL[{comida:0,kinvoice:1,radar:2,'tower-club':3}[p.id]]||COL[i%COL.length];
   return '<article class="pt-train" id="'+p.id+'" style="--c:'+c[0]+'"><span style="--i:'+i+';display:contents"></span>'+
    '<div style="--i:'+i+';display:flex;align-items:flex-end;flex:none">'+engine(p.name,c[0],c[1])+'<i class="pt-cpl"></i></div>'+
    '<div class="pt-car" style="--i:'+(i+.6)+'"><h2 style="position:absolute;left:-9999px">'+esc(p.name)+'</h2><div class="pt-meta"><span class="pt-tag">'+esc(p.tag||'')+'</span>'+
