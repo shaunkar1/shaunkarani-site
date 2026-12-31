@@ -246,13 +246,11 @@ window.campusStart=function(){
    (p.mine?'<p class="lead">'+esc(p.mine)+'</p>':'')+
    '<p class="terms">The small print: the picture is a generic scene, not the organization\u2019s own artwork, and this site is not affiliated with the organization.</p>'+
    '<div class="pn"><button data-go="'+pv.id+'">&larr; '+esc(pv.short)+'</button><button data-go="'+nx.id+'">'+esc(nx.short)+' &rarr;</button></div></div></div>','Poster: '+p.org,'#'+p.id,{prev:function(){openP(pv.id)},next:function(){openP(nx.id)},go:openP})}
- /* the line: stops slide in from the side as they scroll into view */
- if(TEXTMODE&&'IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-  $$('.cgrid.tx').forEach(function(g){g.classList.add('anim')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  $$('.cgrid.tx .ctext').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-  setTimeout(function(){$$('.cgrid.tx').forEach(function(g){g.classList.add('drawn')})},60);
-  setTimeout(function(){$$('.cgrid.tx .ctext').forEach(function(el){el.classList.add('in')})},6000)}
+ /* the line draws once on load and every stop slides in, top to bottom; nothing waits for scrolling */
+ if(TEXTMODE&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  $$('.cgrid.tx').forEach(function(g){g.classList.add('anim');
+   [].forEach.call(g.querySelectorAll('.ctext'),function(el,i){el.style.transitionDelay=Math.min(i*70,900)+'ms'})});
+  setTimeout(function(){$$('.cgrid.tx').forEach(function(g){g.classList.add('drawn')});$$('.cgrid.tx .ctext').forEach(function(el){el.classList.add('in')})},60)}
  $$('#ccols [data-id]').forEach(function(b){b.addEventListener('click',function(){openP(b.dataset.id)})});
  function route(){var h=location.hash.slice(1);if(!h)return;if(P.some(function(p){return p.id==h}))return openP(h);var el=document.getElementById(h);if(el){var r=document.documentElement.style;r.scrollBehavior='auto';el.scrollIntoView();r.scrollBehavior=''}}
  route();addEventListener('hashchange',route);
