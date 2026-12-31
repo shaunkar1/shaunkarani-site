@@ -130,15 +130,30 @@ var ROLES=[
   s+=R(132,160,36,90,N)+R(137,166,26,48,'#8fc2b4')+R(137,220,26,24,T)+circ(162,217,2.2,C);
   s+=R(0,250,300,22,'#e9d7ad')+R(0,250,300,3,N);return s}}}
 ];
-/* ---------- Bronx Science: five posters. Facts are from Shaun's own profile; pictures are generic scenes. ---------- */
+/* ---------- Bronx Science: nine posters. About lines draw on The Science Survey (thesciencesurvey.com) for the League of Presidents, Senate, Advisory Board and Big Sibs. Facts are from Shaun's own profile; pictures are generic scenes. ---------- */
 var HS=[
+{id:'league-of-presidents',org:'League of Presidents',short:'League of Presidents',role:'Director',
+ about:'The League of Presidents is the student body in charge of clubs at Bronx Science, more than 80 of them. Its directors run the club fairs, meet with the club presidents and help students start new clubs.',mine:'',
+ d:{verb:'Bronx Science',lines:['League of','Presidents'],sub:'Director',bg:'#a9cdc7',blk:'#c8452c',ink:C,acc:'#f6dc9a',art:function(){var T='#1f5d63',Y='#f6c544',Rd='#c8452c',s='',K=[Rd,Y,T,N,'#e8684a'];
+  s+=circ(236,56,34,C)+line('M10,30Q150,74 290,30',N,3);
+  for(var i=0;i<8;i++){var x=24+i*36,y=36+Math.sin((i+.5)/8*Math.PI)*20;s+=poly(x+','+y+' '+(x+26)+','+y+' '+(x+13)+','+(y+30),K[i%5])}
+  for(i=0;i<5;i++){var x2=18+i*56;s+=R(x2,150+(i%2)*14,44,96,K[(i+2)%5])+R(x2+6,160+(i%2)*14,32,22,C)+R(x2+20,116+(i%2)*14,4,36,N)+poly((x2+24)+','+(116+(i%2)*14)+' '+(x2+46)+','+(124+(i%2)*14)+' '+(x2+24)+','+(132+(i%2)*14),K[i%5])}
+  s+=R(0,244,300,28,N);return s}}},
 {id:'math-bulletin',org:'Math Bulletin',short:'Math Bulletin',role:'Editor-in-Chief',
- about:'The student math publication at Bronx Science.',mine:'',
+ about:'The student math publication at Bronx Science: articles, problems and puzzles written by students.',mine:'',
  d:{verb:'Bronx Science',lines:['Math','Bulletin'],sub:'Editor-in-Chief',bg:'#f1c453',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',s='';
   s+=circ(236,58,34,C)+R(40,44,170,200,C)+R(40,44,170,200,'none',' stroke="'+N+'" stroke-width="4"')+R(40,44,170,30,N);
   for(var i=1;i<7;i++)s+=R(52+i*22,84,1.5,150,'#d9c9a0')+R(52,84+i*22,146,1.5,'#d9c9a0');
   s+=R(52,84,3,150,N)+R(52,231,146,3,N)+line('M58,222Q118,60 192,96',Rd,5,' stroke-linecap="round"')+circ(118,146,6,T)+circ(170,100,6,T);
   s+=poly('226,236 286,236 226,150',T)+R(226,222,14,14,'none',' stroke="'+C+'" stroke-width="2.5"')+R(222,112,60,8,N)+R(232,120,7,26,N)+R(264,120,7,26,N)+R(0,246,300,26,N);return s}}},
+{id:'senate',org:'Student Organization Senate',short:'Senate',role:'Senate Leader',
+ about:'The Senate is part of the Student Organization, Bronx Science\u2019s student government. Senators from every homeroom vote on amendments and elect leaders, and the Senate Leader runs the meetings.',mine:'',
+ d:{verb:'Bronx Science',lines:['Senate'],sub:'Senate Leader',bg:'#f1c453',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',s='';
+  s+=circ(150,70,52,C);
+  s+='<g transform="rotate(-32 150 96)">'+R(104,74,92,40,Rd,' rx="6"')+R(98,70,14,48,N,' rx="3"')+R(188,70,14,48,N,' rx="3"')+R(143,112,14,92,N,' rx="5"')+'</g>';
+  s+=R(150,196,96,12,N,' rx="4"')+R(140,208,116,10,T,' rx="3"');
+  for(var j=0;j<2;j++)for(var i=0;i<8;i++)s+=circ(22+i*37+(j?18:0),232+j*18,11,j?T:N);
+  s+=R(0,252,300,20,N);return s}}},
 {id:'cybersecurity-club',org:'Cybersecurity and Ethical Hacking Club',short:'Cybersecurity Club',role:'President',
  about:'A student club for cybersecurity and ethical hacking at Bronx Science.',
  mine:'National Cybersecurity Scholarship Foundation Scholar, twice. Top 5% of 50,000 in CyberStart.',
@@ -147,25 +162,39 @@ var HS=[
   s+='<path d="M150,36L232,64V140Q232,206 150,244Q68,206 68,140V64Z" fill="'+T+'" stroke="'+C+'" stroke-width="5"/>';
   s+='<path d="M124,128V104a26,26 0 0 1 52,0V128" fill="none" stroke="'+C+'" stroke-width="11"/>'+R(108,126,84,66,Y,' rx="8"')+circ(150,152,9,N)+R(146.5,154,7,20,N);
   s+=R(0,252,300,20,'#0e2028');return s}}},
+{id:'advisory-board',org:'Principal\u2019s Advisory Board',short:'Advisory Board',role:'Member',
+ about:'A board of students that meets with the principal and other school officials, about once a month, to raise student concerns.',mine:'',
+ d:{verb:'Bronx Science',lines:['Principal\u2019s','Advisory Board'],sub:'Member',bg:'#f2c9a0',blk:'#1f5d63',ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',Y='#e9b44c',s='',K=[Rd,T,N,Y,Rd,T,N];
+  s+=R(96,18,108,70,C)+R(96,18,108,70,'none',' stroke="'+N+'" stroke-width="4"')+R(108,32,60,5,N)+R(108,44,84,5,T)+R(108,56,48,5,Rd)+R(148,88,4,22,N);
+  for(var i=0;i<7;i++){var a=Math.PI*(i/6),x=150-Math.cos(a)*112,y=186-Math.sin(a)*62;s+=circ(x,y-22,13,K[i])+R(x-15,y-8,30,34,K[i],' rx="9"')}
+  s+=ell(150,206,118,38,N)+ell(150,200,118,38,'#8a5a36')+ell(150,198,96,26,'#a8713f');
+  s+=R(0,250,300,22,T);return s}}},
+{id:'big-sibs',org:'Big Sibs',short:'Big Sibs',role:'Big Sib',
+ about:'Big Sibs are seniors assigned to ninth-grade homerooms. They meet their Little Sibs at orientation and help them settle in through the first year.',mine:'',
+ d:{verb:'Bronx Science',lines:['Big Sibs'],sub:'Big Sib',bg:'#e8684a',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Y='#f6c544',s='';
+  s+=circ(214,74,50,Y)+gull(40,44,.8,N)+gull(74,66,.6,N);
+  s+='<path d="M0,196Q90,160 170,188T300,176V272H0Z" fill="'+T+'"/>';
+  s+=circ(118,96,22,N)+R(94,122,48,92,N,' rx="16"')+R(100,206,16,48,N)+R(120,206,16,48,N);
+  s+=circ(188,140,16,C)+R(171,160,34,58,C,' rx="12"')+R(175,212,11,42,C)+R(190,212,11,42,C);
+  s+=line('M142,150L172,172',N,9,' stroke-linecap="round"')+R(196,166,20,24,Y,' rx="4"');
+  s+=R(0,250,300,22,N);return s}}},
+{id:'national-honor-society',org:'National Honor Society',short:'National Honor Society',role:'Member',
+ about:'The National Honor Society recognizes high school students for scholarship, service, leadership and character.',mine:'',
+ d:{verb:'Bronx Science',lines:['National','Honor Society'],sub:'Member',bg:'#1f5d63',blk:'#c8452c',ink:C,acc:'#f6dc9a',art:function(){var Y='#f6c544',Rd='#c8452c',s='';
+  for(var i=0;i<12;i++){var a=i/12*Math.PI*2;s+=line('M'+(150+Math.cos(a)*92)+','+(118+Math.sin(a)*92)+'L'+(150+Math.cos(a)*118)+','+(118+Math.sin(a)*118),'#2f7a80',7,' stroke-linecap="round"')}
+  s+=poly('112,150 150,196 132,262 100,236 76,252',Rd)+poly('188,150 150,196 168,262 200,236 224,252',N);
+  s+=circ(150,118,66,Y)+circ(150,118,52,C)+star(150,118,34,Rd);return s}}},
 {id:'congressional-debate',org:'Congressional Debate',short:'Congressional Debate',role:'Debater',
- about:'A speech and debate event modelled on a legislature: students write bills and argue them on the floor.',
+ about:'A speech and debate event modelled on a legislature: students write bills, give speeches for and against them, and question each other on the floor.',
  mine:'3\u00d7 national and 6\u00d7 regional finalist, 2\u00d7 Tournament of Champions qualifier.',
  d:{verb:'Bronx Science',lines:['Congressional','Debate'],sub:'Debater',bg:'#a9cdc7',blk:N,ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',s='';
   s+=circ(150,96,84,'#f6dc9a')+'<path d="M96,150a54,62 0 0 1 108,0Z" fill="'+C+'"/>'+R(145,62,10,30,C)+circ(150,60,7,Rd)+R(88,148,124,10,N);
   for(var i=0;i<7;i++)s+=R(96+i*17.5,158,8,52,C);
   s+=R(60,208,180,10,N)+R(44,218,212,16,C)+R(30,234,240,38,T);
   s+=R(132,196,36,62,Rd)+R(126,190,48,8,N)+R(148.5,160,3,32,N)+circ(150,158,6,N);return s}}},
-{id:'congressional-clash',org:'The Congressional Clash',short:'Congressional Clash',role:'Director',
- about:'Debate tournaments for high-schoolers where every registration dollar goes to Doctors Without Borders.',
- mine:'Director since 2021.',
- d:{verb:'Now presenting',lines:['Congressional','Clash'],sub:'Director',bg:'#e8684a',blk:'#1f5d63',ink:C,acc:'#f6dc9a',art:function(){var Y='#f6c544',T='#1f5d63',s='';
-  s+=poly('0,0 300,0 300,40 0,70',N);for(var i=0;i<9;i++)s+=poly((6+i*34)+',48 '+(34+i*34)+',45 '+(20+i*34)+',76',i%2?Y:C);
-  s+=star(150,116,30,Y);
-  [[70,1],[230,-1]].forEach(function(q){var x=q[0];s+=poly((x-30)+',170 '+(x+30)+',170 '+(x+22)+',250 '+(x-22)+',250',N)+R(x-36,162,72,10,C)+R(x-1.5,128,3,36,C)+circ(x,126,6,C)+line('M'+(x+q[1]*44)+',150 q'+(q[1]*14)+',-12 '+(q[1]*4)+',-26',C,4,' stroke-linecap="round"')});
-  s+=R(0,250,300,22,T);return s}}},
-{id:'research-program',org:'Math and Computer Science Research Program',short:'Research Program',role:'Student researcher',
- about:'Bronx Science\u2019s research program in mathematics and computer science.',mine:'',
- d:{verb:'Bronx Science',lines:['Research','Program'],sub:'Math and Computer Science',bg:'#f2c9a0',blk:'#1f5d63',ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',Y='#e9b44c',s='';
+{id:'research-program',org:'Math and Computer Science Research',short:'Math and CS Research',role:'Student researcher',
+ about:'Bronx Science runs a multi-year research program with a track for mathematics alongside biology, physical science and social science. Students work on an independent project.',mine:'',
+ d:{verb:'Bronx Science',lines:['Math and CS','Research'],sub:'Student researcher',bg:'#f2c9a0',blk:'#1f5d63',ink:C,acc:'#f6c544',art:function(){var T='#1f5d63',Rd='#c8452c',Y='#e9b44c',s='';
   s+=circ(70,62,36,C);
   var P=[[150,60],[86,128],[214,128],[54,206],[122,206],[182,206],[250,206]];
   [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(function(e){s+=line('M'+P[e[0]]+'L'+P[e[1]],N,5)});
