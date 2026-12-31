@@ -11,10 +11,12 @@
 <main>
 <div class="cpage"><div class="ccols" id="ccols"></div></div>
 <noscript><p style="max-width:900px;margin:20px auto;padding:0 40px">This page lists what Shaun has run and joined at Princeton and at Bronx Science. It needs JavaScript to draw the posters.</p></noscript>
-<section class="blk" id="return"><div class="rule"><h2><small>Back on the main line</small>Return Journey</h2></div><div class="ret cret">
- <a href="index.html"><b>The Line</b><small>The map and the station posters: every place Shaun has worked or studied.</small></a>
- <a href="projects.html"><b>Projects Branch</b><small>Side trips: the things he has built.</small></a>
- <a href="contact.html"><b>Send a Postcard</b><small>Contact.</small></a></div></section>
+<style>.go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:44px auto 34px;padding:0 24px}
+.go3 a{display:block;text-align:center;background:var(--navy);color:var(--paper);text-decoration:none;font:900 clamp(18px,2vw,26px)/1.1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:22px 14px;border:3px solid var(--navy);box-shadow:6px 7px 0 #1b2a4130;transition:transform .12s}
+.go3 a:hover{background:var(--red);transform:translate(-2px,-2px)}
+@media(max-width:700px){.go3{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.go3 a{transition:none}.go3 a:hover{transform:none}}</style>
+<nav class="go3" aria-label="More pages"><a href="index.html">The Line</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
 </main>
 <footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
 <script>
