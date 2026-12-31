@@ -5,7 +5,12 @@
 <meta property="og:title" content="Shaun Karani"><meta property="og:description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
-<style>html.kl-intro-pending body{visibility:hidden}</style><script>(function(){try{var q=new URLSearchParams(location.search),v=q.get('intro'),f=/^[abcd]$/.test(v||'');if(!f)v=localStorage.getItem('kl-intro-variant')||'a';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('nointro')&&!q.has('introAt')&&(f||(!location.hash&&!sessionStorage.getItem('kl-intro-seen')))){var d=document.documentElement;d.classList.add('kl-intro-pending');d.style.background={a:'#1b2a41',b:'#ecdcb9',c:'#1f5d63',d:'#0b0b0b'}[v]||'#1b2a41';window.__klUnhide=function(){d.classList.remove('kl-intro-pending');d.style.background=''};setTimeout(window.__klUnhide,4000)}}catch(e){}})()</script><script src="assets/intro-loader.js?v=6"></script></head>
+<style>html.kl-intro-pending body{visibility:hidden}</style><script>(function(){try{var q=new URLSearchParams(location.search),v=q.get('intro'),f=/^[a-g]$/.test(v||'');if(!f)v=localStorage.getItem('kl-intro-variant')||'a';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('nointro')&&!q.has('introAt')&&(f||(!location.hash&&!sessionStorage.getItem('kl-intro-seen')))){var d=document.documentElement;d.classList.add('kl-intro-pending');d.style.background={a:'#1b2a41',b:'#ecdcb9',c:'#1f5d63',d:'#0b0b0b'}[v]||'#1b2a41';window.__klUnhide=function(){d.classList.remove('kl-intro-pending');d.style.background=''};setTimeout(window.__klUnhide,4000)}}catch(e){}})()</script><script src="assets/intro-loader.js?v=7"></script><style>.go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:34px auto 0;padding:0 24px}
+.go3 a{display:block;text-align:center;background:var(--navy);color:var(--paper);text-decoration:none;font:900 clamp(18px,2vw,26px)/1.1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:22px 14px;border:3px solid var(--navy);box-shadow:6px 7px 0 #1b2a4130;transition:transform .12s}
+.go3 a:hover{background:var(--red);transform:translate(-2px,-2px)}
+@media(max-width:700px){.go3{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.go3 a{transition:none}.go3 a:hover{transform:none}}</style>
+</head>
 <body>
 <nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <main>
@@ -26,8 +31,9 @@
   <div id="detail" hidden></div>
  </div>
 </div>
-<section class="blk" id="sidetrips"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
-<section class="blk" id="luggage"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
+<nav class="go3" aria-label="More pages"><a href="campus.html">Campus Experience</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+<section class="blk" id="sidetrips" style="display:none"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
+<section class="blk" id="luggage" style="display:none"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
 
 </main>
 <footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
@@ -56,7 +62,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Projects<small>Things I\u2019ve built</small></a><a href="campus.html">Campus<small>Clubs I\u2019ve led and joined</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Projects<small>Things I\u2019ve built</small></a><a href="campus.html">Campus<small>Clubs I\u2019ve led and joined</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
