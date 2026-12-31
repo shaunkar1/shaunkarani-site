@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Projects</title>
+<meta name="description" content="Projects by Shaun Karani, posted as ad cards above the windows of a subway car: Comida, KinVoice, RADAR, and the Tower Club website.">
+<meta property="og:title" content="Shaun Karani — Projects"><meta property="og:description" content="Projects by Shaun Karani, posted as ad cards above the windows of a subway car: Comida, KinVoice, RADAR, and the Tower Club website."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Projects, option 4: car ad cards. The inside of a subway car, seen straight on.
+   Each project is an ad card in the rack above the windows; picking one pulls it down as a placard. */
+.pj-wrap{max-width:1280px;margin:0 auto;padding:26px 24px 0;--pj-wall:var(--paper2,#e6d8b4);--pj-card:var(--k-card,#fbf6ea);--pj-ink:var(--k-card-ink,var(--navy));--pj-sky:color-mix(in srgb,var(--teal) 30%,var(--paper));--pj-dark:#10161f;--pj-shadow:var(--k-shadow,#1b2a4130)}
+.pj-kick{display:flex;align-items:center;gap:10px;font:700 13px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.pj-bul{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--navy);font:900 15px/1 Helvetica,Arial,sans-serif;letter-spacing:0;flex:none}
+.pj-wrap h1{font:900 clamp(40px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;color:var(--teal);margin:0;letter-spacing:.01em;white-space:normal}
+.pj-wrap h1 i{font-style:normal;color:var(--red)}
+.pj-sub{font:19px/1.5 var(--serif);max-width:44em;margin:10px 0 22px}
+
+/* the car */
+.pj-car{border:4px solid var(--navy);border-radius:28px 28px 6px 6px;overflow:hidden;background:var(--pj-wall);box-shadow:8px 9px 0 var(--pj-shadow)}
+.pj-ceil{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:12px 24px 11px;background:var(--k-surf,var(--navy));color:var(--k-surf-ink,var(--paper))}
+.pj-ceil>b{font:800 15px/1.1 var(--disp);letter-spacing:.2em;text-transform:uppercase}
+.pj-vent{flex:1 1 60px;min-width:40px;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 12px);opacity:.4}
+.pj-sign{display:flex;align-items:center;gap:12px;background:var(--pj-dark);border:3px solid var(--must);padding:7px 14px 6px;min-width:0;max-width:100%}
+.pj-sign small{font:700 11px/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:#f4f9fb;white-space:nowrap}
+.pj-sign span{font:700 17px/1.1 ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffcf3f;min-width:0;overflow-wrap:anywhere}
+
+/* the ad rack */
+.pj-rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:14px 24px;list-style:none;background:var(--pj-card);border-top:4px solid var(--navy);border-bottom:4px solid var(--navy);position:relative}
+.pj-rack::before,.pj-rack::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--navy);opacity:.28}
+.pj-rack::before{top:5px}.pj-rack::after{bottom:5px}
+.pj-rack li{display:grid;min-width:0;position:relative;z-index:1}
+.pj-ad{display:grid;grid-template-columns:38% minmax(0,1fr);min-height:112px;padding:0;border:4px solid var(--navy);border-radius:0;background:var(--blk);color:var(--ink);text-align:left;cursor:pointer;font:inherit;letter-spacing:0;text-transform:none;position:relative;transition:transform .16s}
+.pj-ad:hover{transform:translateY(4px) rotate(-.6deg)}
+.pj-ad:focus-visible{outline:4px solid var(--k-focus,#0b3fa8);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.pj-pic{position:relative;overflow:hidden;display:block}
+.pj-pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pj-ad .pj-pic{border-right:4px solid var(--navy)}
+.pj-adt{display:grid;align-content:center;gap:5px;padding:9px 12px 8px;min-width:0}
+.pj-adt small{font:700 11px/1.1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.pj-adt b{font:900 clamp(19px,2.1vw,30px)/.98 var(--disp);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.pj-adt em{font:700 11.5px/1.25 var(--disp);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pj-ad[aria-expanded="true"]{background:transparent;border-style:dashed;color:var(--pj-ink)}
+.pj-ad[aria-expanded="true"]>*{opacity:.16}.pj-ad[aria-expanded="true"]>.pj-adt{opacity:0}
+.pj-ad[aria-expanded="true"]::after{content:"Pulled down \2193";position:absolute;inset:0;display:grid;place-items:center;font:800 13px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--pj-ink)}
+
+/* the window wall */
+.pj-zone{position:relative;display:grid;align-items:start;justify-items:center;min-height:330px;padding:66px 34px 30px;background:var(--pj-sky)}
+.pj-view{position:absolute;inset:0;overflow:hidden}
+.pj-sun{position:absolute;right:8%;top:70px;width:74px;height:74px;border-radius:50%;background:var(--must);border:4px solid var(--navy)}
+.pj-far,.pj-near{position:absolute;left:0;bottom:0;height:300px;display:block;max-width:none}
+.pj-far{width:3600px;animation:pj-far 46s linear infinite}
+.pj-near{width:3200px;animation:pj-near 3.6s linear infinite}
+@keyframes pj-far{to{transform:translateX(-1200px)}}
+@keyframes pj-near{to{transform:translateX(-400px)}}
+.pj-c1{fill:var(--teal)}.pj-c2{fill:var(--navy)}.pj-c3{fill:var(--pj-wall)}.pj-c4{fill:var(--must)}.pj-c5{fill:color-mix(in srgb,var(--teal) 62%,var(--paper))}
+.pj-s2{fill:none;stroke:var(--navy)}
+.pj-glass{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:24px 30px 22px;box-shadow:inset 0 0 0 22px var(--pj-wall)}
+.pj-glass i{border:4px solid var(--navy);border-radius:24px;box-shadow:0 0 0 30px var(--pj-wall)}
+.pj-bar{position:absolute;left:0;right:0;top:32px;height:14px;background:var(--must);border-top:4px solid var(--navy);border-bottom:4px solid var(--navy)}
+.pj-bar b{position:absolute;top:7px;left:calc(var(--x)*1%);width:8px;height:46px;margin-left:-4px;background:var(--navy);transform-origin:50% 0;animation:pj-sway 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--x)*-37ms)}
+.pj-bar b::after{content:"";position:absolute;left:50%;top:100%;width:30px;height:26px;margin:-3px 0 0 -15px;box-sizing:border-box;border:6px solid var(--navy);border-radius:5px 5px 13px 13px;background:transparent}
+@keyframes pj-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.pj-hint{position:relative;z-index:2;align-self:center;margin:26px 0 0;max-width:22em;text-align:center;background:var(--must);color:#12233b;border:4px solid var(--navy);padding:12px 18px 11px;font:800 17px/1.25 var(--disp);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:5px 6px 0 var(--pj-shadow)}
+
+/* the placard */
+.pj-plac{position:relative;z-index:3;width:100%;max-width:880px;display:grid;grid-template-columns:minmax(170px,32%) minmax(0,1fr);background:var(--pj-card);color:var(--pj-ink);border:4px solid var(--navy);box-shadow:8px 9px 0 var(--pj-shadow)}
+.pj-plac[hidden],.pj-hint[hidden]{display:none}
+.pj-plac:focus{outline:none}
+.pj-plac:focus-visible{outline:4px solid var(--k-focus,#0b3fa8);outline-offset:4px}
+.pj-plac::before,.pj-plac::after{content:"";position:absolute;bottom:100%;width:8px;height:26px;background:var(--navy)}
+.pj-plac::before{left:12%}.pj-plac::after{right:12%}
+.pj-plac .pj-pic{border-right:4px solid var(--navy);min-height:240px}
+.pj-body{padding:20px 24px 20px;min-width:0}
+.pj-no{font:700 12.5px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--k-card-red,var(--red));margin:0 0 6px}
+.pj-plac h2{font:900 clamp(34px,4.4vw,58px)/.95 var(--disp);letter-spacing:.015em;text-transform:uppercase;color:var(--pj-ink);margin:0 0 10px;padding:0;border:0;text-align:left;overflow-wrap:anywhere}
+.pj-tag{display:inline-block;margin:0 0 12px;padding:5px 10px 4px;background:var(--blk);color:var(--ink);border:3px solid var(--navy);font:700 12.5px/1.2 var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.pj-text{font:18px/1.55 var(--serif);margin:0 0 12px;max-width:38em}
+.pj-link{margin:0 0 14px;font:700 16px/1.3 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.pj-link a{color:var(--k-card-red,var(--red));text-underline-offset:3px;overflow-wrap:anywhere}
+.pj-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:3px solid var(--pj-ink)}
+.pj-nav button{background:var(--k-btn,var(--navy));color:var(--k-btn-ink,var(--paper));border:0;border-radius:0;min-height:40px;padding:10px 13px 9px;font:700 13px/1.1 var(--disp);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pj-nav button:hover{background:var(--k-surf-hover,var(--teal))}
+.pj-nav .pj-x{margin-left:auto;background:transparent;color:var(--pj-ink);box-shadow:inset 0 0 0 3px var(--pj-ink)}
+.pj-nav .pj-x:hover{background:var(--must);color:#12233b}
+.pj-nav button:focus-visible{outline:4px solid var(--k-focus,#0b3fa8);outline-offset:2px}
+
+/* the bench and the floor */
+.pj-bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-template-rows:62px;grid-auto-rows:0;gap:0 8px;overflow:hidden;height:62px;padding:14px 26px 0;background:var(--pj-wall);border-top:4px solid var(--navy);box-sizing:content-box}
+.pj-bench i{height:62px;box-sizing:border-box;background:var(--teal);border:4px solid var(--navy);border-bottom:0;border-radius:18px 18px 0 0}
+.pj-bench i:nth-child(3n){background:var(--red)}
+.pj-floor{height:26px;background:var(--navy);border-top:4px solid var(--navy);box-shadow:inset 0 10px 0 var(--red)}
+.pj-ns{max-width:900px;margin:20px auto;padding:0 24px}
+
+@media(max-width:1000px){.pj-rack{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-ad{min-height:96px}.pj-adt b{font-size:clamp(19px,3.6vw,30px)}.pj-glass{grid-template-columns:repeat(3,minmax(0,1fr))}.pj-glass i:nth-child(n+4){display:none}}
+@media(max-width:700px){
+ .pj-wrap{padding:18px 10px 0}.pj-sub{font-size:17px;margin-bottom:16px}
+ .pj-car{border-radius:18px 18px 4px 4px;box-shadow:5px 6px 0 var(--pj-shadow)}
+ .pj-ceil{padding:10px 12px 9px}.pj-vent{display:none}.pj-ceil>b{font-size:13px}.pj-sign{flex:1 1 100%;padding:6px 10px 5px}.pj-sign span{font-size:15px}
+ .pj-rack{gap:8px;padding:12px 8px}
+ .pj-ad{grid-template-columns:34% minmax(0,1fr);min-height:84px;border-width:3px}.pj-ad .pj-pic{border-right-width:3px}
+ .pj-adt{padding:7px 7px 6px;gap:3px}.pj-adt small{font-size:9.5px;letter-spacing:.14em}.pj-adt b{font-size:17px}.pj-adt em{font-size:9.5px;letter-spacing:.08em}
+ .pj-ad[aria-expanded="true"]::after{font-size:11px;letter-spacing:.12em}
+ .pj-zone{min-height:250px;padding:60px 8px 14px}
+ .pj-glass{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 14px 14px;box-shadow:inset 0 0 0 14px var(--pj-wall)}.pj-glass i{box-shadow:0 0 0 16px var(--pj-wall);border-radius:18px}.pj-glass i:nth-child(n+3){display:none}
+ .pj-bar{top:26px}.pj-bar b:nth-child(even){display:none}
+ .pj-sun{width:54px;height:54px;right:16%;top:40px}
+ .pj-hint{font-size:14px;margin-top:34px;max-width:15em}
+ .pj-plac{grid-template-columns:minmax(0,1fr);box-shadow:5px 6px 0 var(--pj-shadow)}
+ .pj-plac .pj-pic{min-height:0;height:150px;border-right:0;border-bottom:4px solid var(--navy)}
+ .pj-body{padding:14px 14px 14px}.pj-text{font-size:17px}
+ .pj-nav .pj-x{margin-left:0}
+ .pj-bench{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));grid-template-rows:44px;height:44px;padding:10px 10px 0;gap:0 6px}.pj-bench i{height:44px;border-radius:13px 13px 0 0}
+ .pj-floor{height:20px;box-shadow:inset 0 7px 0 var(--red)}
+}
+@media(prefers-reduced-motion:reduce){.pj-far,.pj-near,.pj-bar b{animation:none}.pj-ad{transition:none}.pj-ad:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<main>
+<div class="pj-wrap">
+ <header>
+  <p class="pj-kick"><span class="pj-bul" aria-hidden="true">P</span>Projects branch</p>
+  <h1>Read the <i>car cards.</i></h1>
+  <p class="pj-sub">Everything I have built rides in the ad rack above the windows. Pick a card and it comes down so you can read the whole thing.</p>
+ </header>
+
+ <div class="pj-car" id="car">
+  <div class="pj-ceil">
+   <b>Projects Branch</b><i class="pj-vent" aria-hidden="true"></i>
+   <div class="pj-sign" aria-hidden="true"><small>Next stop</small><span id="sign">Pick a card</span></div>
+  </div>
+
+  <ul class="pj-rack" id="rack" aria-label="Project ad cards"></ul>
+
+  <div class="pj-zone">
+   <div class="pj-view" aria-hidden="true">
+    <i class="pj-sun"></i>
+    <svg class="pj-far" viewBox="0 0 3600 300" preserveAspectRatio="none" focusable="false">
+     <defs><pattern id="pj-pf" width="1200" height="300" patternUnits="userSpaceOnUse">
+      <path class="pj-c5" d="M0,300V196Q120,120 260,176T520,150T800,186T1040,140T1200,196V300Z"/>
+      <g class="pj-c1"><rect x="70" y="150" width="46" height="150"/><rect x="116" y="112" width="58" height="188"/><rect x="174" y="168" width="40" height="132"/>
+       <rect x="420" y="134" width="64" height="166"/><rect x="484" y="176" width="44" height="124"/><path d="M560,300V150h20V96h30v54h22V300Z"/>
+       <rect x="820" y="160" width="52" height="140"/><rect x="872" y="120" width="42" height="180"/><rect x="914" y="184" width="60" height="116"/>
+       <path d="M1060,300V196h14V150h-8l34,-26l34,26h-8v46h14V300Z"/></g>
+      <g class="pj-c3"><rect x="128" y="126" width="10" height="12"/><rect x="150" y="126" width="10" height="12"/><rect x="128" y="150" width="10" height="12"/><rect x="150" y="150" width="10" height="12"/><rect x="128" y="174" width="10" height="12"/>
+       <rect x="434" y="150" width="10" height="12"/><rect x="458" y="150" width="10" height="12"/><rect x="434" y="176" width="10" height="12"/>
+       <rect x="882" y="134" width="9" height="12"/><rect x="898" y="134" width="9" height="12"/><rect x="882" y="160" width="9" height="12"/><rect x="590" y="110" width="10" height="14"/></g>
+      <path class="pj-c2" d="M0,300V262Q300,240 600,258T1200,262V300Z"/>
+     </pattern></defs>
+     <rect width="3600" height="300" fill="url(#pj-pf)"/>
+    </svg>
+    <svg class="pj-near" viewBox="0 0 3200 300" preserveAspectRatio="none" focusable="false">
+     <defs><pattern id="pj-pn" width="400" height="300" patternUnits="userSpaceOnUse">
+      <path class="pj-s2" d="M0,64Q200,92 400,64" stroke-width="4"/>
+      <rect class="pj-c2" x="192" y="40" width="16" height="260"/><rect class="pj-c2" x="150" y="62" width="100" height="10"/>
+      <rect class="pj-c2" x="0" y="268" width="400" height="8"/><path class="pj-s2" d="M40,268V300M120,268V300M280,268V300M360,268V300" stroke-width="6"/>
+     </pattern></defs>
+     <rect width="3200" height="300" fill="url(#pj-pn)"/>
+    </svg>
+   </div>
+   <div class="pj-glass" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div class="pj-bar" aria-hidden="true"><b style="--x:7"></b><b style="--x:21"></b><b style="--x:35"></b><b style="--x:50"></b><b style="--x:65"></b><b style="--x:79"></b><b style="--x:93"></b></div>
+   <p class="pj-hint" id="hint">Pull an ad down from the rack above</p>
+   <article class="pj-plac" id="plac" tabindex="-1" hidden></article>
+  </div>
+
+  <div class="pj-bench" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pj-floor" aria-hidden="true"></div>
+ </div>
+</div>
+<noscript><p class="pj-ns">This page lists four projects: Comida, KinVoice, RADAR and the Tower Club website. It needs JavaScript to print the ad cards.</p></noscript>
+<section class="blk" id="return"><div class="rule"><h2><small>Back on the main line</small>Return Journey</h2></div><div class="ret">
+ <a href="index.html"><b>The Line</b><small>The map and the station posters: every place Shaun has worked or studied.</small></a>
+ <a href="contact.html"><b>Send a Postcard</b><small>Contact.</small></a></div></section>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'&r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/content.js?v=3','assets/poster.js?v=7']);
+function start(){
+ var esc=KL.esc,$=function(s){return document.querySelector(s)},
+  P=KL.projects().filter(function(p){return p.open&&p.text}),n=P.length,cur=null,
+  rack=$('#rack'),plac=$('#plac'),hint=$('#hint'),sign=$('#sign'),
+  still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+ KL.foot();
+
+ /* the poster art with its title block cropped away: just the picture */
+ function pic(p){return p.svg().replace('viewBox="0 0 300 420"','viewBox="'+(p.d.top?'10 150 280 260':'10 10 280 260')+'" preserveAspectRatio="xMidYMid slice"')}
+ function ink(p){return '--blk:'+p.d.blk+';--ink:'+p.d.ink+';--acc:'+p.d.acc}
+ function idx(id){for(var i=0;i<n;i++)if(P[i].id==id)return i;return -1}
+ function btn(id){return rack.querySelector('[data-id="'+id+'"]')}
+
+ rack.innerHTML=P.map(function(p,i){return '<li><button type="button" class="pj-ad" data-id="'+p.id+'" style="'+ink(p)+'" aria-expanded="false" aria-controls="plac">'+
+  '<span class="pj-pic">'+pic(p)+'</span><span class="pj-adt"><small>Card '+(i+1)+' of '+n+'</small><b>'+esc(p.name)+'</b><em>'+esc(p.tag)+'</em></span></button></li>'}).join('');
+
+ function drop(from){if((still&&still.matches)||!plac.animate||!from)return;
+  plac.getAnimations().forEach(function(a){a.cancel()});
+  var a=from.getBoundingClientRect(),b=plac.getBoundingClientRect();if(!b.width||!b.height)return;
+  var o='0 0';
+  plac.animate([
+   {transformOrigin:o,transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+') rotate(0deg)'},
+   {transformOrigin:o,transform:'translate(0,10px) scale(1,1) rotate(.8deg)',offset:.72},
+   {transformOrigin:o,transform:'translate(0,0) scale(1,1) rotate(0deg)'}],{duration:560,easing:'cubic-bezier(.25,.8,.3,1)'})}
+
+ /* o: {focus, anim, scroll} */
+ function open(id,o){var i=idx(id);if(i<0)return;o=o||{};var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];cur=id;
+  [].forEach.call(rack.querySelectorAll('.pj-ad'),function(b){b.setAttribute('aria-expanded',b.dataset.id==id?'true':'false')});
+  plac.setAttribute('style',ink(p));plac.setAttribute('aria-label','Ad card: '+p.name);
+  plac.innerHTML='<span class="pj-pic" role="img" aria-label="Poster art for '+esc(p.name)+'">'+pic(p)+'</span><div class="pj-body">'+
+   '<p class="pj-no">Car card '+(i+1)+' of '+n+'</p><h2>'+esc(p.name)+'</h2><p class="pj-tag">'+esc(p.tag)+'</p><p class="pj-text">'+esc(p.text)+'</p>'+
+   (p.link?'<p class="pj-link"><a href="'+esc(p.link)+'" target="_blank" rel="noopener">Visit '+esc(p.linkText)+' \u2192</a></p>':'')+
+   '<div class="pj-nav"><button type="button" data-go="'+pv.id+'">\u2190 '+esc(pv.name)+'</button><button type="button" data-go="'+nx.id+'">'+esc(nx.name)+' \u2192</button><button type="button" class="pj-x" data-x>Put it back \u2191</button></div></div>';
+  plac.hidden=false;hint.hidden=true;sign.textContent=p.name;
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(o.anim!==false)drop(btn(id));
+  if(o.focus)plac.focus({preventScroll:true});
+  if(o.scroll||o.focus){var r=plac.getBoundingClientRect(),vh=window.innerHeight;
+   if(r.top<8||r.bottom>vh-8)window.scrollTo({top:Math.max(0,window.pageYOffset+(r.height>vh-40?r.top-12:r.top-(vh-r.height)/2)),behavior:o.jump||(still&&still.matches)?'instant':'smooth'})}}
+ function close(back){if(!cur)return;var b=btn(cur);cur=null;plac.hidden=true;plac.innerHTML='';hint.hidden=false;sign.textContent='Pick a card';
+  [].forEach.call(rack.querySelectorAll('.pj-ad'),function(x){x.setAttribute('aria-expanded','false')});
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(back&&b)b.focus()}
+
+ rack.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pj-ad');if(!b)return;if(b.dataset.id==cur)close(true);else open(b.dataset.id,{focus:true})});
+ plac.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))close(true);else if(t.dataset.go)open(t.dataset.go,{focus:true})});
+ function step(d){var i=idx(cur);if(i>=0)open(P[(i+n+d)%n].id,{focus:true})}
+ plac.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){e.preventDefault();step(1)}else if(e.key=='ArrowLeft'){e.preventDefault();step(-1)}});
+ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&cur)close(true)});
+
+ function route(first){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  if(idx(h)>=0){if(h!=cur||first)open(h,{anim:!first,scroll:true,jump:first})}
+  else{var el=document.getElementById(h);if(el)el.scrollIntoView()}}
+ route(true);addEventListener('hashchange',function(){route(false)});
+}
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/projects-draft.js" defer></script>
+</body></html>

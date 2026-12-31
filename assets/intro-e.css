@@ -1,0 +1,78 @@
+/* The Karani Line: welcome animation, option E "Map + real map" (pairs with intro-e.js).
+   Beats 1 and 2 are option B's; beat 3 is the real hero map.
+   intro-e.js puts kl-intro-on on <html> while the overlay is up and the page behind must not scroll. */
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro.kl-e{position:fixed;inset:0;z-index:2147483000;margin:0;overflow:hidden;color:var(--navy,#1b2a41);outline:none;cursor:pointer;
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.kl-e *{box-sizing:border-box}
+.kl-e.kl-leaving{pointer-events:none}
+
+/* the map sheet */
+.klie-bg{position:absolute;inset:0;overflow:hidden;background:var(--paper,#f3e6c8)}
+.klie-bg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.klie-tangle{position:absolute;inset:0;width:100%;height:100%;display:block}
+.klie-tangle .klie-ln,.klie-tangle .klie-case{fill:none;stroke-linejoin:round}
+.klie-tangle .klie-case{stroke:var(--paper,#f3e6c8)}
+.klie-dot{fill:#fff;stroke:var(--navy,#1b2a41);transform-box:fill-box;transform-origin:50% 50%}
+.klie-bul text{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800}
+.klie-tangle .klie-bul circle{stroke:var(--paper,#f3e6c8);stroke-width:2.5}
+.klie-pop{transform-box:fill-box;transform-origin:50% 50%}
+
+/* beat 1: the legend card */
+.klie-card{position:absolute;left:50%;top:47%;z-index:2;width:min(calc(100% - 36px),clamp(300px,58vw,860px));transform:translate(-50%,-50%);
+ background:var(--paper,#f3e6c8);border:3px solid var(--navy,#1b2a41);box-shadow:7px 8px 0 var(--navy,#1b2a41);text-align:center;pointer-events:none}
+.klie-stripe{display:flex;height:clamp(8px,1.2vh,12px);border-bottom:3px solid var(--navy,#1b2a41)}
+.klie-stripe i{flex:1}
+.klie-say1{margin:0;padding:clamp(20px,3.4vw,48px) clamp(16px,3.2vw,48px) clamp(22px,3.6vw,50px);
+ font:800 clamp(31px,5vw,76px)/.98 var(--disp,sans-serif);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.kl-e p span{display:inline-block}
+.kl-e .klie-hi{color:var(--red,#c8452c)}
+
+/* beats 2 and 3: the sentences */
+.klie-txt{position:absolute;z-index:2;display:grid;align-items:center;justify-items:center;text-align:center;pointer-events:none;--klie-f:60px}
+.klie-txt>*{grid-area:1/1;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.klie-say{margin:0;max-width:9.6em;font:800 var(--klie-f)/.96 var(--disp,sans-serif);letter-spacing:.008em;text-transform:uppercase;text-wrap:balance;
+ text-shadow:0 0 .12em var(--paper,#f3e6c8),0 0 .3em var(--paper,#f3e6c8)}
+.klie-narrow .klie-say{max-width:13em}
+.klie-rule{width:clamp(56px,7vw,110px);height:6px;margin-top:calc(var(--klie-f)*.3);background:var(--red,#c8452c)}
+.klie-hint{margin:calc(var(--klie-f)*.28) 0 0;max-width:19em;font:italic 400 clamp(15.5px,calc(var(--klie-f)*.3),23px)/1.35 var(--serif,Georgia,"Times New Roman",serif);text-wrap:balance;
+ text-shadow:0 0 .2em var(--paper,#f3e6c8),0 0 .5em var(--paper,#f3e6c8)}
+.klie-prev{margin:0 0 calc(var(--klie-f)*.34);max-width:21em;font:700 clamp(13px,calc(var(--klie-f)*.26),19px)/1.3 var(--disp,sans-serif);letter-spacing:.14em;text-transform:uppercase;text-wrap:balance}
+
+/* the poster */
+.klie-pan{position:absolute;z-index:1;pointer-events:none}
+.klie-sheet{position:absolute;inset:0;background:var(--navy,#1b2a41);border:9px solid var(--paper,#f3e6c8);outline:2px solid var(--navy,#1b2a41);box-shadow:5px 7px 0 #1b2a4130}
+.klie-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the real map: a copy of the page's own hero map, so the page's map styles (work.css, poster.css, the palette) dress it */
+.klie-real{position:absolute;overflow:hidden;background:var(--water,var(--teal,#1f5d63))}
+.klie-real .klie-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.klie-real .ln,.klie-real .case,.klie-real .st,.klie-real .bul{transition:none}
+.klie-real .st .mk,.klie-real .bul{transform-box:fill-box;transform-origin:50% 50%}
+.klie-coast{fill:none;stroke:var(--land,#f3e6c8);stroke-width:4.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1900 1900}
+/* home, over the map */
+.klie-map{position:absolute;display:block;overflow:visible}
+.klie-hlab{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;text-transform:uppercase;letter-spacing:.07em;fill:var(--navy,#1b2a41)}
+.klie-star{fill:var(--red,#c8452c);stroke:var(--navy,#1b2a41);stroke-width:1.6;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 55%}
+.klie-rip{fill:none;stroke:var(--red,#c8452c);transform-box:fill-box;transform-origin:50% 50%}
+.klie-map .klie-bul circle{stroke:var(--paper,#f3e6c8)}
+.klie-head{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.klie-pre{margin:0 0 .45em;font:700 clamp(10px,1.1vw,16px)/1 var(--disp,sans-serif);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:var(--paper,#f3e6c8)}
+.klie-name{display:block;margin:0;overflow:hidden;white-space:nowrap;padding:.04em .08em .09em;
+ font:800 64px/.9 var(--disp,sans-serif);letter-spacing:.01em;text-transform:uppercase;color:var(--must,#e9a93a);text-shadow:.035em .04em 0 var(--red,#c8452c)}
+.klie-name .klie-sp{width:.24em}
+
+.klie-skip{position:absolute;z-index:5;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--paper,#f3e6c8);color:var(--navy,#1b2a41);border:2px solid var(--navy,#1b2a41);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.klie-skip:hover{background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8)}
+.klie-skip:focus-visible{outline:3px solid #0b3fa8;outline-offset:3px}
+
+/* still version (reduced motion): the finished poster, all three sentences, and Close */
+.kl-e.klie-static{cursor:default;-webkit-user-select:text;user-select:text}
+.klie-static .klie-card{display:none}
+.klie-static .klie-tangle{opacity:.13}
+.klie-static .klie-txt{pointer-events:auto}
