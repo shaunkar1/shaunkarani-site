@@ -93,3 +93,10 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .crow .mine{border-left:4px solid var(--orange);padding-left:12px}
 .crow .mine b{display:block;font:700 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 @media(max-width:1000px){.cpage{padding:20px 14px 6px}.ccols{grid-template-columns:minmax(0,1fr);gap:26px 0}.cbar{height:3px}.crow{grid-template-columns:108px minmax(0,1fr);gap:0 14px}.crow h3{font-size:22px}}
+
+/* two roles on a line within each school */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.cgrid .crow{grid-template-columns:112px minmax(0,1fr);gap:0 14px;margin:0}
+.cgrid .crow h3{font-size:21px}.cgrid .crow p{font-size:15px;line-height:1.45}.cgrid .crow .rl{margin:3px 0 6px}
+.cpage{max-width:1760px}
+@media(max-width:1300px){.cgrid{grid-template-columns:minmax(0,1fr)}}
