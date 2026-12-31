@@ -20,12 +20,7 @@
  </div>
  <div class="wallcol">
   <div id="wallview">
-   <div id="wallhead">
-   <p class="lab k" style="margin:0 0 6px">The poster wall</p>
-   <h2>Seven destinations, <i>one fare.</i></h2>
-   <p>Every place Shaun has worked or studied, printed as a travel poster. Pick a poster, or a station on the map, and the line takes you there.</p>
-   </div>
-   <script>if(new URLSearchParams(location.search).get("head")=="off")document.getElementById("wallhead").hidden=true</script>
+
    <div class="wall" id="wall"></div>
   </div>
   <div id="detail" hidden></div>
@@ -57,7 +52,8 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
   (H.tr||'').split(' ').filter(Boolean).forEach(function(t,i){var c=W.TC[t]||'#555',R=big?9:6.6,bx=x+(big?24:19)+i*(R*2+1.5);M.el('circle',{class:'hb',cx:bx,cy:y,r:R,style:'fill:'+c},g);M.el('text',{class:'hbt',x:bx,y:y+R*.4,'text-anchor':'middle',style:'font-size:'+(R*1.25)+'px;fill:'+(c=='#fccc0a'?'#000':'#fff')},g).textContent=t})})();
 
  /* wall */
- var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(KL.stopName(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
+ var ROLE=function(st){var r=[];W.ITEMS.forEach(function(x){if(x.st==st&&r.indexOf(x.role)<0)r.push(x.role)});return r.join(' · ')||KL.stopName(st)};
+ var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
   '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus Loop<small>Ten stops at Princeton</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav></div></div>';
