@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Contact</title>
+<meta name="description" content="Write to Shaun Karani: the ticket machine prints your message as a ticket, or use email or LinkedIn.">
+<meta property="og:title" content="Shaun Karani — Contact"><meta property="og:description" content="Write to Shaun Karani: the ticket machine prints your message as a ticket, or use email or LinkedIn."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Contact, option E: the ticket printer. The message is a ticket that prints as you type; sending validates it. */
+.ct{max-width:1120px;margin:0 auto;padding:26px 24px 0;--tp:#fbf4dc;--ti:#1c2740;--scr:#10161f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+.ct h1{font:900 clamp(40px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;color:var(--teal);margin:0;letter-spacing:.01em}
+.ct h1 i{font-style:normal;color:var(--red)}
+.ct .sub{font:19px/1.5 var(--serif);max-width:44em;margin:10px 0 22px}
+
+/* the machine */
+.mach{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border:4px solid var(--navy);background:var(--must);box-shadow:8px 9px 0 #1b2a4130;position:relative}
+.mach.thunk{animation:thunk .26s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes thunk{0%{transform:none}30%{transform:translateY(7px)}100%{transform:none}}
+.sign{grid-column:1/-1;background:var(--red);border-bottom:4px solid var(--navy);display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:12px 20px 11px;color:var(--tp)}
+.sign b{font:900 clamp(22px,3.4vw,40px)/1 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.sign span{font:700 12px/1.2 var(--disp);letter-spacing:.24em;text-transform:uppercase;background:var(--navy);color:var(--must);padding:6px 10px 5px}
+.panel{padding:22px 22px 24px;min-width:0;position:relative}
+.rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--navy);opacity:.55}
+.rivet.a{left:7px;top:7px}.rivet.b{right:7px;top:7px}.rivet.c{left:7px;bottom:7px}.rivet.d{right:7px;bottom:7px}
+
+/* screen with the inputs */
+.screen{background:var(--scr);border:4px solid var(--navy);box-shadow:0 0 0 4px var(--tp);margin:4px;padding:14px 16px 16px;color:#ffd21f;font:700 14px/1.4 var(--mono)}
+.screen .scrtop{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.8}
+.screen label{display:block;font:700 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:12px 0 5px}
+.screen label small{font:inherit;opacity:.65;letter-spacing:.1em}
+.screen input,.screen textarea{display:block;width:100%;box-sizing:border-box;background:#1a2330;border:2px solid #ffd21f;border-radius:0;color:#ffd21f;font:700 16px/1.45 var(--mono);padding:8px 10px;caret-color:#fff}
+.screen textarea{min-height:132px;resize:vertical}
+.screen ::placeholder{color:#ffd21f;opacity:.5}
+.screen input:focus-visible,.screen textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
+.go{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:20px 4px 0}
+.val{background:var(--red);color:var(--tp);border:4px solid var(--navy);font:900 19px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:16px 22px 15px;cursor:pointer;box-shadow:5px 5px 0 var(--navy);border-radius:0}
+.val:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--navy)}
+.val:active,.val[disabled]{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--navy)}
+.val[disabled]{cursor:default}
+.go small{font:14px/1.4 var(--serif);color:var(--navy);flex:1 1 15em;max-width:26em}
+#note{font:italic 700 16px/1.45 var(--serif);color:var(--navy);margin:12px 4px 0;min-height:1.45em}
+
+/* the two big physical buttons */
+.plate{font:700 12px/1.2 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--navy);margin:22px 4px 10px;display:flex;align-items:center;gap:12px}
+.plate::after{content:"";flex:1;border-top:3px dashed var(--navy);opacity:.6}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(262px,100%),1fr));gap:14px;margin:0 4px}
+.key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--tp);border:4px solid var(--navy);padding:10px 12px;text-decoration:none;color:var(--ti);min-width:0}
+.key .cap{width:54px;height:54px;border-radius:50%;border:4px solid var(--navy);background:var(--red);box-shadow:0 6px 0 var(--navy);transform:translateY(-3px);transition:transform .08s,box-shadow .08s;display:grid;place-items:center}
+.key.k2 .cap{background:var(--teal)}
+.key .cap svg{width:26px;height:26px}
+.key:hover .cap{transform:translateY(-1px);box-shadow:0 4px 0 var(--navy)}
+.key:active .cap{transform:translateY(3px);box-shadow:0 0 0 var(--navy)}
+.key b{display:block;font:900 19px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.key span.ad{display:block;font:700 12px/1.3 var(--mono);margin-top:4px;overflow-wrap:anywhere;text-decoration:underline}
+.key:focus-visible,.val:focus-visible,.copy:focus-visible{outline:3px solid #0b3fa8;outline-offset:3px}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin:12px 4px 0}
+.copy{background:var(--navy);color:var(--tp);border:0;border-radius:0;font:700 12px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px 8px;cursor:pointer}
+.coin{display:flex;align-items:center;gap:10px;font:700 11px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.coin i{display:block;width:8px;height:30px;background:var(--navy);border-radius:4px;box-shadow:0 0 0 3px var(--tp),0 0 0 6px var(--navy)}
+
+/* the printer bay */
+.bay{background:var(--teal);border-left:4px solid var(--navy);min-width:0;display:flex;flex-direction:column}
+.head{background:var(--navy);color:var(--tp);padding:14px 18px 0;scroll-margin-top:16px;position:relative;z-index:2}
+.head .lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 12px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase}
+.lamp{width:18px;height:18px;border-radius:50%;border:3px solid var(--tp);background:#5b6472;flex:none}
+.lamp.amber{background:#ffb000;animation:blink .28s steps(2) infinite}
+.lamp.green{background:#35d06a}
+@keyframes blink{50%{background:#5b6472}}
+.lcd{background:var(--scr);border:2px solid var(--tp);color:#ffd21f;font:700 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 10px 8px;margin:10px 0 12px;display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}
+.slot{height:12px;background:#05080d;border:2px solid var(--tp);border-bottom:0;margin:0 auto;max-width:372px;border-radius:6px 6px 0 0}
+.chute{overflow:hidden;padding:0 18px 30px;flex:1;min-height:340px}
+.paper{max-width:340px;margin:0 auto;position:relative;color:var(--ti);font:700 13.5px/1.5 var(--mono)}
+.paper.jit{animation:jit .09s linear 1}
+@keyframes jit{0%{transform:translateY(-2px)}100%{transform:none}}
+.tmain,.stub{background:var(--tp);border:3px solid var(--navy);border-top:0;position:relative}
+.tmain{padding:14px 16px 12px;border-bottom:0;transition:transform 1s cubic-bezier(.6,0,.75,.2)}
+.tmain.up{transform:translateY(calc(-100% - 12px))}
+.tk-h{text-align:center;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.tk-h b{display:block;font:900 22px/1.15 var(--mono);letter-spacing:.06em}
+.tkrule{border:0;border-top:2px dashed var(--ti);margin:9px 0;opacity:.8}
+.kv{display:grid;grid-template-columns:10ch minmax(0,1fr);gap:0 6px;margin:0;text-transform:uppercase}
+.kv dt{opacity:.7}.kv dd{margin:0;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:0;text-transform:uppercase}
+.tbody{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3em;overflow:hidden}
+.tbody .ph{opacity:.5;text-transform:uppercase}
+.cur{display:inline-block;width:.6em;height:1.05em;background:var(--ti);vertical-align:-.18em;margin-left:1px;animation:cur 1s steps(2) infinite}
+@keyframes cur{50%{opacity:0}}
+.bc{display:block;width:100%;height:46px;margin:10px 0 2px}
+.bcn{text-align:center;letter-spacing:.3em;font-size:11px;margin:0;opacity:.8}
+.stub{padding:10px 16px 10px;border-top:3px dotted var(--navy);border-bottom:0;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;text-transform:uppercase;font-size:12px;transform-origin:0 0}
+.stub::before,.stub::after{content:"";position:absolute;top:-10px;width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--navy);box-sizing:border-box}
+.stub::before{left:-11px;clip-path:inset(0 0 0 50%)}.stub::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.curl{display:block;width:100%;height:30px;overflow:visible}
+.tail{transform-origin:8% 0;transition:transform .7s cubic-bezier(.5,0,.9,.5),opacity .5s .2s}
+.tail.torn{transform:translate(14px,150px) rotate(13deg);opacity:0}
+.stamp{position:absolute;left:50%;top:84px;margin-left:-118px;width:236px;box-sizing:border-box;text-align:center;border:5px solid #c22a17;color:#c22a17;font:900 34px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:9px 0 6px;transform:rotate(-11deg);opacity:0;pointer-events:none;mix-blend-mode:multiply;border-radius:6px}
+.stamp small{display:block;font:700 11px/1.3 var(--mono);letter-spacing:.16em;margin-top:3px}
+.stamp.on{opacity:.9;animation:stampin .2s cubic-bezier(.3,1.5,.6,1) 1}
+@keyframes stampin{from{opacity:0;transform:rotate(-11deg) scale(2.3)}to{opacity:.9;transform:rotate(-11deg) scale(1)}}
+/* plinth */
+.plinth{height:26px;margin:0 46px;background:var(--navy);box-shadow:8px 9px 0 #1b2a4130}
+.feet{display:flex;justify-content:space-between;margin:0 30px 8px}.feet i{width:70px;height:12px;background:var(--navy)}
+
+@media(max-width:880px){
+ .ct{padding:16px 12px 0}.ct .sub{font-size:17px}
+ .mach{grid-template-columns:minmax(0,1fr)}.bay{border-left:0;border-top:4px solid var(--navy)}
+ .panel{padding:16px 12px 20px}.sign{padding:10px 14px 9px}
+ .chute{min-height:0;padding:0 14px 26px}.plinth{margin:0 24px}.feet{margin:0 12px 8px}
+}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}.screen{padding:12px 12px 14px}.rivet{display:none}.stamp{width:208px;margin-left:-104px;font-size:30px}}
+@media(prefers-reduced-motion:reduce){.mach.thunk,.paper.jit,.lamp.amber,.cur,.stamp.on{animation:none}.tmain,.tail,.key .cap{transition:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+<main class="ct">
+ <h1>One way <i>to my inbox.</i></h1>
+ <p class="sub">This machine prints your message as a ticket while you type. Validate it and it rides straight to my inbox.</p>
+
+ <div class="mach" id="mach">
+  <div class="sign"><b>Tickets</b><span>One way &middot; Messages only</span></div>
+
+  <div class="panel">
+   <i class="rivet a" aria-hidden="true"></i><i class="rivet b" aria-hidden="true"></i><i class="rivet c" aria-hidden="true"></i><i class="rivet d" aria-hidden="true"></i>
+   <form id="tf" novalidate>
+    <div class="screen">
+     <p class="scrtop"><span>Destination: Shaun</span><span>Type to print</span></p>
+     <div class="row2">
+      <div><label for="f-name">Passenger</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"></div>
+      <div><label for="f-subj">Via <small>(optional)</small></label><input id="f-subj" name="subject" placeholder="Subject"></div>
+     </div>
+     <label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Write your message here." aria-describedby="note"></textarea>
+    </div>
+    <div class="go"><button class="val" id="val" type="submit">Validate &amp; send</button><small>This opens your own email app with the ticket filled in, addressed to me. Press send there.</small></div>
+    <p id="note" role="status" aria-live="polite"></p>
+   </form>
+
+   <p class="plate">Or skip the machine</p>
+   <div class="keys">
+    <a class="key k1" href="mailto:shaun.karani@gmail.com"><span class="cap" aria-hidden="true"><svg viewBox="0 0 26 26"><rect x="3" y="6" width="20" height="14" fill="#fbf4dc" stroke="#1c2740" stroke-width="2.5"/><path d="M3,7l10,8l10,-8" fill="none" stroke="#1c2740" stroke-width="2.5"/></svg></span><span><b>Email direct</b><span class="ad">shaun.karani@gmail.com</span></span></a>
+    <a class="key k2" href="https://www.linkedin.com/in/shaunkarani" target="_blank" rel="noopener"><span class="cap" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="9" r="4.5" fill="#fbf4dc" stroke="#1c2740" stroke-width="2.5"/><path d="M4,23q0,-8 9,-8t9,8z" fill="#fbf4dc" stroke="#1c2740" stroke-width="2.5"/></svg></span><span><b>LinkedIn</b><span class="ad">in/shaunkarani</span></span></a>
+   </div>
+   <div class="under"><button class="copy" id="copy" type="button">Copy the address</button><span class="coin" aria-hidden="true"><i></i>No coins. Words only.</span></div>
+  </div>
+
+  <div class="bay">
+   <div class="head" id="head">
+    <div class="lbl"><span>Printer &middot; Validator</span><i class="lamp" id="lamp" aria-hidden="true"></i></div>
+    <div class="lcd" aria-hidden="true"><span id="lcd1">Ready</span><span id="lcd2">Fare 000</span></div>
+    <div class="slot"></div>
+   </div>
+   <div class="chute" aria-hidden="true">
+    <div class="paper" id="paper">
+     <div class="tmain" id="tmain">
+      <p class="tk-h">The Karani Line<b>One way &middot; To: Shaun</b></p>
+      <hr class="tkrule">
+      <p class="meta"><span id="t-no">No. KL-000000</span><span id="t-date"></span></p>
+      <hr class="tkrule">
+      <dl class="kv"><dt>Passenger</dt><dd id="t-name"></dd><dt>Via</dt><dd id="t-subj"></dd></dl>
+      <hr class="tkrule">
+      <p class="tbody" id="t-body"></p>
+      <hr class="tkrule">
+      <dl class="kv"><dt>Fare</dt><dd id="t-fare"></dd><dt>Price</dt><dd>Free. Always.</dd></dl>
+      <svg class="bc" id="bc" preserveAspectRatio="none" viewBox="0 0 100 10"></svg>
+      <p class="bcn" id="t-bcn"></p>
+      <div class="stamp" id="stamp">Validated<small id="st-d"></small></div>
+     </div>
+     <div class="tail" id="tail">
+      <div class="stub"><span id="s-no">KL-000000</span><span>Keep this stub</span></div>
+      <svg class="curl" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M1.5,0V24C50,12 95,8 150,17C215,28 270,24 298.5,9V0" fill="#fbf4dc"/><path d="M150,17C215,28 270,24 298.5,9V20C276,36 214,34 150,17Z" fill="#d9c9a0" stroke="#1c2740" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M1.5,0V24C50,12 95,8 150,17" fill="none" stroke="#1c2740" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M298.5,0V9" fill="none" stroke="#1c2740" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="plinth" aria-hidden="true"></div><div class="feet" aria-hidden="true"><i></i><i></i></div>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p></footer>
+<script>
+(function(){
+ var TO='shaun.karani@gmail.com',$=function(s){return document.querySelector(s)};
+ var fn=$('#f-name'),fs=$('#f-subj'),fm=$('#f-msg'),form=$('#tf'),note=$('#note'),btn=$('#val');
+ var mach=$('#mach'),paper=$('#paper'),tmain=$('#tmain'),tail=$('#tail'),stamp=$('#stamp'),lamp=$('#lamp'),body=$('#t-body'),bc=$('#bc');
+ var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var busy=false,no='',lastH=0,idle=0,timers=[];
+ var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ function p2(n){return (n<10?'0':'')+n}
+ function stampDate(){var d=new Date(),s=p2(d.getDate())+' '+MON[d.getMonth()]+' '+d.getFullYear();$('#t-date').textContent=s+' '+p2(d.getHours())+':'+p2(d.getMinutes());$('#st-d').textContent=s+' \u00b7 Karani Line'}
+ function newNo(){no='KL-'+String(Math.floor(100000+Math.random()*900000));$('#t-no').textContent='No. '+no;$('#s-no').textContent=no}
+ function lcd(a,b){$('#lcd1').textContent=a;if(b!=null)$('#lcd2').textContent=b}
+ function fare(){var n=fm.value.length;return (n<10?'00':n<100?'0':'')+n}
+ /* barcode: bar widths come from a hash of everything typed, so every keystroke redraws it */
+ function bars(text){
+  var src=text||no,h=2166136261,i,x=0,out='',digits='';
+  for(i=0;i<src.length;i++){h^=src.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  for(i=0;i<44;i++){
+   h^=src.charCodeAt(i%src.length)+i*131;h=Math.imul(h,16777619)>>>0;
+   var w=1+((h>>>7)&3),g=1+((h>>>13)&1);
+   out+='<rect x="'+x+'" y="0" width="'+w+'" height="10" fill="#1c2740"/>';x+=w+g;
+   if(i<12)digits+=String((h>>>3)%10);
+  }
+  bc.setAttribute('viewBox','0 0 '+(x-1)+' 10');bc.innerHTML=out;$('#t-bcn').textContent=digits;
+ }
+ function render(typed){
+  var n=fn.value.trim(),s=fs.value.trim(),m=fm.value;
+  $('#t-name').textContent=n||'________';
+  $('#t-subj').textContent=s||'Direct service';
+  body.textContent='';
+  if(m){body.appendChild(document.createTextNode(m))}else{var ph=document.createElement('span');ph.className='ph';ph.textContent='Awaiting message ';body.appendChild(ph)}
+  var c=document.createElement('span');c.className='cur';body.appendChild(c);
+  $('#t-fare').textContent=m.length+(m.length===1?' character':' characters');
+  bars(n+'|'+s+'|'+m.trim()===('||')?'':n+'|'+s+'|'+m);
+  if(!busy)lcd(typed?'Printing':'Ready','Fare '+fare());
+  /* feed the paper: the message block grows a line at a time */
+  var h=body.offsetHeight;
+  if(typed&&!still&&body.animate){
+   if(h!==lastH&&lastH)body.animate([{height:lastH+'px'},{height:h+'px'}],{duration:220,easing:'steps(4,end)'});
+   paper.classList.remove('jit');void paper.offsetWidth;paper.classList.add('jit');
+  }
+  lastH=h;
+  if(typed&&!busy){lamp.className='lamp amber';clearTimeout(idle);idle=setTimeout(function(){if(!busy){lamp.className='lamp';lcd('Ready')}},450)}
+ }
+ function feedIn(){if(still||!paper.animate)return;paper.animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:1100,easing:'steps(14,end)'})}
+ function mailto(){var n=fn.value.trim(),s=fs.value.trim(),m=fm.value.trim();
+  return 'mailto:'+TO+'?subject='+encodeURIComponent(s||('Hello from '+(n||'your website')))+'&body='+encodeURIComponent(m+(n?'\n\n'+n:''))}
+ function thud(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=new A(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+  o.type='square';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.19);setTimeout(function(){a.close&&a.close()},500)}catch(e){}}
+ function later(f,ms){timers.push(setTimeout(f,ms))}
+ var DONE='Validated. Your email app should open with the ticket filled in. Press send there to deliver it.';
+ function reset(){
+  timers.forEach(clearTimeout);timers=[];
+  var tr=tmain.style.transition,tt=tail.style.transition;tmain.style.transition=tail.style.transition='none';
+  tmain.classList.remove('up');tail.classList.remove('torn');stamp.classList.remove('on');void tmain.offsetWidth;tmain.style.transition=tr;tail.style.transition=tt;
+  lamp.className='lamp';btn.disabled=false;busy=false;newNo();stampDate();render(false);feedIn();
+ }
+ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+  if(!fm.value.trim()){note.textContent='This ticket is blank. Type a message first.';lcd('Insert message');fm.focus();return}
+  busy=true;btn.disabled=true;note.textContent='';stampDate();render(false);var href=mailto();
+  if(still){stamp.classList.add('on');lamp.className='lamp green';lcd('Validated','Fare paid');note.textContent=DONE;location.href=href;later(reset,8000);return}
+  lamp.className='lamp amber';lcd('Validating','Stand by');
+  $('#head').scrollIntoView({behavior:'smooth',block:'start'});
+  later(function(){stamp.classList.add('on');mach.classList.remove('thunk');void mach.offsetWidth;mach.classList.add('thunk');thud();lcd('Stamped')},650);
+  later(function(){tail.classList.add('torn');lcd('Tearing')},1500);
+  later(function(){tmain.classList.add('up');lcd('Collecting')},2150);
+  later(function(){lamp.className='lamp green';lcd('Validated','Fare paid');note.textContent=DONE},3200);
+  later(function(){location.href=href},3700);
+  later(reset,9500)});
+ [fn,fs,fm].forEach(function(el){el.addEventListener('input',function(){if(note.textContent&&fm.value.trim()&&!busy)note.textContent='';render(true)})});
+ $('#copy').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(TO):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent=TO});setTimeout(function(){b.textContent='Copy the address'},2400)});
+ newNo();stampDate();render(false);feedIn();
+})();
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/contact-draft.js" defer></script>
+</body></html>

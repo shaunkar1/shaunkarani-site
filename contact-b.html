@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Contact</title>
+<meta name="description" content="Write to Shaun Karani: type a message onto the departures board and send it to his inbox, or use email or LinkedIn.">
+<meta property="og:title" content="Shaun Karani — Contact"><meta property="og:description" content="Write to Shaun Karani: type a message onto the departures board and send it to his inbox, or use email or LinkedIn."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Contact, option B: the split-flap board. The departures board is the message: every keystroke flips into place, and sending flips the whole board. */
+.ct{max-width:1240px;margin:0 auto;padding:26px 24px 0}
+.ct h1{font:900 clamp(40px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;color:var(--teal);margin:0;letter-spacing:.01em}
+.ct h1 i{font-style:normal;color:var(--red)}
+.ct .sub{font:19px/1.5 var(--serif);max-width:44em;margin:10px 0 18px}
+
+/* the board: fixed dark colours so the flaps read the same in every palette */
+.fb{--cols:28;--cell:#1c2735;--cell2:#121a26;--ltr:#f6efdc;--acc:#ffd21f;background:#0b1018;border:3px solid var(--navy);box-shadow:6px 7px 0 #1b2a4130;padding:0 16px 14px;color:var(--ltr)}
+.fb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -16px 12px;padding:9px 16px 8px;background:var(--acc);color:#0b1018;border-bottom:3px solid #0b1018;font:900 15px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase}
+.fb-top span:last-child{font-variant-numeric:tabular-nums;letter-spacing:.14em}
+.fr{display:grid;grid-template-columns:138px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:7px}
+.fr.gap{margin-top:16px;padding-top:14px;border-top:2px dashed #33415a}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 12.5px/1.1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:#aab8cc}
+.fr.live .fl{color:var(--acc)}
+.fc{display:block;min-width:0;color:var(--ltr);text-decoration:none;font:800 20px/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.fb.on .fc{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;letter-spacing:0}
+.c{position:relative;aspect-ratio:5/7;overflow:hidden;border-radius:2px;background:linear-gradient(var(--cell) 50%,var(--cell2) 50%)}
+.c::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#070b11}
+.c b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px/1 var(--disp);font-size:var(--fs,20px);color:inherit}
+.fc.hint .c b{color:#6f7f96}
+.fc.warn .c b{color:#ff8a6b}
+a.fc{color:var(--acc);cursor:pointer}
+a.fc:hover .c,a.fc:focus-visible .c{background:var(--acc);color:#0b1018}
+a.fc:focus-visible,.fb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fb.sending .fc .c b{color:var(--acc)}
+.c.caret{background:var(--acc)}
+.c.caret::after{display:none}
+.fb.on .c.caret{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{background:var(--cell2)}}
+.cp{background:none;border:2px solid #aab8cc;color:#dfe7f2;font:800 10.5px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;padding:5px 7px 4px;cursor:pointer;border-radius:0}
+.cp:hover{background:var(--acc);border-color:var(--acc);color:#0b1018}
+.fr.fr-m{align-items:start}.fr.fr-m .fl{padding-top:.9em}.more{grid-column:2;margin:4px 0 0;min-height:1.3em;font:700 11.5px/1.3 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#aab8cc}
+
+/* the keys: the real inputs the board mirrors */
+.wr{margin-top:22px;background:var(--paper);border:3px solid var(--navy);box-shadow:6px 7px 0 #1b2a4130;padding:16px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+.wr label{display:block;font:700 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin:8px 0 4px}
+.wr label span{letter-spacing:.1em;opacity:.7}
+.wr input,.wr textarea{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:2px solid var(--navy);font:18px/1.5 var(--serif);color:var(--navy);padding:4px 2px;border-radius:0}
+.wr textarea{min-height:92px;resize:vertical;border:2px solid var(--navy);padding:8px 10px;display:block}
+.wr input:focus-visible,.wr textarea:focus-visible{outline:3px solid #0b3fa8;outline-offset:2px}
+.wr .wide{grid-column:1/-1}
+.send{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.send button{background:var(--red);color:var(--paper);border:3px solid var(--navy);font:900 17px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--navy)}
+.send button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--navy)}.send button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy)}
+.send button:focus-visible{outline:3px solid #0b3fa8;outline-offset:3px}
+.send small{font:14px/1.4 var(--serif);color:var(--navy);max-width:26em;flex:1 1 16em}
+#note{font:italic 16px/1.5 var(--serif);margin:10px 0 0;min-height:1.5em;color:var(--navy)}
+
+@media(max-width:1000px){.fr{grid-template-columns:minmax(0,1fr)}.fl{margin-top:4px}.fr.fr-m .fl{padding-top:0}.more{grid-column:1}}
+@media(max-width:720px){.ct{padding:16px 12px 0}.ct .sub{font-size:17px}.fb{padding:0 10px 12px}.fb-top{margin:0 -10px 8px;padding:8px 10px 7px;font-size:13px}.fb.on .fc{gap:2px}.c::after{height:1px;top:50%}.wr{grid-template-columns:minmax(0,1fr);padding:12px 14px 16px}.fr.gap{margin-top:12px;padding-top:8px}}
+/* on small or short screens the message rows stay pinned while the visitor types below (top is set by the script) */
+@media(max-width:720px),(max-height:900px){.fb.pin{position:sticky;z-index:5}.wr input,.wr textarea{scroll-margin-top:var(--pinh,0px)}}
+@media(prefers-reduced-motion:reduce){.fb.on .c.caret{animation:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+<main class="ct">
+ <h1>Now departing: <i>your message.</i></h1>
+ <p class="sub">Type below and the board spells it out, flap by flap. Press send and it leaves for my inbox.</p>
+
+ <div class="rig">
+  <section class="fb" id="fb" aria-label="Departures board">
+   <div class="fb-top" aria-hidden="true"><span>Departures</span><span id="clk"></span></div>
+   <div class="fr" aria-hidden="true"><span class="fl">Next out</span><div class="fc" id="s-dest"></div></div>
+   <div class="fr"><span class="fl">Email <button class="cp" id="copy" type="button" aria-label="Copy my email address">Copy</button></span><a class="fc" id="s-mail" href="mailto:shaun.karani@gmail.com" aria-label="Email me: shaun.karani@gmail.com">shaun.karani@gmail.com</a></div>
+   <div class="fr"><span class="fl">LinkedIn</span><a class="fc" id="s-li" href="https://www.linkedin.com/in/shaunkarani" target="_blank" rel="noopener" aria-label="My LinkedIn: linkedin.com/in/shaunkarani (opens in a new tab)">linkedin.com/in/shaunkarani</a></div>
+   <div class="fr gap" aria-hidden="true" data-for="f-name"><span class="fl">From</span><div class="fc" id="s-from"></div></div>
+   <div class="fr" aria-hidden="true" data-for="f-subj"><span class="fl">About</span><div class="fc" id="s-subj"></div></div>
+   <div class="fr fr-m" aria-hidden="true" data-for="f-msg" id="r-msg"><span class="fl">Message</span><div class="fc" id="s-msg"></div><p class="more" id="more"></p></div>
+  </section>
+
+  <form class="wr" id="wr" novalidate>
+   <div><label for="f-name">From</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"></div>
+   <div><label for="f-subj">About <span>(optional)</span></label><input id="f-subj" name="subject" placeholder="What it's about"></div>
+   <div class="wide"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type here and watch the board."></textarea></div>
+   <div class="wide send"><button type="submit">Send it to my inbox</button><small>This opens your own email app with the message filled in, addressed to me. Press send there.</small></div>
+   <p class="wide" id="note" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p></footer>
+<script>
+(function(){
+ var TO='shaun.karani@gmail.com',$=function(s){return document.querySelector(s)};
+ var fb=$('#fb'),form=$('#wr'),note=$('#note'),more=$('#more'),fName=$('#f-name'),fSubj=$('#f-subj'),fMsg=$('#f-msg');
+ var still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ var CH=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?'@/:-&+()#$%\"",N=CH.length,TICK=48;
+ var COLS=28,MR=4,busy=false,copied=false,warn=false,destI=0;
+ var S={dest:{el:$('#s-dest')},mail:{el:$('#s-mail')},li:{el:$('#s-li')},from:{el:$('#s-from')},subj:{el:$('#s-subj')},msg:{el:$('#s-msg')}};
+ var ORDER=['dest','mail','li','from','subj','msg'];
+
+ /* ---------- text helpers ---------- */
+ function norm(t){var out='';Array.from(String(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\t/g,' ').replace(/\r/g,'')).forEach(function(c){
+   if(c=='\n'){out+=c;return}var u=c.toUpperCase();out+=(u.length==1&&CH.indexOf(u)>=0)?u:'*'});return out}
+ function wrap(t,cols){var lines=[];t.split('\n').forEach(function(p){var line='',first=true;p.split(' ').forEach(function(w){
+    if(first){line=w;first=false}else if(line.length+1+w.length<=cols){line+=' '+w}else{lines.push(line);line=w}
+    while(line.length>cols){lines.push(line.slice(0,cols));line=line.slice(cols)}});lines.push(line)});return lines}
+ function centre(s){var p=Math.max(0,Math.floor((COLS-s.length)/2)),o='';while(o.length<p)o+=' ';return o+s}
+
+ /* ---------- flap engine: one ticker drives every moving cell ---------- */
+ var active=[],timer=null,doneCb=null;
+ function show(c,ch){c.cur=ch;c.b.textContent=ch==' '?'':ch;if(!still&&c.b.animate)c.b.animate([{transform:'scaleY(.06)'},{transform:'scaleY(1)'}],{duration:TICK+24,easing:'ease-out'})}
+ function tick(){for(var i=active.length-1;i>=0;i--){var c=active[i];if(c.delay>0){c.delay--;continue}
+   if(c.steps>0){var ti=CH.indexOf(c.target);show(c,CH[((ti-c.steps)%N+N)%N]);c.steps--}else{show(c,c.target);c.on=false;active.splice(i,1)}}
+  if(!active.length){clearInterval(timer);timer=null;if(doneCb){var f=doneCb;doneCb=null;f()}}}
+ function setCell(c,ch,delay,steps){if(c.target===ch)return;c.target=ch;
+  if(still){c.cur=ch;c.b.textContent=ch==' '?'':ch;return}
+  c.delay=delay||0;c.steps=steps==null?3:steps;if(!c.on){c.on=true;active.push(c)}if(!timer)timer=setInterval(tick,TICK)}
+ function setSec(sec,lines,wave,now){sec.cells.forEach(function(c,i){var r=Math.floor(i/COLS),k=i%COLS,ch=(lines[r]||'').charAt(k)||' ';
+   if(now){c.target=ch;c.cur=ch;c.b.textContent=ch==' '?'':ch}
+   else if(wave)setCell(c,ch,k+r*2,3+Math.floor(Math.random()*5));else setCell(c,ch,0,3)})}
+
+ /* ---------- build ---------- */
+ function fill(sec,rows){var el=sec.el;el.textContent='';sec.cells=[];for(var i=0;i<rows*COLS;i++){var s=document.createElement('span'),b=document.createElement('b');s.className='c';s.setAttribute('aria-hidden','true');s.appendChild(b);el.appendChild(s);sec.cells.push({el:s,b:b,cur:' ',target:' ',delay:0,steps:0,on:false})}}
+ function mailLines(){return COLS>=22?['SHAUN.KARANI@GMAIL.COM']:['SHAUN.KARANI','@GMAIL.COM']}
+ function liLines(){return COLS>=27?['LINKEDIN.COM/IN/SHAUNKARANI']:['LINKEDIN.COM/','IN/SHAUNKARANI']}
+ var DEST=[['MY INBOX','ON TIME'],['LINKEDIN','CONNECT'],['SAY HELLO','NOW BOARDING'],['WRITE BELOW','PLATFORM 1']];
+ function destLine(){var d=DEST[destI%DEST.length],l=d[0];if(COLS<24)return l;while(l.length<COLS-d[1].length)l+=' ';return l+d[1]}
+ function build(){var narrow=window.matchMedia&&matchMedia('(max-width:620px)').matches;COLS=narrow?14:28;MR=narrow?5:4;
+  active.length=0;fb.style.setProperty('--cols',COLS);fb.classList.add('on');
+  fill(S.dest,1);fill(S.mail,mailLines().length);fill(S.li,liLines().length);fill(S.from,1);fill(S.subj,1);fill(S.msg,MR);
+  setSec(S.mail,mailLines(),0,1);setSec(S.li,liLines(),0,1);   /* the two links are never waiting on an animation */
+  setSec(S.dest,[destLine()],1);render(true);pin()}
+
+ /* ---------- mirror the inputs ---------- */
+ var caretCell=null;
+ function caret(sec,idx){if(caretCell){caretCell.el.classList.remove('caret');caretCell=null}if(sec&&idx<sec.cells.length){caretCell=sec.cells[idx];caretCell.el.classList.add('caret')}}
+ function line1(sec,input,hint,wave){var v=norm(input.value.replace(/\n/g,' ')).slice(0,COLS),empty=!input.value.trim();
+  sec.el.classList.toggle('hint',empty);setSec(sec,[empty?hint:v],wave);return input.value?v.length:0}
+ function render(wave){if(busy)return;var f=document.activeElement;
+  var a=line1(S.from,fName,'YOUR NAME',wave),b=line1(S.subj,fSubj,'OPTIONAL',wave);
+  var raw=fMsg.value,empty=!raw.trim(),lines,total=0,end=0;
+  if(empty){lines=warn?(COLS<24?['TYPE A MESSAGE','FIRST']:['TYPE A MESSAGE FIRST']):(COLS<24?['YOUR MESSAGE','APPEARS HERE','AS YOU TYPE']:['YOUR MESSAGE APPEARS HERE','AS YOU TYPE IT BELOW']);more.textContent=''}
+  else{if(warn){warn=false;note.textContent=''}lines=wrap(norm(raw),COLS);total=lines.length;if(total>MR)lines=lines.slice(total-MR);
+   more.textContent=total>MR?('Rows '+(total-MR+1)+' to '+total+' of '+total+'. The whole message goes in the email.'):'';
+   var li=lines.length-1,ll=lines[li].length;if(ll>=COLS){li++;ll=0}end=li*COLS+ll}
+  S.msg.el.classList.toggle('hint',empty&&!warn);S.msg.el.classList.toggle('warn',empty&&warn);
+  setSec(S.msg,lines,wave);
+  if(f===fName)caret(S.from,a);else if(f===fSubj)caret(S.subj,b);else if(f===fMsg)caret(S.msg,empty?0:end);else caret(null);
+  [].forEach.call(fb.querySelectorAll('.fr[data-for]'),function(r){r.classList.toggle('live',!!f&&f.id==r.getAttribute('data-for'))})}
+ [fName,fSubj,fMsg].forEach(function(i){i.addEventListener('input',function(){render()});i.addEventListener('focus',function(){render()});i.addEventListener('blur',function(){setTimeout(render,0)})});
+ [].forEach.call(fb.querySelectorAll('.fr[data-for]'),function(r){r.addEventListener('click',function(){var i=document.getElementById(r.getAttribute('data-for'));if(i)i.focus()})});
+
+ /* ---------- idle destinations and the clock ---------- */
+ setInterval(function(){if(busy||document.hidden)return;destI++;setSec(S.dest,[destLine()],1)},3600);
+ function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();$('#clk').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+ clock();setInterval(clock,20000);
+
+ /* ---------- pin the message rows above the keys on small or short screens ---------- */
+ function pin(){fb.style.setProperty('--fs',(S.dest.cells[0].el.getBoundingClientRect().width*.82).toFixed(1)+'px');var r=$('#r-msg'),on=window.matchMedia&&matchMedia('(max-width:720px),(max-height:900px)').matches;
+  fb.classList.toggle('pin',!!on);if(!on){fb.style.top='';return}
+  var off=Math.round(r.getBoundingClientRect().top-fb.getBoundingClientRect().top-8);fb.style.top=(-off)+'px';form.style.setProperty('--pinh',(fb.offsetHeight-off+14)+'px')}
+ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var narrow=matchMedia('(max-width:620px)').matches;if((narrow?14:28)!=COLS){if(!busy)build()}else pin()},150)});
+
+ /* ---------- send: the whole board flips to the departure notice, then the mail app opens ---------- */
+ function mailto(){var n=fName.value.trim(),s=fSubj.value.trim(),m=fMsg.value.trim();
+  return 'mailto:'+TO+'?subject='+encodeURIComponent(s||('Hello from '+(n||'your website')))+'&body='+encodeURIComponent(m+(n?'\n\n'+n:''))}
+ function allRows(){var rows=[];ORDER.forEach(function(k){var c=S[k].cells;for(var i=0;i<c.length;i+=COLS)rows.push(c.slice(i,i+COLS))});return rows}
+ function restore(){busy=false;fb.classList.remove('sending');setSec(S.mail,mailLines(),1);setSec(S.li,liLines(),1);setSec(S.dest,[destLine()],1);render(true)}
+ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+  if(!fMsg.value.trim()){warn=true;note.textContent='The board is blank. Type a message first.';fMsg.focus();render(true);return}
+  var href=mailto(),rows=allRows(),went=false;
+  var txt=COLS<24?['NOW DEPARTING','FOR MY INBOX','','YOUR EMAIL APP','OPENS NEXT','PRESS SEND','THERE']:['NOW DEPARTING','FOR MY INBOX','','YOUR EMAIL APP OPENS NEXT','PRESS SEND THERE'];
+  var top=Math.max(0,Math.floor((rows.length-txt.length)/2));
+  render();busy=true;note.textContent='';caret(null);more.textContent='';
+  ['from','subj','msg'].forEach(function(k){S[k].el.classList.remove('hint','warn')});fb.classList.add('sending');
+  function go(){if(went)return;went=true;note.textContent='Your email app should open with the message filled in. Press send there to deliver it.';location.href=href;setTimeout(restore,6500)}
+  rows.forEach(function(row,r){var line=centre(txt[r-top]||'');row.forEach(function(c,k){var ch=line.charAt(k)||' ';
+    if(c.target===ch&&!still){c.target=null}   /* make every cell flip, even ones already showing the right letter */
+    setCell(c,ch,r*2+k,5+Math.floor(Math.random()*6))})});
+  if(still){go();return}
+  var rt=fb.parentNode.getBoundingClientRect().top;if(rt<0||rt+fb.offsetHeight>window.innerHeight)window.scrollTo({top:Math.max(0,rt+window.pageYOffset-10),behavior:'smooth'});
+  doneCb=function(){setTimeout(go,1100)};
+  setTimeout(function(){doneCb=null;go()},7000)});
+
+ /* ---------- copy the address ---------- */
+ $('#copy').addEventListener('click',function(){var b=this;if(copied)return;
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(TO):Promise.reject()).then(function(){
+    copied=true;b.textContent='Copied';note.textContent='Address copied: '+TO;if(!busy)setSec(S.mail,[COLS<22?'ADDRESS':'ADDRESS COPIED',COLS<22?'COPIED':''],1);
+    setTimeout(function(){copied=false;b.textContent='Copy';if(!busy)setSec(S.mail,mailLines(),1)},2200)},
+   function(){note.textContent='Copying did not work here. My address is '+TO}) });
+
+ build();
+})();
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/contact-draft.js" defer></script>
+</body></html>

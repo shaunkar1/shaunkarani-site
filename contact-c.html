@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Contact</title>
+<meta name="description" content="Write to Shaun Karani: set a message into the station wall in tile, or use email or LinkedIn.">
+<meta property="og:title" content="Shaun Karani — Contact"><meta property="og:description" content="Write to Shaun Karani: set a message into the station wall in tile, or use email or LinkedIn."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css?v=3"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Contact option C: the station wall. The visitor's message is laid into a tiled wall as a mosaic, one tile at a time.
+   Sending runs a train's lit windows along the dado, flips the mosaic's colours in a wave, then opens the mail app. */
+.ct{max-width:1240px;margin:0 auto;padding:26px 24px 0}
+.ct h1{font:900 clamp(40px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;color:var(--teal);margin:0;letter-spacing:.01em}
+.ct h1 i{font-style:normal;color:var(--red)}
+.ct .sub{font:19px/1.5 var(--serif);max-width:44em;margin:10px 0 20px}
+.stn{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start}
+.wallcol{min-width:0}
+.wall{border:3px solid var(--navy);background:var(--navy);box-shadow:6px 7px 0 #1b2a4130;line-height:0;cursor:text;overflow:hidden}
+.wall canvas{display:block;margin:0 auto}
+.cap{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;font:700 12px/1.4 var(--disp);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin:10px 0 0}
+.cap #full{color:var(--red)}
+.wside{display:grid;gap:22px;min-width:0}
+.booth{background:var(--paper);border:3px solid var(--navy);box-shadow:6px 7px 0 #1b2a4130;padding:20px 22px 18px}
+.booth h2{font:900 30px/1 var(--disp);text-transform:uppercase;color:var(--navy);margin:0 0 2px}
+.booth .to{font:700 12.5px var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.booth label{display:block;font:700 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin:12px 0 4px}
+.booth label small{font:inherit;letter-spacing:.14em;opacity:.7}
+.booth input,.booth textarea{display:block;width:100%;box-sizing:border-box;background:transparent;border:2px solid var(--navy);border-radius:0;font:18px/1.45 var(--serif);color:var(--navy);padding:7px 9px}
+.booth textarea{min-height:150px;resize:vertical}
+.booth input:focus-visible,.booth textarea:focus-visible,.send button:focus-visible,.copy:focus-visible,.sign:focus-visible{outline:3px solid #0b3fa8;outline-offset:2px}
+.send{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.send button{background:var(--red);color:var(--paper);border:3px solid var(--navy);font:900 17px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--navy)}
+.send button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--navy)}.send button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy)}
+.send small{font:14px/1.4 var(--serif);color:var(--navy);flex:1 1 14em}
+#note{font:italic 16px/1.5 var(--serif);margin:12px 0 0;min-height:1.5em}
+/* enamel wayfinding signs */
+.signs{display:grid;gap:14px}
+.sign{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;background:var(--navy);color:var(--paper);text-decoration:none;padding:14px 18px;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 6px var(--paper),6px 7px 0 #1b2a4130;position:relative}
+.sign::before,.sign::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--paper)}
+.sign::before{left:9px}.sign::after{right:9px}
+.sign .arr{width:54px;height:54px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .2s}
+.sign .arr path{stroke:var(--navy)}.sign.li .arr path{stroke:var(--red)}
+.sign .arr svg{width:32px;height:32px;display:block}
+.sign:hover .arr{transform:translateX(5px)}
+.sign b{display:block;font:900 25px/1 var(--disp);text-transform:uppercase;letter-spacing:.05em}
+.sign span span{display:block;font:16px/1.35 var(--serif);margin-top:4px;overflow-wrap:anywhere}
+.sign .tx{padding-right:8px;min-width:0}
+.copy{justify-self:start;background:var(--paper);color:var(--navy);border:2px solid var(--navy);padding:7px 12px;margin-top:-4px;font:700 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--navy)}
+.copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+@media(max-width:900px){.ct{padding:16px 12px 0}.stn{grid-template-columns:minmax(0,1fr);gap:22px}.cap{font-size:11px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.sign .arr{transition:none}.sign:hover .arr{transform:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+<main class="ct">
+ <h1>Leave it <i>on the wall.</i></h1>
+ <p class="sub">Every station has a tiled wall. This one is yours: type a message and it gets set into the tiles, one piece at a time, then the next train takes it to my inbox.</p>
+
+ <div class="stn">
+  <div class="wallcol">
+   <div class="wall" id="wall"><canvas id="cv" aria-hidden="true"></canvas></div>
+   <p class="cap"><span id="count">0 tiles laid</span><span id="full" hidden>The wall is full. The rest of your message still goes in the email.</span></p>
+  </div>
+
+  <div class="wside">
+   <form class="booth" id="pc" novalidate>
+    <h2>Tile a message</h2><p class="to">To: Shaun Karani</p>
+    <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Goes on the name tablet">
+    <label for="f-subj">Subject <small>(optional)</small></label><input id="f-subj" name="subject" placeholder="What it's about">
+    <label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type here and watch the wall."></textarea>
+    <div class="send"><button type="submit">Send it down the line</button><small>This opens your own email app with the full message filled in, addressed to me. Press send there.</small></div>
+    <p id="note" role="status" aria-live="polite"></p>
+   </form>
+   <div class="signs">
+    <a class="sign" href="mailto:shaun.karani@gmail.com"><span class="arr" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 16h21M17 7l9 9l-9 9" fill="none" stroke-width="5" stroke-linecap="square"/></svg></span><span class="tx"><b>Email this way</b><span>shaun.karani@gmail.com</span></span></a>
+    <button class="copy" id="copy" type="button">Copy the address</button>
+    <a class="sign li" href="https://www.linkedin.com/in/shaunkarani" target="_blank" rel="noopener"><span class="arr" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 24L23 9M11 8h13v13" fill="none" stroke-width="5" stroke-linecap="square"/></svg></span><span class="tx"><b>LinkedIn this way</b><span>linkedin.com/in/shaunkarani</span></span></a>
+   </div>
+  </div>
+ </div>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p></footer>
+<script>
+(function(){
+ var TO='shaun.karani@gmail.com',$=function(s){return document.querySelector(s)};
+ var wall=$('#wall'),cv=$('#cv'),ctx=cv.getContext('2d'),form=$('#pc'),note=$('#note'),fName=$('#f-name'),fMsg=$('#f-msg');
+ var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var busy=false,sentOn=false;
+
+ /* ---- 5x7 tile alphabet: 7 rows per glyph, 5 bits per row ---- */
+ var F={' ':[0,0,0,0,0,0,0],
+ A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],
+ G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],
+ M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],
+ S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,27,17],X:[17,17,10,4,10,17,17],
+ Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
+ '0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[31,2,4,2,1,17,14],'4':[2,6,10,18,31,2,2],
+ '5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],
+ '.':[0,0,0,0,0,12,12],',':[0,0,0,0,12,4,8],'!':[4,4,4,4,4,0,4],'?':[14,17,1,2,4,0,4],"'":[4,4,8,0,0,0,0],'"':[10,10,0,0,0,0,0],
+ '-':[0,0,0,31,0,0,0],':':[0,12,12,0,12,12,0],';':[0,12,12,0,12,4,8],'(':[2,4,8,8,8,4,2],')':[8,4,2,2,2,4,8],'/':[0,1,2,4,8,16,0],
+ '@':[14,17,1,13,21,21,14],'&':[12,18,20,8,21,18,13],'+':[0,4,4,31,4,4,0],'_':[0,0,0,0,0,0,31],'#':[10,10,31,10,31,10,10],
+ '$':[4,15,20,14,5,30,4],'%':[24,25,2,4,8,19,3],'=':[0,0,31,0,31,0,0],'*':[0,4,21,14,21,4,0],'\u25C6':[0,4,14,31,14,4,0]};
+ var ALIAS={'\u2019':"'",'\u2018':"'",'\u201C':'"','\u201D':'"','\u2014':'-','\u2013':'-','\u2026':'.','[':'(',']':')','{':'(','}':')','\\':'/','|':'!','`':"'",'~':'-','<':'(','>':')','^':"'"};
+ function clean(s){
+  try{s=s.normalize('NFD')}catch(e){}
+  s=s.replace(/[\u0300-\u036f\uFE0F\u200D]/g,'').replace(/\r\n?/g,'\n').toUpperCase();
+  return Array.from(s).map(function(ch){return ch=='\n'?ch:/\s/.test(ch)?' ':F[ch]?ch:ALIAS[ch]||'\u25C6'}).join('');
+ }
+ /* word wrap into at most maxL lines of maxC characters */
+ function wrap(s,maxC,maxL){
+  var out=[];
+  s.split('\n').forEach(function(par){
+   var line='';
+   par.split(' ').forEach(function(w){
+    if(!w)return;
+    while(w.length>maxC){if(line){out.push(line);line=''}out.push(w.slice(0,maxC));w=w.slice(maxC)}
+    if(!w)return;
+    if(line&&line.length+1+w.length>maxC){out.push(line);line=w}else line=line?line+' '+w:w;
+   });
+   out.push(line);
+  });
+  while(out.length&&!out[out.length-1])out.pop();
+  while(out.length&&!out[0])out.shift();
+  var over=out.length>maxL;
+  if(over){out=out.slice(0,maxL);out[maxL-1]=out[maxL-1].slice(0,maxC-3).replace(/\s+$/,'')+'...'}
+  return {lines:out,over:over};
+ }
+
+ /* ---- wall geometry (in tiles) ---- */
+ var T=5,cols=0,rows=0,wide=false,G={},P={},bg=document.createElement('canvas'),dpr=1,lastW=0;
+ function hash(c,r){var h=(c*374761393+r*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)%7}
+ function colours(){var cs=getComputedStyle(document.documentElement);
+  ['navy','paper','teal','red','must'].forEach(function(k){P[k]=(cs.getPropertyValue('--'+k)||'').trim()||{navy:'#1b2a41',paper:'#f3e6c8',teal:'#1f5d63',red:'#c8452c',must:'#e9a93a'}[k]})}
+ function geom(){
+  var W=wall.clientWidth;lastW=W;
+  T=W>=440?5:4;cols=Math.floor(W/T);wide=cols>=120;
+  rows=wide?128:(T==5?96:100);
+  var dado=wide?12:9;
+  G.band=2;G.bandH=wide?4:3;
+  G.tabC=4;G.tabR=wide?9:7;G.tabW=cols-8;G.tabH=wide?29:13;
+  G.dadoTop=rows-dado;G.trimTop=G.dadoTop-3;
+  G.msgC=4;G.msgR=G.tabR+G.tabH+4;G.maxC=Math.floor((cols-8+1)/6);
+  G.maxL=Math.max(1,Math.floor((G.trimTop-3-G.msgR+3)/10));
+  dpr=Math.min(window.devicePixelRatio||1,3);
+  var w=cols*T,h=rows*T;
+  cv.style.width=w+'px';cv.style.height=h+'px';cv.width=bg.width=Math.round(w*dpr);cv.height=bg.height=Math.round(h*dpr);
+ }
+ function tile(g,c,r,col,sc,dy,sx,jit){
+  var s=T-1,w=s*sc*sx,h=s*sc,x=c*T+.5+(s-w)/2,y=r*T+.5+(s-h)/2+dy;
+  if(col=='ghost'){g.globalAlpha=.2;g.fillStyle=P.navy;g.fillRect(x,y,w,h);g.globalAlpha=1;return}
+  g.fillStyle=P[col];g.fillRect(x,y,w,h);
+  if(jit){var k=hash(c,r);
+   if(k<2){g.globalAlpha=k?.1:.05;g.fillStyle=P.navy;g.fillRect(x,y,w,h);g.globalAlpha=1}
+   else if(k==2&&col!='paper'){g.globalAlpha=.14;g.fillStyle=P.paper;g.fillRect(x,y,w,h);g.globalAlpha=1}}
+ }
+ function buildBg(){
+  var g=bg.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle=P.paper;g.fillRect(0,0,cols*T,rows*T);g.globalAlpha=.32;g.fillStyle=P.navy;g.fillRect(0,0,cols*T,rows*T);g.globalAlpha=1;
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+   var col='paper';
+   if(r>=G.band&&r<G.band+G.bandH){var e=(r==G.band||r==G.band+G.bandH-1);col=e?'navy':'teal';if(!e&&c%8==3)col='must'}
+   else if(r>=G.trimTop&&r<G.dadoTop)col=(r==G.trimTop+1)?'must':'red';
+   else if(r>=G.dadoTop)col='teal';
+   tile(g,c,r,col,1,0,1,true);
+  }
+ }
+
+ /* ---- layers of mosaic tiles that press in / pop out ---- */
+ function Layer(){this.m=new Map()}
+ Layer.prototype.set=function(list,step,anim){
+  var now=performance.now(),m=this.m,keep={},i=0;anim=anim&&!still;
+  list.forEach(function(t){var k=t.c+','+t.r;keep[k]=1;var o=m.get(k);
+   if(o&&!o.die&&o.col==t.col&&!o.flipAt)return;
+   m.set(k,{c:t.c,r:t.r,col:t.col,born:anim?now+(t.d!=null?t.d:i*step):0,die:0,flipAt:0});i++});
+  m.forEach(function(o,k){if(keep[k]||o.die)return;if(anim)o.die=now;else m.delete(k)});
+  return i;
+ };
+ Layer.prototype.draw=function(now){
+  var m=this.m,active=false;
+  m.forEach(function(o,k){
+   var sc=1,dy=0,sx=1,col=o.col;
+   if(o.die){var q=(now-o.die)/130;if(q>=1){m.delete(k);return}sc=1-q;active=true}
+   else{var p=(now-o.born)/190;if(p<0){active=true;return}
+    if(p<1){var e=1-Math.pow(1-p,3);sc=1+(1-e)*.8;dy=-(1-e)*T*2.6;active=true}
+    if(o.flipAt){var f=(now-o.flipAt)/300;if(f>=1){o.col=col=o.col2;o.flipAt=0}else{sx=Math.max(.08,Math.abs(Math.cos(Math.PI*f)));if(f>.5)col=o.col2;active=true}}}
+   tile(ctx,o.c,o.r,col,sc,dy,sx,true);
+  });
+  return active;
+ };
+ var Lmsg=new Layer(),Lname=new Layer(),Lsent=new Layer();
+ function glyphs(out,str,c0,r0,col,sc){
+  var x=c0,wi=0;
+  for(var i=0;i<str.length;i++){var ch=str[i],g=F[ch]||F['\u25C6'];
+   if(ch==' ')wi++;
+   var cc=typeof col=='string'?col:col[wi%col.length];
+   for(var y=0;y<7;y++)for(var b=0;b<5;b++)if(g[y]>>(4-b)&1)
+    for(var a=0;a<sc;a++)for(var d=0;d<sc;d++)out.push({c:x+b*sc+a,r:r0+y*sc+d,col:cc});
+   x+=6*sc}
+  return out;
+ }
+ function plaque(out,c0,r0,w,h){
+  for(var r=0;r<h;r++)for(var c=0;c<w;c++){var e=(r==1||r==h-2||c==1||c==w-2)&&r>0&&r<h-1&&c>0&&c<w-1;out.push({c:c0+c,r:r0+r,col:e?'must':'navy'})}
+  return out;
+ }
+ function fit(s,n){return s.length>n?s.slice(0,Math.max(1,n-2)).replace(/\s+$/,'')+'..':s}
+ var WORDS=['navy','teal','navy','red'],ROT={navy:'red',teal:'navy',red:'teal'};
+
+ function layName(anim){
+  var out=plaque([],G.tabC,G.tabR,G.tabW,G.tabH),n=clean(fName.value).replace(/\n/g,' ').replace(/ +/g,' ').trim(),inner=G.tabW-8;
+  var txt=[];
+  if(wide){
+   glyphs(txt,'FROM',G.tabC+4,G.tabR+3,'must',1);
+   var big=Math.floor((inner+2)/12),small=Math.floor((inner+1)/6);
+   if(!n)glyphs(txt,'YOUR NAME',G.tabC+4,G.tabR+12,'teal',2);
+   else if(n.length<=big)glyphs(txt,n,G.tabC+4,G.tabR+12,'paper',2);
+   else glyphs(txt,fit(n,small),G.tabC+4,G.tabR+16,'paper',1);
+  }else{
+   var full=Math.floor((G.tabW-6+1)/6);
+   if(n.length>full-6)glyphs(txt,fit(n,full),G.tabC+3,G.tabR+3,'paper',1);
+   else{glyphs(txt,'FROM:',G.tabC+3,G.tabR+3,'must',1);glyphs(txt,n||'YOU',G.tabC+3+36,G.tabR+3,n?'paper':'teal',1)}
+  }
+  /* letters replace the plaque tile underneath */
+  var at={};out.forEach(function(t,i){at[t.c+','+t.r]=i;t.d=0});
+  var j=0,step=Math.min(10,420/Math.max(1,txt.length));
+  txt.forEach(function(t){var i=at[t.c+','+t.r];if(i!=null){out[i].col=t.col;out[i].d=null}});
+  Lname.set(out,step,anim);
+ }
+ function msgTiles(rot){
+  var s=clean(fMsg.value),w=wrap(s,G.maxC,G.maxL),out=[],ghost=!w.lines.length;
+  if(ghost)w=wrap('TYPE A MESSAGE AND WATCH IT GO UP IN TILE',G.maxC,G.maxL);
+  var wi=0;
+  w.lines.forEach(function(line,i){
+   var seg=[];glyphs(seg,line,G.msgC,G.msgR+i*10,ghost?'ghost':WORDS.map(function(_,k){return WORDS[(k+wi)%4]}),1);
+   wi+=line.split(' ').length;
+   if(rot)seg.forEach(function(t){t.col=ROT[t.col]||t.col});
+   out=out.concat(seg);
+  });
+  return {tiles:out,over:!ghost&&w.over,n:ghost?0:out.length};
+ }
+ function layMsg(anim){
+  var m=msgTiles(sentOn),n=0;
+  /* count how many are new so the stagger stays quick for a paste */
+  m.tiles.forEach(function(t){var o=Lmsg.m.get(t.c+','+t.r);if(!o||o.die||o.col!=t.col)n++});
+  Lmsg.set(m.tiles,Math.min(15,650/Math.max(1,n)),anim);
+  $('#count').textContent=m.n+(m.n==1?' tile laid':' tiles laid');
+  $('#full').hidden=!m.over;
+ }
+ function laySent(on,anim){
+  if(!on){Lsent.set([],0,anim);return}
+  var w=68,h=27,c0=Math.max(0,Math.round((cols-w)/2)),mid=G.msgR+(G.trimTop-3-G.msgR)/2,r0=Math.round(mid-h/2);
+  var out=plaque([],c0,r0,w,h),at={};out.forEach(function(t,i){at[t.c+','+t.r]=i});
+  /* a clear margin of plain wall tiles so the plaque does not run into the letters */
+  for(var r=r0-2;r<r0+h+2;r++)for(var c=c0-2;c<c0+w+2;c++)if((r<r0||r>=r0+h||c<c0||c>=c0+w)&&c>=0&&c<cols)out.push({c:c,r:r,col:'paper'});
+  glyphs([],'MESSAGE',c0+4+9,r0+5,'paper',1).concat(glyphs([],'ON ITS WAY',c0+4,r0+15,'must',1)).forEach(function(t){var i=at[t.c+','+t.r];if(i!=null)out[i].col=t.col});
+  out.forEach(function(t){t.d=(t.r-r0)*26+(t.c-c0)*1.5});
+  Lsent.set(out,0,anim);
+ }
+
+ /* ---- the passing train: lit windows reflected along the dado ---- */
+ var train=null,CAR=44,CARS=3;
+ function drawTrain(now){
+  if(!train)return false;
+  var len=CAR*CARS,q=(now-train.t0)/train.dur;
+  if(q>=1){train=null;return false}
+  var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,head=-2+e*(cols+len+4);
+  var top=G.dadoTop+2,bot=rows-2;
+  for(var c=Math.max(0,Math.floor(head-len));c<=Math.min(cols-1,Math.floor(head));c++){
+   var k=Math.floor(head-c),o=k%CAR,win=o>=5&&o<CAR-3&&((o-5)%9)<6;
+   for(var r=G.dadoTop;r<rows;r++){
+    if(win&&r>=top&&r<bot)tile(ctx,c,r,r==bot-1?'must':'paper',1,0,1,false);
+    else if(o<CAR-1){ctx.globalAlpha=.4;tile(ctx,c,r,'navy',1,0,1,false);ctx.globalAlpha=1}
+   }
+  }
+  /* the mosaic flips colour as the front of the train goes by */
+  Lmsg.m.forEach(function(t){if(!t.die&&!t.flipAt&&!t.done&&t.c<=head){t.done=1;if(ROT[t.col]){t.col2=ROT[t.col];t.flipAt=Math.max(now,t.born+190)}}});
+  return true;
+ }
+
+ /* ---- draw loop: only runs while something is moving ---- */
+ var running=false;
+ function draw(now){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.drawImage(bg,0,0,cols*T,rows*T);
+  var a=Lmsg.draw(now);a=Lname.draw(now)||a;a=drawTrain(now)||a;a=Lsent.draw(now)||a;
+  return a;
+ }
+ function frame(now){if(draw(now))requestAnimationFrame(frame);else running=false}
+ function kick(){draw(performance.now());if(!running&&!still){running=true;requestAnimationFrame(frame)}}
+ function build(anim){colours();geom();buildBg();Lmsg.m.clear();Lname.m.clear();Lsent.m.clear();layName(false);layMsg(anim);laySent(sentOn,false);kick()}
+
+ build(true);
+ if(window.ResizeObserver)new ResizeObserver(function(){if(wall.clientWidth!=lastW)build(false)}).observe(wall);
+ else addEventListener('resize',function(){if(wall.clientWidth!=lastW)build(false)});
+ if(window.MutationObserver)new MutationObserver(function(){colours();buildBg();kick()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-palette']});
+ fMsg.addEventListener('input',function(){if(note.dataset.k=='blank')note.textContent='';layMsg(true);kick()});
+ fName.addEventListener('input',function(){layName(true);kick()});
+ wall.addEventListener('click',function(){fMsg.focus()});
+
+ /* ---- sending ---- */
+ function mailto(){var n=fName.value.trim(),s=$('#f-subj').value.trim(),m=fMsg.value.trim();
+  return 'mailto:'+TO+'?subject='+encodeURIComponent(s||('Hello from '+(n||'your website')))+'&body='+encodeURIComponent(m+(n?'\n\n'+n:''))}
+ var DONE='Your email app should open with the full message filled in. Press send there to deliver it.';
+ function reset(){sentOn=false;laySent(false,true);layMsg(true);kick();busy=false}
+ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+  if(!fMsg.value.trim()){note.dataset.k='blank';note.textContent='The wall is still bare. Write a line first.';fMsg.focus();return}
+  busy=true;note.dataset.k='';note.textContent='';var href=mailto();
+  if(still){sentOn=true;layMsg(false);laySent(true,false);kick();note.textContent=DONE;location.href=href;setTimeout(reset,9000);return}
+  wall.scrollIntoView({behavior:'smooth',block:'center'});
+  note.textContent='Stand clear. A train is coming through.';
+  setTimeout(function(){train={t0:performance.now(),dur:2500};kick()},350);
+  setTimeout(function(){sentOn=true;laySent(true,true);kick()},2500);
+  setTimeout(function(){note.textContent=DONE;location.href=href},4100);
+  setTimeout(reset,10500)});
+ $('#copy').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(TO):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent=TO});setTimeout(function(){b.textContent='Copy the address'},2400)});
+})();
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/contact-draft.js" defer></script>
+</body></html>
