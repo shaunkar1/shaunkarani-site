@@ -215,7 +215,7 @@ var HS=[
 
 /* draft: ?cards=logos swaps each poster for the organisation's own logo where one was found on its site */
 var LOGOMODE=/[?&]cards=logos/.test(location.search);
-var TEXTMODE=/[?&]cards=text/.test(location.search),TBD='Impact to add';
+var TEXTMODE=!/[?&]cards=(posters|logos)/.test(location.search),TBD='Impact to add';
 /* option C bullets: real lines where known, placeholders (TBD) for Shaun to fill in. Two bullets for the bigger roles. */
 var BUL={'private-equity':[TBD,TBD],'claude-builder-club':[TBD,TBD],
  'business-today':['Ran the 50th International Conference: 150 student leaders and business executives over three days.',TBD],
@@ -231,7 +231,6 @@ var BUL={'private-equity':[TBD,TBD],'claude-builder-club':[TBD,TBD],
 var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
  'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
  'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};
-document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='cdraft';d.innerHTML='<b>Cards \u00b7 draft</b><a href="campus.html"'+(LOGOMODE||TEXTMODE?'':' aria-current="true"')+'>A posters</a><a href="campus.html?cards=logos"'+(LOGOMODE?' aria-current="true"':'')+'>B logos</a><a href="campus.html?cards=text"'+(TEXTMODE?' aria-current="true"':'')+'>C text</a>';document.body.appendChild(d)});
 window.campusStart=function(){
  var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
  var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS]],P=ROLES.concat(HS),n=P.length;
