@@ -1,0 +1,146 @@
+/* The Karani Line: welcome animation, option G "Ride into map" (pairs with intro-g.js).
+   intro-g.js adds kl-intro-on to <html> while the overlay is up and the page behind must not scroll. */
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro.kl-g{position:fixed;inset:0;z-index:2147483000;margin:0;overflow:hidden;color:var(--paper,#f3e6c8);outline:none;cursor:pointer;
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+ /* the car's measurements: everything is placed from these, so the two door leaves and the view outside always agree */
+ --kg-dark:#0f1826;--kg-dark:color-mix(in srgb,var(--navy,#1b2a41) 58%,#000);
+ --kg-wall:var(--teal,#1f5d63);
+ --kg-sheet:var(--land,var(--paper,#f3e6c8));
+ --kg-m:max(clamp(12px,2.4vw,34px),calc(50% - 760px));
+ --kg-ct:clamp(10px,1.8vh,18px);
+ --kg-ch:clamp(112px,20vh,196px);
+ --kg-bh:clamp(56px,13vh,124px);
+ --kg-wt:calc(var(--kg-ct) + var(--kg-ch) + 20px);
+ --kg-wb:calc(var(--kg-bh) + 16px);
+ --kg-pw:clamp(300px,34vw,540px);
+ --kg-g:clamp(16px,2vw,30px);
+ --kg-r:clamp(22px,3.4vw,46px);
+ --kg-bw:clamp(7px,.9vw,12px);
+ --kg-wh:clamp(104px,21vh,180px)}
+.kl-g *{box-sizing:border-box}
+.kl-g.kl-leaving{pointer-events:none}
+
+/* ---- outside the windows: one view running behind the whole car ---- */
+.klg-scene{position:absolute;left:calc(var(--kg-m) + 3px);right:calc(var(--kg-m) + 3px);top:calc(var(--kg-wt) + 3px);bottom:calc(var(--kg-wb) + 3px);
+ overflow:hidden;background:linear-gradient(var(--must,#e9a93a) 0 61%,var(--orange,#e2622b) 61% 100%)}
+.klg-mv{position:absolute;inset:-3px 0;overflow:hidden}
+.klg-sun{position:absolute;left:79%;top:22%;height:42%;aspect-ratio:1;border-radius:50%;background:var(--paper,#f3e6c8)}
+.klg-ly{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;display:block;overflow:hidden;will-change:transform}
+.klg-flash{position:absolute;inset:0;background:var(--paper,#f3e6c8);opacity:0;pointer-events:none}
+.klg-ly .klg-navy{fill:var(--navy,#1b2a41)}.klg-ly .klg-teal{fill:var(--teal,#1f5d63)}.klg-ly .klg-red{fill:var(--red,#c8452c)}
+.klg-ly .klg-must{fill:var(--must,#e9a93a)}.klg-ly .klg-paper{fill:var(--paper,#f3e6c8)}.klg-ly .klg-paper2{fill:var(--paper2,#e9d7ad)}
+.klg-ly .klg-dark{fill:var(--kg-dark)}.klg-ly .klg-col{fill:#04070c}
+.klg-ly .klg-glow{fill:var(--must,#e9a93a);opacity:.17}.klg-ly .klg-streak{fill:var(--paper,#f3e6c8);opacity:.24}
+.klg-ly .klg-sig{fill:var(--red,#c8452c)}
+.klg-ly .klg-cab{fill:none;stroke:var(--teal,#1f5d63);stroke-width:1.1}.klg-ly .klg-cab2{fill:none;stroke:var(--red,#c8452c);stroke-width:.7}
+.klg-ly .klg-cope{fill:none;stroke:var(--paper2,#e9d7ad);stroke-width:2.2}
+.klg-ly .klg-line-must{fill:none;stroke:var(--must,#e9a93a);stroke-width:.8}
+.klg-ly .klg-edge{stroke:var(--paper,#f3e6c8);stroke-width:1.1}
+.klg-ly .klg-cb{fill:none;stroke:var(--teal,#1f5d63);stroke-width:1.5}.klg-ly .klg-su{fill:none;stroke:var(--teal,#1f5d63);stroke-width:.5}
+.klg-ly .klg-su2{fill:none;stroke:var(--navy,#1b2a41);stroke-width:.9}
+.klg-ly .klg-arch{fill:var(--must,#e9a93a)}
+.klg-ly .klg-truss{fill:none;stroke:var(--navy,#1b2a41);stroke-width:2.6;stroke-linejoin:round}
+.klg-ly text{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);font-weight:800}
+.klg-ly .klg-tx{letter-spacing:.04em}.klg-ly .klg-fpaper{fill:var(--paper,#f3e6c8)}
+
+/* ---- inside the car: two identical copies, each clipped to its half, which slide apart as doors ---- */
+.klg-leaf{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.klg-leaf.klg-l{clip-path:inset(0 calc(100% - var(--kg-h,50%) - 1px) 0 0)}
+.klg-leaf.klg-r{clip-path:inset(0 0 0 var(--kg-h,50%))}
+/* paper grain, same recipe as the posters */
+.klg-leaf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* a window: a hole whose far-spreading shadow is the wall of the car. Each leaf has the window on its own side of the map. */
+.klg-hole{position:absolute;top:var(--kg-wt);bottom:var(--kg-wb);border-radius:var(--kg-r);
+ border:var(--kg-bw) solid var(--paper,#f3e6c8);overflow:hidden;
+ box-shadow:inset 0 0 0 3px var(--navy,#1b2a41),0 0 0 3px var(--navy,#1b2a41),0 0 0 300vmax var(--kg-wall)}
+.klg-l .klg-hole{left:var(--kg-m);right:calc(50% + var(--kg-pw) / 2 + var(--kg-g))}
+.klg-r .klg-hole{right:var(--kg-m);left:calc(50% + var(--kg-pw) / 2 + var(--kg-g))}
+/* a glint on the glass */
+.klg-hole::before{content:"";position:absolute;top:-20%;bottom:-20%;left:12%;width:clamp(20px,3.2vw,50px);background:var(--paper,#f3e6c8);opacity:.13;transform:skewX(-24deg);
+ box-shadow:clamp(30px,5vw,76px) 0 0 calc(clamp(20px,3.2vw,50px) * -.3) var(--paper,#f3e6c8)}
+
+/* the car card: one sentence at a time, rolling like a destination sign */
+.klg-card{position:absolute;z-index:2;left:var(--kg-m);right:var(--kg-m);top:var(--kg-ct);height:var(--kg-ch);overflow:hidden;
+ background:var(--navy,#1b2a41);border:3px solid var(--paper,#f3e6c8);box-shadow:0 0 0 3px var(--navy,#1b2a41)}
+.klg-face{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:6px clamp(12px,3vw,48px);font:800 clamp(31px,min(4.8vw,7.6vh),70px)/.98 var(--disp,sans-serif);letter-spacing:.008em;text-transform:uppercase;text-wrap:balance;
+ will-change:transform}
+p.klg-face{display:block;align-content:center}
+.klg-face em{font-style:normal;color:var(--must,#e9a93a)}
+.klg-big{margin:0;font:inherit;text-wrap:balance}
+.klg-sub{margin:clamp(5px,1vh,12px) 0 0;font:italic 400 clamp(14.5px,1.5vw,21px)/1.3 var(--serif,Georgia,"Times New Roman",serif);letter-spacing:0;text-transform:none;text-wrap:balance}
+.klg-pre{display:none;margin:0 0 8px;font:400 clamp(13.5px,1.3vw,18px)/1.35 var(--serif,Georgia,"Times New Roman",serif);letter-spacing:0;text-transform:none;max-width:40em;text-wrap:balance}
+
+/* ---- the route map hanging on the wall of the car ---- */
+.klg-panel{position:absolute;z-index:2;left:calc(50% - var(--kg-pw) / 2);width:var(--kg-pw);top:var(--kg-wt);bottom:var(--kg-wb);display:flex;flex-direction:column;overflow:hidden;
+ background:var(--kg-sheet);border:var(--kg-bw) solid var(--paper,#f3e6c8);
+ box-shadow:inset 0 0 0 3px var(--navy,#1b2a41),0 0 0 3px var(--navy,#1b2a41),6px 8px 0 3px #0003}
+.klg-ph{position:relative;flex:none;height:clamp(38px,13%,66px);margin:3px 3px 0;overflow:hidden;background:var(--navy,#1b2a41);
+ display:grid;place-items:center}
+.klg-ph>*{grid-area:1/1}
+.klg-row{display:flex;align-items:center;justify-content:center;gap:clamp(3px,calc(var(--kg-pw) * .012),8px)}
+.klg-row b{flex:none;width:clamp(18px,calc(var(--kg-pw) * .062),30px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+ font:700 clamp(11px,calc(var(--kg-pw) * .037),17px)/1 Helvetica,Arial,sans-serif;color:#fff}
+.klg-row b.klg-k{color:#111}
+.klg-name{margin:0;overflow:hidden;white-space:nowrap;padding:.06em .08em .1em;
+ font:800 clamp(24px,calc(var(--kg-pw) * .098),50px)/.92 var(--disp,sans-serif);letter-spacing:.02em;text-transform:uppercase;color:var(--must,#e9a93a)}
+.klg-name span{display:inline-block}
+.klg-name .klg-sp{width:.26em}
+.klg-pm{position:relative;flex:1;min-height:0;margin:0 3px 3px;overflow:hidden}
+.klg-tangle{position:absolute;inset:0;width:100%;height:100%;display:block}
+.klg-tangle .klg-ln,.klg-tangle .klg-case{fill:none;stroke-linejoin:round}
+.klg-tangle .klg-case{stroke:var(--kg-sheet)}
+.klg-dot{fill:#fff;stroke:var(--navy,#1b2a41);transform-box:fill-box;transform-origin:50% 50%}
+.klg-bul text{font-family:Helvetica,Arial,sans-serif;font-weight:700}
+.klg-tangle .klg-bul circle{stroke:var(--kg-sheet);stroke-width:2}
+.klg-pop{transform-box:fill-box;transform-origin:50% 50%}
+.klg-map{position:absolute;inset:3% 3% 2%;width:94%;height:95%;display:block;overflow:visible}
+.klg-own,.klg-ocase{fill:none;stroke-width:2.9;stroke-linejoin:round;stroke-linecap:round}
+.klg-ocase{stroke:var(--navy,#1b2a41);stroke-width:4.3}
+.klg-own.klg-W{stroke:var(--cW,#fccc0a)}.klg-own.klg-S{stroke:var(--cS,#ff6319)}
+.klg-odot{fill:var(--kg-sheet);stroke:var(--navy,#1b2a41);stroke-width:.95;transform-box:fill-box;transform-origin:50% 50%}
+.klg-lamp{fill:var(--red,#c8452c);transform-box:fill-box;transform-origin:50% 50%}
+.klg-halo{fill:none;stroke-width:1.1;transform-box:fill-box;transform-origin:50% 50%}
+.klg-halo.klg-W{stroke:var(--cW,#fccc0a)}.klg-halo.klg-S{stroke:var(--cS,#ff6319)}
+.klg-olab,.klg-hlab,.klg-klab{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;text-transform:uppercase;letter-spacing:.05em;fill:var(--navy,#1b2a41)}
+.klg-olab{font-size:3.7px;paint-order:stroke;stroke:var(--kg-sheet);stroke-width:1.1px;stroke-linejoin:round}
+.klg-hlab{font-size:3.1px;letter-spacing:.07em}
+.klg-klab{font-size:3.5px;letter-spacing:.14em}
+.klg-key .klg-bul circle{stroke:var(--navy,#1b2a41);stroke-width:.5}
+.klg-star{fill:var(--red,#c8452c);stroke:var(--kg-sheet);stroke-width:.9;stroke-linejoin:round;paint-order:stroke;transform-box:fill-box;transform-origin:50% 55%}
+.klg-rip{fill:none;stroke:var(--red,#c8452c);stroke-width:.7;transform-box:fill-box;transform-origin:50% 50%}
+.klg-map .klg-pop circle{stroke:var(--kg-sheet);stroke-width:.35}
+
+/* seat backs along the bottom */
+.klg-bench{position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--kg-bh);display:flex;justify-content:center;gap:clamp(5px,.8vw,12px);padding-top:10px;
+ background:linear-gradient(transparent 0 calc(100% - 14px),var(--navy,#1b2a41) 0)}
+.klg-bench i{flex:none;width:clamp(74px,9vw,128px);height:100%;border:3px solid var(--navy,#1b2a41);border-bottom:0;border-radius:clamp(14px,1.8vw,24px) clamp(14px,1.8vw,24px) 0 0;
+ background:linear-gradient(var(--must,#e9a93a) 0 calc(100% - 30px),var(--orange,#e2622b) 0 calc(100% - 14px),var(--navy,#1b2a41) 0);
+ box-shadow:inset 0 9px 0 -3px #fff3}
+
+/* narrow screens: one wide window above the map instead of one on each side */
+@media (max-width:759px){
+ .kl-intro.kl-g{--kg-pw:calc(100vw - var(--kg-m) * 2);--kg-g:14px;--kg-bh:clamp(46px,9vh,80px);--kg-r:22px}
+ .klg-scene{bottom:auto;height:calc(var(--kg-wh) - 6px)}
+ .klg-l .klg-hole,.klg-r .klg-hole{left:var(--kg-m);right:var(--kg-m);bottom:auto;height:var(--kg-wh)}
+ .klg-panel{left:var(--kg-m);width:auto;right:var(--kg-m);top:calc(var(--kg-wt) + var(--kg-wh) + var(--kg-g))}
+ .klg-sun{left:64%;top:16%;height:54%}
+ .klg-hole::before{left:9%}
+}
+@media (max-height:600px){.kl-intro.kl-g{--kg-ch:clamp(84px,21vh,118px);--kg-wh:clamp(70px,19vh,110px);--kg-bh:clamp(30px,8vh,56px)}.klg-face{font-size:clamp(20px,min(4.8vw,6vh),38px)}.klg-sub{font-size:13.5px;margin-top:3px}}
+
+.klg-skip{position:absolute;z-index:8;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8);border:2px solid var(--paper,#f3e6c8);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.klg-skip:hover{background:var(--paper,#f3e6c8);color:var(--navy,#1b2a41)}
+.klg-skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* still version (reduced motion): the train already at the station, all three sentences on the card, a Close button */
+.kl-g.klg-static{cursor:default;-webkit-user-select:text;user-select:text;--kg-ch:clamp(170px,30vh,250px)}
+.klg-static .klg-pre{display:block}
+.klg-static .klg-face{font-size:clamp(26px,min(4.2vw,6vh),58px)}
+.klg-static .klg-leaf{will-change:auto}

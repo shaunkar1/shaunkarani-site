@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Projects</title>
+<meta name="description" content="Projects by Shaun Karani, drawn as stations on a blueprint: Comida, KinVoice, RADAR, and the Tower Club website.">
+<meta property="og:title" content="Shaun Karani — Projects"><meta property="og:description" content="Projects by Shaun Karani, drawn as stations on a blueprint: Comida, KinVoice, RADAR, and the Tower Club website."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Projects option 6: STATIONS I BUILT. A blueprint sheet; each project is a station cross-section that gets built. */
+.pj-sheet{--pj-blue:var(--teal);--pj-line:#f4f9fd;--pj-g1:rgba(255,255,255,.17);--pj-g2:rgba(255,255,255,.07);
+ background-color:var(--pj-blue);color:var(--pj-line);padding:26px 26px 30px;
+ background-image:linear-gradient(var(--pj-g1) 1px,transparent 1px),linear-gradient(90deg,var(--pj-g1) 1px,transparent 1px),linear-gradient(var(--pj-g2) 1px,transparent 1px),linear-gradient(90deg,var(--pj-g2) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+html[data-palette="night"] .pj-sheet{--pj-blue:#1d2733}
+.pj-sheet :focus-visible{outline:3px solid var(--must);outline-offset:3px}
+.pj-in{max-width:1280px;margin:0 auto;border:2px solid var(--pj-line);box-shadow:0 0 0 5px var(--pj-blue),0 0 0 6px var(--pj-line);padding:30px 38px 34px}
+.pj-lab{font:700 12.5px/1.3 var(--disp);letter-spacing:.22em;text-transform:uppercase;margin:0}
+.pj-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-bottom:26px;border-bottom:2px solid var(--pj-line)}
+.pj-head h1{font-size:clamp(46px,7vw,96px);letter-spacing:.02em;margin:6px 0 12px;color:var(--pj-line)}
+.pj-head h1 i{font-style:normal;color:var(--must)}
+.pj-head p.pj-lead{margin:0;max-width:34em;font-size:18px}
+.pj-idx{display:grid;gap:0;min-width:270px;border:2px solid var(--pj-line)}
+.pj-idx p{padding:6px 12px;border-bottom:2px solid var(--pj-line)}
+.pj-idx a{display:flex;gap:14px;align-items:baseline;padding:8px 12px;text-decoration:none;font:800 19px/1.1 var(--disp);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--pj-g1)}
+.pj-idx a:last-child{border-bottom:0}
+.pj-idx a b{font:700 12px/1 var(--disp);letter-spacing:.18em;opacity:.85;min-width:38px}
+.pj-idx a:hover,.pj-idx a:focus-visible{background:var(--pj-line);color:var(--pj-blue)}
+
+.pj-st{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:26px 48px;align-items:center;padding:44px 0;border-bottom:1px dashed var(--pj-line);scroll-margin-top:10px}
+.pj-st:nth-of-type(even) .pj-fig{order:2}
+.pj-fig{margin:0}
+.pj-dw{display:block;width:100%;height:auto;border:2px solid var(--pj-line);background:transparent}
+.pj-figcap{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:10px}
+.pj-tog{background:transparent;border:2px solid var(--pj-line);color:var(--pj-line);font:700 12.5px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px 8px;border-radius:0}
+.pj-tog:hover{background:var(--pj-line);color:var(--pj-blue)}
+.pj-notes h2{font-size:clamp(38px,4.4vw,60px);letter-spacing:.02em;margin:8px 0 18px;color:var(--pj-line);overflow-wrap:anywhere}
+.pj-notes h2:focus{outline:none}
+.pj-note{position:relative;margin:8px 0 0;padding:0 0 0 18px;border-left:2px solid var(--pj-line);font:17px/1.55 var(--serif);max-width:36em}
+.pj-note::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--pj-blue);border:2px solid var(--pj-line)}
+.pj-foot{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:22px}
+.pj-stamp{display:inline-block;background:var(--land,#fdfbf3);color:var(--red);border:3px double var(--red);padding:7px 14px 6px;font:800 14px/1.2 var(--disp);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-2.5deg)}
+.pj-stamp small{display:block;font:700 9.5px/1.2 var(--disp);letter-spacing:.3em;margin-bottom:2px}
+.pj-link{font:800 15px/1.2 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--must);text-underline-offset:4px}
+.pj-link:hover{color:var(--pj-line)}
+
+/* the drawing: blueprint linework first */
+.pj-dw text{font-family:var(--disp)}
+.pj-dw .s{fill:transparent;stroke:var(--pj-line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;transition:fill .5s,stroke .5s,stroke-width .5s,opacity .5s}
+.pj-dw .bg{fill:transparent;transition:fill .6s}
+.pj-dw .an{fill:var(--pj-line);font-weight:700;font-size:10.5px;letter-spacing:2.2px;transition:fill .5s,opacity .5s}
+.pj-dw .dim{stroke:var(--pj-line);stroke-width:1;fill:none}
+.pj-dw .scaf{stroke:var(--pj-line);stroke-width:1.4;fill:none;stroke-dasharray:none;transition:opacity .5s,transform .7s}
+.pj-dw .ph{fill:none;stroke:var(--pj-line);stroke-width:1.2;stroke-dasharray:5 4;transition:opacity .3s}
+.pj-dw .glow{fill:var(--must);opacity:0;transition:opacity .5s}
+.pj-dw .ppl{fill:var(--navy);opacity:0;transition:opacity .5s}
+.pj-dw .sign{opacity:0;transform:translateY(-34px);transition:opacity .3s,transform .3s}
+.pj-dw .sign rect{fill:var(--navy);stroke:var(--navy);stroke-width:4}
+.pj-dw .sign .in{fill:none;stroke:var(--land,#fff);stroke-width:1.5}
+.pj-dw .sign text{fill:var(--land,#fff);font-weight:800;font-size:21px;letter-spacing:1.5px;text-anchor:middle}
+.pj-dw .sign line{stroke:var(--navy);stroke-width:3}
+/* built */
+.pj-on .pj-dw{border-color:var(--pj-line);border-width:2px}
+.pj-on .s{stroke:var(--navy);stroke-width:4;transition-delay:calc(var(--d,0)*.13s)}
+.pj-on .bg{transition-delay:calc(var(--d,0)*.13s)}
+.pj-on .f-sky{fill:var(--land,#fdfbf3)}.pj-on .f-earth{fill:var(--navy)}
+.pj-on .f-sun{fill:var(--must)}.pj-on .f-b1{fill:var(--paper2)}.pj-on .f-b2{fill:var(--water,var(--teal))}
+.pj-on .f-win{fill:var(--navy);stroke-width:0}
+.pj-on .f-hall{fill:var(--land,#fdfbf3)}.pj-on .f-tube{fill:#000;fill-opacity:.45;stroke:var(--pj-line);stroke-width:1.6}
+.pj-on .f-slab{fill:var(--paper2)}.pj-on .f-edge{fill:var(--must);stroke-width:2.5}
+.pj-on .f-stair{fill:var(--paper)}.pj-on .f-ac{fill:var(--ac)}.pj-on .f-lt{fill:var(--land,#fdfbf3);stroke-width:3}
+.pj-on .f-lamp{fill:var(--must);stroke-width:3}.pj-on .f-thin{stroke-width:3}
+.pj-on .scaf{opacity:0;transform:translateY(-26px);transition-delay:.55s}
+.pj-on .ph{opacity:0;transition-delay:.9s}
+.pj-on .glow{opacity:.3;transition-delay:.85s}
+.pj-on .ppl{opacity:1;transition-delay:1.5s}
+.pj-on .sign{opacity:1;transform:none;transition:opacity .25s 1s,transform .55s 1s cubic-bezier(.3,1.5,.5,1)}
+.pj-on .an.onl{fill:var(--navy)}
+.pj-on .pj-train{animation:pj-arrive 1.5s 1.15s cubic-bezier(.15,.7,.25,1) both}
+@keyframes pj-arrive{from{transform:translateX(-620px)}to{transform:none}}
+
+.pj-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 40px;align-items:end;padding-top:34px}
+.pj-hat{display:inline-flex;align-items:center;gap:14px;background:var(--must);color:#12203a;border:4px solid #12203a;box-shadow:0 0 0 2px var(--pj-line);padding:12px 18px;max-width:420px;justify-self:start}
+.pj-hat svg{flex:none;width:58px;height:auto}
+.pj-hat b{display:block;font:800 20px/1.05 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.pj-hat span{display:block;font:15px/1.35 var(--serif);margin-top:3px}
+.pj-tb{display:grid;grid-template-columns:auto minmax(0,1fr);border:2px solid var(--pj-line);min-width:330px;margin:0}
+.pj-tb dt,.pj-tb dd{margin:0;padding:7px 12px;border-bottom:1px solid var(--pj-line)}
+.pj-tb dt{font:700 10.5px/1.6 var(--disp);letter-spacing:.2em;text-transform:uppercase;border-right:1px solid var(--pj-line)}
+.pj-tb dd{font:800 16px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.pj-tb dt:nth-last-of-type(1),.pj-tb dd:last-child{border-bottom:0}
+.pj-tb a{text-underline-offset:3px}
+.pj-ns{max-width:900px;margin:20px auto;padding:0 20px}
+footer.end{margin-top:0}
+
+@media(max-width:900px){
+ .pj-sheet{padding:12px 10px 16px}.pj-in{padding:18px 14px 22px;box-shadow:none}
+ .pj-head,.pj-end{grid-template-columns:minmax(0,1fr)}.pj-idx,.pj-tb{min-width:0}
+ .pj-st{grid-template-columns:minmax(0,1fr);padding:30px 0;gap:18px}
+ .pj-st:nth-of-type(even) .pj-fig{order:0}
+ .pj-head p.pj-lead{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .pj-dw *,.pj-on .pj-dw *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<main>
+<div class="pj-sheet"><div class="pj-in">
+ <header class="pj-head">
+  <div>
+   <p class="pj-lab">Projects branch &middot; drawing set</p>
+   <h1>Stations <i>I built</i></h1>
+   <p class="pj-lead" id="pj-lead"></p>
+  </div>
+  <nav class="pj-idx" id="pj-idx" aria-label="Drawing index"><p class="pj-lab">Drawing index</p></nav>
+ </header>
+ <div id="pj-list"></div>
+ <noscript><p class="pj-ns">This page lists four projects: Comida, KinVoice, RADAR, and the Tower Club website. It needs JavaScript to draw the stations.</p></noscript>
+ <div class="pj-end">
+  <div class="pj-hat">
+   <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8,36a24,24 0 0 1 48,0z" fill="#fdfbf3" stroke="#12203a" stroke-width="4" stroke-linejoin="round"/><path d="M27,13v14M37,13v14" stroke="#12203a" stroke-width="3"/><rect x="3" y="35" width="58" height="8" rx="4" fill="#fdfbf3" stroke="#12203a" stroke-width="4"/></svg>
+   <div><b>More stations planned</b><span>This branch is not finished growing. Hard hats on.</span></div>
+  </div>
+  <dl class="pj-tb" aria-label="Title block">
+   <dt>Drawing set</dt><dd>Stations I Built</dd>
+   <dt>Line</dt><dd><a href="index.html">The Karani Line</a>, Projects branch</dd>
+   <dt>Drawn by</dt><dd id="pj-by"></dd>
+   <dt>Sheets</dt><dd id="pj-n"></dd>
+   <dt>Scale</dt><dd>Not to scale</dd>
+  </dl>
+ </div>
+</div></div>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'&r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/content.js?v=3','assets/poster.js?v=7']);
+function start(){
+ var esc=KL.esc,$=function(s){return document.querySelector(s)},P=KL.projects().filter(function(p){return p.open}),n=P.length;
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ KL.foot();$('#pj-by').textContent=SITE.name;$('#pj-n').textContent=n;
+ $('#pj-lead').textContent=P_lead()+' Each one is drawn here as a station. Scroll to a drawing and it gets built.';
+ function P_lead(){var l=KL.projects().lead||'';return l}
+ function no(i){return 'P-0'+(i+1)}
+
+ /* one station cross-section, 600 x 400. v picks the canopy, the skyline and the train colour. */
+ var AC=['--orange','--must','--red','--water'];
+ var SKY=[[[318,52,66],[378,74,98],[460,46,50]],[[300,60,84],[368,44,52],[420,84,104]],[[326,40,104],[374,66,60],[448,70,82]],[[306,78,58],[392,50,96],[450,60,70]]];
+ var ROOF=['<rect class="s f-ac" style="--d:4" x="42" y="72" width="124" height="14"/>',
+  '<path class="s f-ac" style="--d:4" d="M42,86Q104,34 166,86Z"/>',
+  '<path class="s f-ac" style="--d:4" d="M42,86L104,50L166,86Z"/>',
+  '<path class="s f-ac" style="--d:4" d="M42,86V74H74V60H134V74H166V86Z"/>'];
+ function draw(p,i){var v=i%4,s='',k,x,st='M70,140';
+  for(k=0;k<10;k++)st+='v17.8h14';
+  s+='<svg class="pj-dw" viewBox="0 0 600 400" role="img" aria-label="Cross-section drawing of '+esc(p.name)+' station: street entrance, stairs, platform and a train" style="--ac:var('+AC[v]+')">';
+  s+='<rect class="bg f-sky" width="600" height="140"/><rect class="bg f-earth" style="--d:1" y="140" width="600" height="260"/>';
+  s+='<circle class="s f-sun" style="--d:1" cx="554" cy="42" r="23"/>';
+  SKY[v].forEach(function(b,j){var bx=b[0],w=b[1],h=b[2],c=Math.floor((w-10)/15),r=Math.floor((h-12)/19),a,q,gx=(w-(c*15-6))/2;
+   s+='<rect class="s '+(j%2?'f-b2':'f-b1')+'" style="--d:'+(2+j)+'" x="'+bx+'" y="'+(140-h)+'" width="'+w+'" height="'+h+'"/>';
+   for(a=0;a<r;a++)for(q=0;q<c;q++)s+='<rect class="s f-win" style="--d:'+(3+j)+'" x="'+(bx+gx+q*15)+'" y="'+(140-h+10+a*19)+'" width="9" height="10"/>'});
+  /* street lamp */
+  s+='<path class="s f-thin" style="--d:5" d="M236,140V84h18"/><circle class="s f-lamp" style="--d:7" cx="258" cy="88" r="7"/>';
+  /* tubes, hall and stair shaft */
+  s+='<rect class="s f-tube" style="--d:2" x="-4" y="246" width="44" height="96"/><rect class="s f-tube" style="--d:2" x="560" y="246" width="44" height="96"/>';
+  s+='<path class="s f-hall" style="--d:2" d="M40,200H70V140H134L181,200H560V356H40Z"/>';
+  s+='<path class="s" style="--d:1" d="M0,140H70M134,140H600"/>';
+  /* train: two cars, drawn behind the platform */
+  s+='<g class="pj-train">';
+  [236,398].forEach(function(cx,j){s+='<rect class="s f-ac" style="--d:6" x="'+cx+'" y="262" width="156" height="62" rx="9"/>';
+   for(k=0;k<4;k++)s+='<rect class="s f-lt" style="--d:6" x="'+(cx+13+k*35)+'" y="273" width="25" height="20" rx="3"/>';
+   s+='<path class="s f-thin" style="--d:6" d="M'+(cx+4)+',304h148"/>';
+   if(j)s+='<circle class="s f-lamp" style="--d:7" cx="'+(cx+147)+'" cy="312" r="3.5"/>'});
+  s+='<path class="s f-thin" style="--d:6" d="M392,300h6"/></g>';
+  /* platform */
+  s+='<rect class="s f-slab" style="--d:3" x="40" y="318" width="520" height="38"/><rect class="s f-edge" style="--d:3" x="40" y="318" width="520" height="7"/>';
+  /* lamps in the hall */
+  [200,540].forEach(function(lx){s+='<path class="glow" d="M'+(lx-6)+',226h12l26,92h-64z"/><path class="s f-thin" style="--d:5" d="M'+lx+',200v14"/><path class="s f-lamp" style="--d:7" d="M'+(lx-11)+',226a11,12 0 0 1 22,0z"/>'});
+  /* stairs and canopy */
+  s+='<path class="s f-stair" style="--d:3" d="'+st+'H70Z"/><path class="s f-thin" style="--d:4" d="M72,140V118L210,296V318"/>';
+  s+='<path class="s" style="--d:4" d="M58,140V86M150,140V86"/>'+ROOF[v];
+  /* people on the platform */
+  [262,284,452,512].forEach(function(px,j){var h=j%2?4:0;s+='<g class="ppl"><circle cx="'+px+'" cy="'+(287+h)+'" r="5.5"/><path d="M'+(px-6)+','+(295+h)+'h12v'+(23-h)+'h-12z"/></g>'});
+  /* station sign: a dashed placeholder on the blueprint, hung when built */
+  s+='<rect class="ph" x="270" y="212" width="200" height="34"/>';
+  s+='<g class="sign"><line x1="300" y1="200" x2="300" y2="212"/><line x1="440" y1="200" x2="440" y2="212"/><rect x="270" y="212" width="200" height="34"/><rect class="in" x="274.5" y="216.5" width="191" height="25"/><text x="370" y="236.5">'+esc(p.name.toUpperCase())+'</text></g>';
+  /* scaffolding */
+  s+='<path class="scaf" d="M34,140V40M174,140V40M34,40H174M34,73H174M34,106H174M34,106L174,73M34,73L174,40M246,318V200M328,318V200M410,318V200M492,318V200M246,240H492M246,280H492M246,280L328,240M328,280L410,240M410,280L492,240"/>';
+  /* drafting notes */
+  s+='<text class="an" x="592" y="157" text-anchor="end">STREET LEVEL</text><text class="an onl" x="548" y="346" text-anchor="end">PLATFORM</text>';
+  s+='<path class="dim" d="M40,376H560M40,369v14M560,369v14M40,376l9,-4v8zM560,376l-9,-4v8z"/><text class="an" x="300" y="393" text-anchor="middle">SECTION '+no(i)+'</text>';
+  return s+'</svg>'}
+
+ $('#pj-idx').insertAdjacentHTML('beforeend',P.map(function(p,i){return '<a href="#'+p.id+'"><b>'+no(i)+'</b>'+esc(p.name)+'</a>'}).join(''));
+ $('#pj-list').innerHTML=P.map(function(p,i){return '<article class="pj-st" id="'+p.id+'" aria-labelledby="pj-h-'+p.id+'">'+
+  '<figure class="pj-fig">'+draw(p,i)+'<figcaption class="pj-figcap"><span class="pj-lab">Fig. '+(i+1)+' &middot; Cross-section</span><button type="button" class="pj-tog" aria-pressed="false">Build this station</button></figcaption></figure>'+
+  '<div class="pj-notes"><p class="pj-lab">Sheet '+no(i)+' &middot; '+(i+1)+' of '+n+'</p><h2 id="pj-h-'+p.id+'" tabindex="-1">'+esc(p.name)+'</h2><p class="pj-lab">Notes</p><p class="pj-note">'+esc(p.text)+'</p>'+
+  '<div class="pj-foot">'+(p.tag?'<span class="pj-stamp"><small>Rev. stamp</small>'+esc(p.tag)+'</span>':'')+(p.link?'<a class="pj-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">Visit '+esc(p.linkText)+' \u2192</a>':'')+'</div></div></article>'}).join('');
+
+ var arts=[].slice.call(document.querySelectorAll('.pj-st'));
+ /* fit each sign to its name */
+ function fit(){arts.forEach(function(a){var t=a.querySelector('.sign text'),w;try{w=t.getComputedTextLength()}catch(e){w=0}if(!w)return;w=Math.min(318,Math.max(130,Math.ceil(w)+34));var x=370-w/2,r=a.querySelectorAll('.sign rect'),l=a.querySelectorAll('.sign line'),ph=a.querySelector('.ph');
+  r[0].setAttribute('x',x);r[0].setAttribute('width',w);r[1].setAttribute('x',x+4.5);r[1].setAttribute('width',w-9);ph.setAttribute('x',x);ph.setAttribute('width',w);
+  l[0].setAttribute('x1',x+26);l[0].setAttribute('x2',x+26);l[1].setAttribute('x1',x+w-26);l[1].setAttribute('x2',x+w-26)})}
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ function set(a,on){a.classList.toggle('pj-on',on);a.dataset.seen=1;var b=a.querySelector('.pj-tog');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Back to the blueprint':'Build this station'}
+ arts.forEach(function(a){a.querySelector('.pj-tog').addEventListener('click',function(){set(a,!a.classList.contains('pj-on'))})});
+ /* build each station the first time its drawing is on screen */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=e.target.closest('.pj-st');io.unobserve(e.target);if(!a.dataset.seen)set(a,true)}})},{threshold:.45});
+  arts.forEach(function(a){io.observe(a.querySelector('.pj-dw'))})}
+ else arts.forEach(function(a){set(a,true)});
+ function route(first){var h=location.hash.slice(1),a=h&&document.getElementById(h);if(!a)return;
+  if(a.classList.contains('pj-st')){a.scrollIntoView({behavior:first===true||calm?'auto':'smooth',block:'start'});set(a,true);if(first!==true)a.querySelector('h2').focus({preventScroll:true})}
+  else a.scrollIntoView()}
+ route(true);addEventListener('hashchange',route);
+}
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/projects-draft.js" defer></script>
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Projects</title>
+<meta name="description" content="Projects by Shaun Karani on a station departures board: Comida, KinVoice, RADAR, and the Tower Club website.">
+<meta property="og:title" content="Shaun Karani — Projects"><meta property="og:description" content="Projects by Shaun Karani on a station departures board: Comida, KinVoice, RADAR, and the Tower Club website."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* Projects, option 2: the departures board. Each project is a row; selecting a row slides out its timetable card. */
+.pj{max-width:1240px;margin:0 auto;padding:26px 24px 0;--scr:#10161f;--cell:#04070b;--amb:#ffd21f;--wht:#f4f9fb;--card:#fdfbf3;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+.pj-h1{font:900 clamp(40px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;color:var(--teal);margin:0;letter-spacing:.01em}
+.pj-h1 i{font-style:normal;color:var(--red)}
+.pj-sub{font:19px/1.5 var(--serif);max-width:44em;margin:10px 0 22px}
+
+/* canopy, hangers and clock */
+.pj-stn{position:relative;margin:0 0 0}
+.pj-roof{height:30px;background:var(--red);border:4px solid var(--navy);position:relative;z-index:2}
+.pj-val{height:16px;margin:-2px 10px 0;background:radial-gradient(circle at 50% 0,var(--must) 0 10px,var(--navy) 10.5px 13.5px,transparent 14px) 0 0/30px 30px repeat-x;background-position:center top}
+.pj-hang{position:relative;height:92px;margin-top:-16px}
+.pj-hang i{position:absolute;top:0;bottom:-4px;width:10px;background:var(--navy)}
+.pj-hang i.pj-ra{left:11%}.pj-hang i.pj-rb{right:11%}
+.pj-hang i.pj-rc{left:50%;margin-left:-4px;width:8px;bottom:auto;height:26px}
+.pj-clock{position:absolute;left:50%;top:14px;width:92px;height:92px;margin-left:-46px;z-index:3;display:block}
+
+/* the board */
+.pj-board{position:relative;z-index:1;background:var(--scr);border:4px solid var(--navy);box-shadow:8px 9px 0 #1b2a4130;color:var(--amb);font:700 14px/1.3 var(--mono)}
+.pj-bt{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:30px 20px 12px;border-bottom:4px solid var(--navy);background:#0a0f16}
+.pj-bt b{font:900 clamp(26px,4.4vw,50px)/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--wht)}
+.pj-bt span{font:700 12px/1.3 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amb)}
+.pj-cols,.pj-row{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1fr) 56px 150px;gap:0 18px;align-items:center;padding:0 20px}
+.pj-cols{padding-top:9px;padding-bottom:7px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--wht);opacity:.8}
+.pj-svc{border-top:2px solid #2b3848;scroll-margin-top:14px}
+.pj-svc h2{margin:0;font:inherit}
+.pj-row{width:100%;background:none;border:0;border-radius:0;color:inherit;font:inherit;text-align:left;padding-top:13px;padding-bottom:13px;cursor:pointer;position:relative}
+.pj-row:hover{background:#18212d}
+.pj-row[aria-expanded="true"]{background:#1d2836}
+.pj-row:focus-visible{outline:4px solid var(--wht);outline-offset:-5px}
+.pj-bul{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 Helvetica,Arial,sans-serif;background:var(--bc);color:var(--bi);box-shadow:0 0 0 3px var(--wht)}
+.pj-dest{display:flex;flex-wrap:wrap;gap:5px 14px;min-width:0}
+.pj-w{display:inline-flex;gap:2px;white-space:nowrap}
+.pj-c{display:inline-grid;place-items:center;width:24px;height:36px;background:var(--cell);color:var(--wht);font:800 21px/1 var(--mono);border-radius:3px;position:relative;overflow:hidden}
+.pj-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#2b3848}
+.pj-c.pj-drop{animation:pj-drop .16s ease-out 1}
+@keyframes pj-drop{0%{transform:perspective(120px) rotateX(-80deg)}100%{transform:none}}
+.pj-rem{font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);min-width:0;overflow-wrap:anywhere}
+.pj-plat .pj-c{color:var(--amb)}
+.pj-plat small{display:none;font:inherit;font-size:11px;letter-spacing:.16em;color:var(--wht);opacity:.8;margin-right:6px}
+.pj-stat{display:flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--wht);white-space:nowrap}
+.pj-lamp{flex:none;width:16px;height:16px;border-radius:50%;background:#4fd07a;box-shadow:0 0 0 3px #0a0f16,0 0 0 5px #4fd07a66}
+.pj-row[aria-expanded="true"] .pj-lamp{background:var(--amb);box-shadow:0 0 0 3px #0a0f16,0 0 0 5px #ffd21f88;animation:pj-blink 1.2s steps(1) infinite}
+@keyframes pj-blink{50%{background:#6b5a14;box-shadow:0 0 0 3px #0a0f16,0 0 0 5px #ffd21f22}}
+.pj-chev{margin-left:auto;width:12px;height:12px;border-right:3px solid var(--amb);border-bottom:3px solid var(--amb);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.pj-row[aria-expanded="true"] .pj-chev{transform:translateY(3px) rotate(-135deg)}
+.pj-on{display:none}.pj-row[aria-expanded="true"] .pj-on{display:inline}.pj-row[aria-expanded="true"] .pj-off{display:none}
+
+/* the timetable card that slides out under a row */
+.pj-slot{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1),visibility 0s .38s}
+.pj-slot.pj-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1),visibility 0s 0s}
+.pj-clip{overflow:hidden;min-height:0}
+.pj-pad{padding:4px 20px 22px}
+.pj-card{display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--card);color:#12305a;border:4px solid var(--navy);font:18px/1.55 var(--serif)}
+.pj-stub{background:var(--bc);color:var(--bi);border-right:4px dashed var(--navy);padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.pj-stub .pj-bul{width:76px;height:76px;font-size:42px;background:var(--card);color:#12305a;box-shadow:0 0 0 4px var(--navy)}
+.pj-stub span{font:800 13px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase}
+.pj-main{padding:20px 26px 24px;min-width:0}
+.pj-tag{font:700 13px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:#b83a0c;margin:0 0 6px}
+.pj-main h3{font:900 clamp(30px,3.6vw,46px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px;color:#12305a}
+.pj-main p.pj-txt{margin:0;max-width:46em}
+.pj-link{display:inline-block;margin:16px 0 0;background:#12305a;color:#fdfbf3;border:4px solid #12305a;font:800 15px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 16px 11px;box-shadow:4px 4px 0 var(--bc)}
+.pj-link:hover{background:#fdfbf3;color:#12305a}
+.pj-link:focus-visible{outline:4px solid #b83a0c;outline-offset:3px}
+
+.pj-foot{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding:10px 20px 12px;border-top:4px solid var(--navy);background:#0a0f16;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wht)}
+.pj-foot span:last-child{color:var(--amb)}
+/* platform edge under the board */
+.pj-plat-edge{height:16px;margin:34px 0 0;border-top:6px solid var(--navy);background:repeating-linear-gradient(90deg,var(--must) 0 22px,transparent 22px 34px)}
+.pj-back{font:700 14px/1.3 var(--disp);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 0}
+.pj-back a{color:var(--navy)}
+.pj-wait{padding:26px 20px;color:var(--wht)}
+
+@media(max-width:860px){
+ .pj{padding:18px 14px 0}
+ .pj-sub{font-size:17px}
+ .pj-hang{height:76px}.pj-clock{width:76px;height:76px;margin-left:-38px;top:12px}
+ .pj-hang i{width:8px}.pj-hang i.pj-rc{height:22px}
+ .pj-bt{padding:24px 12px 10px}
+ .pj-cols{display:none}
+ .pj-row{grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"b d s" "b r p";gap:7px 10px;padding:12px 12px;align-items:start}
+ .pj-row>.pj-bul{grid-area:b;width:36px;height:36px;font-size:19px;margin-top:1px}
+ .pj-dest{grid-area:d;gap:4px 10px}.pj-rem{grid-area:r;font-size:12.5px;letter-spacing:.06em}
+ .pj-stat{grid-area:s;justify-self:end;gap:10px;padding-top:6px}.pj-stat .pj-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pj-plat{grid-area:p;justify-self:end;white-space:nowrap}.pj-plat small{display:inline}
+ .pj-c{width:15px;height:25px;font-size:14px;border-radius:2px}
+ .pj-plat .pj-c{height:20px}
+ .pj-pad{padding:2px 10px 14px}
+ .pj-card{grid-template-columns:1fr;font-size:17px}
+ .pj-stub{flex-direction:row;justify-content:flex-start;border-right:0;border-bottom:4px dashed var(--navy);padding:10px 14px;gap:14px}
+ .pj-stub .pj-bul{width:44px;height:44px;font-size:24px}
+ .pj-main{padding:14px 14px 18px}
+ .pj-foot{padding:9px 12px 10px;font-size:11px}
+ .pj-link{font-size:13px;letter-spacing:.06em;padding:11px 12px 10px;max-width:calc(100% - 4px);overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ .pj-slot,.pj-slot.pj-open,.pj-chev{transition:none}
+ .pj-c.pj-drop,.pj-row[aria-expanded="true"] .pj-lamp{animation:none}
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<main class="pj">
+ <h1 class="pj-h1">Now <i>Departing</i></h1>
+ <p class="pj-sub">Four things I have built, up on the board. Pick a departure and its timetable card slides out.</p>
+
+ <div class="pj-stn">
+  <div class="pj-roof" aria-hidden="true"></div>
+  <div class="pj-val" aria-hidden="true"></div>
+  <div class="pj-hang" aria-hidden="true"><i class="pj-ra"></i><i class="pj-rb"></i><i class="pj-rc"></i>
+   <svg class="pj-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fdfbf3" stroke="var(--navy)" stroke-width="7"/><g id="pj-ticks" stroke="#12305a" stroke-width="3.5" stroke-linecap="round"></g>
+    <line id="pj-hh" x1="50" y1="50" x2="50" y2="27" stroke="#12305a" stroke-width="6" stroke-linecap="round"/>
+    <line id="pj-mh" x1="50" y1="50" x2="50" y2="16" stroke="#12305a" stroke-width="4" stroke-linecap="round"/>
+    <line id="pj-sh" x1="50" y1="56" x2="50" y2="14" stroke="#b83a0c" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="4.5" fill="#b83a0c"/></svg></div>
+
+  <section class="pj-board" aria-label="Departures board: projects">
+   <div class="pj-bt"><b>Departures</b><span>Projects branch</span></div>
+   <div class="pj-cols" aria-hidden="true"><span>Line</span><span>Destination</span><span>Remarks</span><span>Plat</span><span>Status</span></div>
+   <div id="pj-rows"><p class="pj-wait">Loading the board&hellip;</p></div>
+   <div class="pj-foot"><span>Select a departure for its timetable card</span><span id="pj-count"></span></div>
+  </section>
+  <div class="pj-plat-edge" aria-hidden="true"></div>
+ </div>
+ <p class="pj-back"><a href="index.html">&larr; Back to the main line</a></p>
+ <noscript><p>This board needs JavaScript to load the project list.</p></noscript>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/content.js?v=3','assets/poster.js?v=7']);
+
+/* station clock: the visitor's own local time */
+(function(){var still=matchMedia('(prefers-reduced-motion:reduce)').matches,t='',i,a;
+ for(i=0;i<12;i++){a=i*Math.PI/6;t+='<line x1="'+(50+36*Math.sin(a)).toFixed(1)+'" y1="'+(50-36*Math.cos(a)).toFixed(1)+'" x2="'+(50+(i%3?40:41)*Math.sin(a)).toFixed(1)+'" y2="'+(50-(i%3?40:41)*Math.cos(a)).toFixed(1)+'"/>'}
+ document.getElementById('pj-ticks').innerHTML=t;
+ function rot(id,deg){document.getElementById(id).setAttribute('transform','rotate('+deg.toFixed(1)+' 50 50)')}
+ function tick(){var d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;rot('pj-hh',h*30);rot('pj-mh',m*6);rot('pj-sh',s*6)}
+ if(still)document.getElementById('pj-sh').style.display='none';
+ tick();setInterval(tick,still?20000:1000)})();
+
+function start(){var esc=KL.esc,P=KL.projects(),n=P.length,box=document.getElementById('pj-rows'),
+  still=matchMedia('(prefers-reduced-motion:reduce)').matches,
+  COL=[['var(--red)','#fff'],['var(--must)','#12305a'],['#3f9fd0','#0a1420'],['#f15a22','#0a1420']];
+ KL.foot();
+ document.getElementById('pj-count').textContent=n+' departures';
+
+ function cells(str){return str.toUpperCase().split(/\s+/).map(function(w){return '<span class="pj-w">'+w.split('').map(function(c){return '<span class="pj-c" data-c="'+esc(c)+'">'+esc(c)+'</span>'}).join('')+'</span>'}).join('')}
+
+ box.innerHTML=P.map(function(p,i){var c=COL[i%COL.length],L=p.name.charAt(0).toUpperCase(),st='style="--bc:'+c[0]+';--bi:'+c[1]+'"';
+  return '<div class="pj-svc" id="'+esc(p.id)+'" '+st+'>'+
+   '<h2><button type="button" class="pj-row" id="pj-b-'+esc(p.id)+'" aria-expanded="false" aria-controls="pj-s-'+esc(p.id)+'" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name+'. '+p.tag+'. Platform '+(i+1))+'">'+
+    '<span class="pj-bul" aria-hidden="true">'+esc(L)+'</span>'+
+    '<span class="pj-dest" aria-hidden="true">'+cells(p.name)+'</span>'+
+    '<span class="pj-rem" aria-hidden="true">'+esc(p.tag)+'</span>'+
+    '<span class="pj-plat" aria-hidden="true"><small>Plat</small><span class="pj-c">'+(i+1)+'</span></span>'+
+    '<span class="pj-stat" aria-hidden="true"><span class="pj-lamp"></span><span class="pj-word"><span class="pj-off">On time</span><span class="pj-on">Boarding</span></span><span class="pj-chev"></span></span>'+
+   '</button></h2>'+
+   '<div class="pj-slot" id="pj-s-'+esc(p.id)+'" role="region" aria-labelledby="pj-b-'+esc(p.id)+'"><div class="pj-clip"><div class="pj-pad"><div class="pj-card">'+
+    '<div class="pj-stub"><span class="pj-bul" aria-hidden="true">'+esc(L)+'</span><span>Platform '+(i+1)+'</span></div>'+
+    '<div class="pj-main"><p class="pj-tag">'+esc(p.tag)+'</p><h3>'+esc(p.name)+'</h3><p class="pj-txt">'+esc(p.text)+'</p>'+
+     (p.link?'<a class="pj-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">Visit '+esc(p.linkText)+' &rarr;</a>':'')+
+    '</div></div></div></div></div></div>'}).join('');
+
+ var rows=[].slice.call(box.querySelectorAll('.pj-row'));
+ function set(id,scroll){var hit=null;
+  rows.forEach(function(b){var on=b.dataset.id===id;b.setAttribute('aria-expanded',on?'true':'false');
+   document.getElementById('pj-s-'+b.dataset.id).classList.toggle('pj-open',on);if(on)hit=b});
+  if(hit&&scroll)setTimeout(function(){document.getElementById(id).scrollIntoView({behavior:still?'instant':'smooth',block:'nearest'})},still?0:400);
+  return hit}
+ rows.forEach(function(b,i){
+  b.addEventListener('click',function(){var was=b.getAttribute('aria-expanded')==='true';
+   if(was){set(null);history.replaceState(null,'',location.pathname+location.search)}
+   else{set(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}});
+  b.addEventListener('keydown',function(e){var j=e.key==='ArrowDown'?i+1:e.key==='ArrowUp'?i-1:e.key==='Home'?0:e.key==='End'?n-1:-9;
+   if(j===-9)return;e.preventDefault();rows[(j+n)%n].focus()})});
+
+ function route(first){var h=decodeURIComponent(location.hash.slice(1));
+  if(P.some(function(p){return p.id===h})){set(h);var el=document.getElementById(h);
+   setTimeout(function(){el.scrollIntoView({block:'start',behavior:first||still?'instant':'smooth'})},first||still?0:400)}
+  else if(first&&P[0])set(P[0].id)}
+ route(true);addEventListener('hashchange',function(){route(false)});
+
+ /* split-flap arrival: letters tumble, then settle left to right, row by row. The real text is in the markup first. */
+ if(!still){var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',cs=[];
+  rows.forEach(function(b,r){[].forEach.call(b.querySelectorAll('.pj-dest .pj-c'),function(c,k){cs.push({el:c,at:5+r*5+k})})});
+  var t=0,done=false;
+  function settle(){if(done)return;done=true;clearInterval(iv);cs.forEach(function(o){o.el.textContent=o.el.dataset.c})}
+  var iv=setInterval(function(){t++;var left=0;
+   cs.forEach(function(o){if(t<o.at){o.el.textContent=A.charAt(Math.random()*A.length|0);left++}
+    else if(t===o.at){o.el.textContent=o.el.dataset.c;o.el.classList.add('pj-drop')}});
+   if(!left)settle()},55);
+  setTimeout(settle,4000)}
+}
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/projects-draft.js" defer></script>
+</body></html>

@@ -1,0 +1,94 @@
+/* The Karani Line: welcome animation, option F "Map + train" (pairs with intro-f.js).
+   intro-f.js puts kl-intro-on on <html> while the overlay is up and the page behind must not scroll. */
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro.kl-f{position:fixed;inset:0;z-index:2147483000;margin:0;overflow:hidden;color:var(--navy,#1b2a41);outline:none;cursor:pointer;--klf-f:60px;
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.kl-f *{box-sizing:border-box}
+.kl-f.kl-leaving{pointer-events:none}
+
+/* ---- the old world: the map sheet ---- */
+.klf-old{position:absolute;inset:0;z-index:1}
+.klf-bg{position:absolute;inset:0;overflow:hidden;background:var(--paper,#f3e6c8)}
+.klf-bg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.klf-tangle{position:absolute;inset:0;width:100%;height:100%;display:block}
+.klf-tangle .klf-ln,.klf-tangle .klf-case{fill:none;stroke-linejoin:round}
+.klf-tangle .klf-case{stroke:var(--paper,#f3e6c8)}
+.klf-dot{fill:#fff;stroke:var(--navy,#1b2a41);transform-box:fill-box;transform-origin:50% 50%}
+.klf-bul text{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800}
+.klf-tangle .klf-bul circle{stroke:var(--paper,#f3e6c8);stroke-width:2.5}
+.klf-pop{transform-box:fill-box;transform-origin:50% 50%}
+
+/* beat 1: the legend card */
+.klf-card{position:absolute;left:50%;top:47%;z-index:2;width:min(calc(100% - 36px),clamp(300px,58vw,860px));transform:translate(-50%,-50%);
+ background:var(--paper,#f3e6c8);border:3px solid var(--navy,#1b2a41);box-shadow:7px 8px 0 var(--navy,#1b2a41);text-align:center;pointer-events:none}
+.klf-stripe{display:flex;height:clamp(8px,1.2vh,12px);border-bottom:3px solid var(--navy,#1b2a41)}
+.klf-stripe i{flex:1}
+.klf-say1{margin:0;padding:clamp(20px,3.4vw,48px) clamp(16px,3.2vw,48px) clamp(22px,3.6vw,50px);
+ font:800 clamp(31px,5vw,76px)/.98 var(--disp,sans-serif);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.kl-f p span{display:inline-block}
+.kl-f .klf-hi{color:var(--red,#c8452c)}
+
+/* beats 2 and 3: home, and the sentences under it */
+.klf-mid{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--klf-f)*.3);
+ padding:16px 16px 5vh;text-align:center;pointer-events:none}
+.klf-home{display:block;overflow:visible;max-width:100%;height:auto;flex:none}
+.klf-hlab{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;text-transform:uppercase;font-size:3px;letter-spacing:.07em;fill:var(--navy,#1b2a41)}
+.klf-star{fill:var(--red,#c8452c);stroke:var(--paper,#f3e6c8);stroke-width:.9;stroke-linejoin:round;paint-order:stroke;transform-box:fill-box;transform-origin:50% 55%}
+.klf-rip{fill:none;stroke:var(--red,#c8452c);stroke-width:.7;transform-box:fill-box;transform-origin:50% 50%}
+.klf-home .klf-bul circle{stroke:var(--paper,#f3e6c8);stroke-width:.35}
+.klf-txt{display:grid;align-items:start;justify-items:center;max-width:100%}
+.klf-txt>*{grid-area:1/1;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.klf-say{margin:0;max-width:11em;font:800 var(--klf-f)/.96 var(--disp,sans-serif);letter-spacing:.008em;text-transform:uppercase;text-wrap:balance;
+ text-shadow:0 0 .12em var(--paper,#f3e6c8),0 0 .3em var(--paper,#f3e6c8)}
+.klf-rule{width:clamp(56px,7vw,110px);height:6px;margin-top:calc(var(--klf-f)*.3);background:var(--red,#c8452c)}
+
+/* ---- the new world, in the train's wake: two identical copies, each clipped to its half, which part as doors ---- */
+.klf-wake{position:absolute;inset:0;z-index:2;pointer-events:none}
+.klf-leaf{position:absolute;inset:0;overflow:hidden;background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8);will-change:transform}
+.klf-leaf.klf-l{clip-path:inset(0 50% 0 0)}
+.klf-leaf.klf-r{clip-path:inset(0 0 0 50%)}
+.klf-col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px;text-align:center}
+.klf-prev{margin:0 0 1.1em;max-width:24em;font:700 clamp(12px,1.25vw,16px)/1.35 var(--disp,sans-serif);letter-spacing:.14em;text-transform:uppercase;text-wrap:balance;opacity:.85}
+.klf-kick{margin:0 0 .7em;font:700 clamp(15px,1.9vw,26px)/1.1 var(--disp,sans-serif);letter-spacing:.22em;padding-left:.22em;text-transform:uppercase}
+.kl-f .klf-khi{color:var(--must,#e9a93a)}
+.klf-name{margin:0 0 .34em;white-space:nowrap;padding:.04em .08em .09em;
+ font:800 64px/.9 var(--disp,sans-serif);letter-spacing:.01em;text-transform:uppercase;color:var(--must,#e9a93a);text-shadow:.035em .04em 0 var(--red,#c8452c)}
+.klf-strip{display:block;overflow:visible;flex:none;max-width:100%}
+.klf-rl{fill:none;stroke-linecap:round}
+.klf-sd{fill:var(--paper,#f3e6c8);stroke:var(--navy,#1b2a41);stroke-width:2.5;transform-box:fill-box;transform-origin:50% 50%}
+.klf-sl{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;fill:var(--paper,#f3e6c8)}
+.klf-rot .klf-sl{font-size:14px}
+.klf-narrow .klf-sl{font-size:12.5px}
+
+/* ---- the trains ---- */
+.klf-train{position:absolute;left:0;top:0;display:block;overflow:visible;will-change:transform}
+.klf-cb{fill:var(--paper,#f3e6c8);stroke:var(--navy,#1b2a41);stroke-width:2.4}
+.klf-leaf .klf-cb{stroke:var(--paper2,#e9d7ad);stroke-width:1.2}
+.klf-cn{fill:var(--navy,#1b2a41)}
+.klf-leaf .klf-bed .klf-cn:not([y="21"]){fill:var(--paper2,#e9d7ad)}
+.klf-ch{fill:var(--paper,#f3e6c8)}
+.klf-leaf .klf-ch{fill:var(--navy,#1b2a41)}
+.klf-cr{fill:var(--red,#c8452c)}
+.klf-cw{fill:var(--must,#e9a93a)}
+.klf-dp{fill:var(--paper,#f3e6c8);stroke:var(--navy,#1b2a41);stroke-width:1.4}
+.klf-gap{fill:var(--must,#e9a93a)}
+.klf-kb{fill:#fccc0a;stroke:var(--navy,#1b2a41);stroke-width:1.2}
+.klf-kt{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;fill:#000}
+.klf-bed{position:absolute;left:0;right:0;border-bottom:3px solid var(--paper2,#e9d7ad)}
+.klf-rush{position:absolute;left:0;top:0;bottom:0;width:0;z-index:3;pointer-events:none;will-change:transform}
+.klf-streak{position:absolute;display:block;border-radius:3px;background:linear-gradient(90deg,transparent,var(--navy,#1b2a41));opacity:.55}
+.klf-streak.klf-sb{background:linear-gradient(90deg,transparent,var(--must,#e9a93a));opacity:.8}
+
+.klf-skip{position:absolute;z-index:5;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--paper,#f3e6c8);color:var(--navy,#1b2a41);border:2px solid var(--navy,#1b2a41);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.klf-skip:hover{background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8)}
+.klf-skip:focus-visible{outline:3px solid #0b3fa8;outline-offset:3px}
+
+/* still version (reduced motion): the title, the strip, the train at rest, all three sentences, and Close */
+.kl-f.klf-static{cursor:default;-webkit-user-select:text;user-select:text}
+.klf-static .klf-wake{pointer-events:auto}
+.klf-static .klf-leaf{will-change:auto}

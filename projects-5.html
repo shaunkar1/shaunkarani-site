@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-palette="seaside"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaun Karani — Projects</title>
+<meta name="description" content="Projects by Shaun Karani, laid out as the stops on an in-car strip map: Comida, KinVoice, RADAR, and the Tower Club website.">
+<meta property="og:title" content="Shaun Karani — Projects"><meta property="og:description" content="Projects by Shaun Karani, laid out as the stops on an in-car strip map: Comida, KinVoice, RADAR, and the Tower Club website."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css?v=2">
+<style>
+/* projects-5: THE STRIP MAP. An in-car next-stop strip, sticky under the nav, lit by scroll. */
+:root{--pj-h:170px;--pj-nh:72px;--pj-dot:26px;--pj-pl:44px;--pj-pr:30px}
+
+/* page heading */
+.pj-head{max-width:1120px;margin:0 auto;padding:30px 28px 18px}
+.pj-head .lab{color:var(--red);margin:0 0 6px}
+.pj-head h1{font:800 clamp(38px,5.4vw,72px)/.95 var(--disp);letter-spacing:.02em;text-transform:uppercase;margin:0}
+.pj-head h1 i{font-style:normal;color:var(--teal)}
+.pj-head p.pj-lead{margin:12px 0 0;font-size:19px;max-width:60ch}
+
+/* the sticky strip */
+.pj-strip{position:sticky;top:0;z-index:30;background:var(--paper);padding:8px 14px 10px;border-bottom:4px solid var(--navy)}
+.pj-panel{position:relative;max-width:1180px;margin:0 auto;display:flex;align-items:stretch;gap:14px;background:var(--paper2);border:4px solid var(--navy);border-radius:12px;padding:8px 18px 8px;
+ background-image:radial-gradient(circle at 9px 9px,var(--navy) 0 3px,transparent 3.6px),radial-gradient(circle at calc(100% - 9px) 9px,var(--navy) 0 3px,transparent 3.6px),radial-gradient(circle at 9px calc(100% - 9px),var(--navy) 0 3px,transparent 3.6px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),var(--navy) 0 3px,transparent 3.6px)}
+.pj-map{position:relative;flex:1;min-width:0;padding:0 var(--pj-pr) 0 var(--pj-pl)}
+.pj-plate{position:absolute;left:14px;top:2px;margin:0;font:700 11px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--navy);opacity:.8}
+.pj-rail{position:relative}
+.pj-line{position:absolute;left:calc(10px - var(--pj-pl));right:12.5%;top:calc(var(--pj-nh) + var(--pj-dot)/2 - 9px);height:18px;background:var(--red);border:3px solid var(--navy);border-radius:9px}
+.pj-bul{position:absolute;left:calc(-1*var(--pj-pl));top:calc(var(--pj-nh) + var(--pj-dot)/2 - 15px);width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--navy);color:#fff;font:900 17px/24px var(--disp);text-align:center}
+.pj-stops{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pj-stops li{min-width:0}
+.pj-stop{position:relative;display:block;height:calc(var(--pj-nh) + var(--pj-dot) + 24px);text-decoration:none;color:var(--navy);border-radius:6px}
+.pj-stop:focus-visible{outline:3px solid #0b3fa8;outline-offset:-2px}
+.pj-nm{position:absolute;left:50%;bottom:calc(var(--pj-dot) + 24px + 5px);width:max-content;max-width:13ch;transform-origin:0 100%;transform:translateX(3px) rotate(-34deg);
+ font:800 14px/1.08 var(--disp);letter-spacing:.07em;text-transform:uppercase}
+.pj-stop:hover .pj-nm,.pj-stop.pj-now .pj-nm{color:var(--red)}
+.pj-dot{position:absolute;left:50%;top:var(--pj-nh);width:var(--pj-dot);height:var(--pj-dot);margin-left:calc(var(--pj-dot)/-2);border-radius:50%;background:var(--paper);border:5px solid var(--navy)}
+.pj-stop:hover .pj-dot{background:var(--must)}
+.pj-lamp{position:absolute;left:50%;top:calc(var(--pj-nh) + var(--pj-dot) + 7px);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--navy)}
+.pj-stop.pj-lit .pj-lamp{background:var(--must);box-shadow:0 0 0 3px var(--paper2),0 0 0 5px var(--must)}
+.pj-stop.pj-now .pj-lamp{background:var(--red);box-shadow:0 0 0 3px var(--paper2),0 0 0 5px var(--red);animation:pj-blink 1.2s steps(1) infinite}
+@keyframes pj-blink{50%{background:var(--must);box-shadow:0 0 0 3px var(--paper2),0 0 0 5px var(--must)}}
+/* the train marker */
+.pj-train{position:absolute;left:12.5%;top:calc(var(--pj-nh) + var(--pj-dot)/2);width:44px;height:20px;margin:-10px 0 0 -22px;pointer-events:none;transition:left .8s cubic-bezier(.5,0,.2,1)}
+.pj-train svg{display:block;width:100%;height:100%;overflow:visible}
+/* the "arriving at" readout */
+.pj-read{flex:none;width:250px;align-self:center;background:var(--navy);color:var(--paper);border-radius:6px;padding:10px 14px 11px;box-shadow:inset 0 0 0 2px var(--navy),inset 0 0 0 4px var(--must)}
+.pj-read small{display:block;font:700 11px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--must)}
+.pj-read b{display:block;font:800 27px/1.02 var(--disp);letter-spacing:.05em;text-transform:uppercase;margin:3px 0 4px}
+.pj-read span{display:block;font:700 11px/1.2 var(--disp);letter-spacing:.18em;text-transform:uppercase;opacity:.85}.pj-read i{font-style:normal}.pj-short{display:none}
+
+/* the four stops */
+.pj-sec{scroll-margin-top:calc(var(--pj-h) - 4px);border-bottom:4px solid var(--navy);min-height:min(70vh,600px);display:flex;align-items:center}
+.pj-sec:nth-of-type(even){background:var(--paper2)}
+.pj-in{width:100%;max-width:1120px;margin:0 auto;padding:46px 28px 40px}
+.pj-kick{margin:0 0 12px;font:700 13px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.pj-sign{display:inline-block;max-width:100%;margin:0 0 26px;background:var(--navy);color:var(--paper);padding:6px;box-shadow:8px 8px 0 var(--red)}
+.pj-sign span{display:block;border:3px solid var(--paper);padding:8px 22px 6px;font:800 clamp(34px,6.2vw,80px)/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere}
+.pj-sign:focus{outline:none}.pj-sign:focus-visible{outline:3px solid #0b3fa8;outline-offset:4px}
+.pj-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 40px;align-items:start}
+.pj-num{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--paper);border:9px solid var(--navy);font:900 56px/1 var(--disp);color:var(--navy);box-shadow:0 0 0 0 transparent}
+.pj-txt{margin:0;font-size:clamp(18px,1.55vw,22px);line-height:1.55;max-width:64ch}
+.pj-tag{display:inline-block;margin:18px 0 0;padding:6px 12px 5px;border:3px solid var(--navy);background:var(--must);color:var(--navy);font:800 14px/1.2 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.pj-link{margin:16px 0 0}
+.pj-link a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border:3px solid var(--navy);padding:9px 16px 8px;font:800 16px/1.2 var(--disp);letter-spacing:.1em;text-transform:uppercase;box-shadow:4px 4px 0 var(--navy)}
+.pj-link a:hover{background:var(--red)}
+.pj-next{margin:30px 0 0;padding-top:14px;border-top:3px dashed var(--navy);font:700 14px/1.3 var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.pj-next a{text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:1px}.pj-next a:hover{color:var(--red)}
+.pj-no{max-width:900px;margin:20px auto;padding:0 28px}
+
+@media(max-width:860px){
+ .pj-panel{flex-direction:column;gap:6px;padding:6px 10px 8px}
+ .pj-read{width:auto;align-self:stretch;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding:6px 12px 5px;margin:0 6px}
+ .pj-read b{font-size:19px;margin:0;flex:1;min-width:0}.pj-read span{white-space:nowrap}
+ .pj-plate{display:none}
+}
+@media(max-width:620px){
+ :root{--pj-nh:61px;--pj-dot:22px;--pj-pl:30px;--pj-pr:44px}
+ .pj-head{padding:20px 14px 12px}.pj-head p.pj-lead{font-size:17px}
+ .pj-strip{padding:6px 8px 7px}
+ .pj-nm{font-size:11px;letter-spacing:.05em;max-width:12ch}
+ .pj-line{height:16px;top:calc(var(--pj-nh) + var(--pj-dot)/2 - 8px)}
+ .pj-bul{width:24px;height:24px;font-size:13px;line-height:18px;top:calc(var(--pj-nh) + var(--pj-dot)/2 - 12px)}
+ .pj-stop{height:calc(var(--pj-nh) + var(--pj-dot) + 20px)}.pj-nm{bottom:calc(var(--pj-dot) + 20px + 4px)}
+ .pj-lamp{width:12px;height:12px;margin-left:-6px;top:calc(var(--pj-nh) + var(--pj-dot) + 5px)}
+ .pj-train{width:34px;height:16px;margin:-8px 0 0 -17px}
+ .pj-read{flex-wrap:nowrap;gap:8px}.pj-read small{font-size:10px;letter-spacing:.16em;white-space:nowrap}.pj-read b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pj-read span{font-size:11px}.pj-long{display:none}.pj-short{display:inline}
+ .pj-sec{min-height:0;display:block}
+ .pj-in{padding:30px 14px 28px}
+ .pj-sign{box-shadow:5px 5px 0 var(--red);margin-bottom:20px}.pj-sign span{padding:7px 12px 5px}
+ .pj-body{grid-template-columns:1fr;gap:14px}
+ .pj-num{width:64px;height:64px;border-width:6px;font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){.pj-train{transition:none}.pj-stop.pj-now .pj-lamp{animation:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="campus.html">Campus</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<main>
+<header class="pj-head">
+ <p class="lab">The Projects Branch</p>
+ <h1>Four stops, <i>all things I built.</i></h1>
+ <p class="pj-lead" id="pj-lead">Ride the branch by scrolling, or pick a stop on the strip map.</p>
+</header>
+<div id="pj-root"></div>
+<noscript><p class="pj-no">This page lists four projects: Comida, KinVoice, RADAR and the Tower Club website. It needs JavaScript to print the strip map and the descriptions.</p></noscript>
+<section class="blk" id="return"><div class="rule"><h2><small>Back on the main line</small>Return Journey</h2></div><div class="ret">
+ <a href="index.html"><b>The Line</b><small>The map and the station posters: every place Shaun has worked or studied.</small></a>
+ <a href="contact.html"><b>Send a Postcard</b><small>Contact.</small></a></div></section>
+</main>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="contact.html">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<script>
+(function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'&r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
+(['assets/content.js?v=3','assets/poster.js?v=7']);
+function start(){var esc=KL.esc,P0=KL.projects(),P=P0.filter(function(p){return p.open}),n=P.length,cur=-1,root=document.getElementById('pj-root'),
+  ids=P.map(function(p){return p.id}),still=matchMedia('(prefers-reduced-motion:reduce)');
+ KL.foot();
+ if(P0.lead)document.getElementById('pj-lead').textContent=P0.lead+' Ride the branch by scrolling, or pick a stop on the strip map.';
+
+ /* the strip: one line, a dot, an angled name and a lamp per project */
+ var h='<div class="pj-strip"><div class="pj-panel"><nav class="pj-map" aria-label="Strip map: project stops"><p class="pj-plate" aria-hidden="true">Strip map</p><div class="pj-rail">'+
+  '<span class="pj-line" aria-hidden="true"></span><span class="pj-bul" aria-hidden="true">P</span><ol class="pj-stops">';
+ P.forEach(function(p,i){h+='<li><a class="pj-stop" href="#'+p.id+'" data-i="'+i+'"><span class="pj-nm">'+esc(p.name)+'</span><span class="pj-dot" aria-hidden="true"></span><span class="pj-lamp" aria-hidden="true"></span></a></li>'});
+ h+='</ol><span class="pj-train" aria-hidden="true"><svg viewBox="0 0 44 20"><rect x="1.5" y="1.5" width="41" height="17" rx="5" fill="var(--navy)" stroke="var(--paper)" stroke-width="2"/><rect x="6" y="5.5" width="8" height="6" rx="1" fill="var(--must)"/><rect x="18" y="5.5" width="8" height="6" rx="1" fill="var(--must)"/><rect x="30" y="5.5" width="8" height="6" rx="1" fill="var(--must)"/></svg></span>'+
+  '</div></nav><div class="pj-read"><small>Arriving at</small><b id="pj-rn"></b><span id="pj-rs"></span></div></div></div>';
+
+ /* the stops themselves */
+ P.forEach(function(p,i){var nx=P[i+1];
+  h+='<section class="pj-sec" id="'+p.id+'" aria-labelledby="pj-h-'+p.id+'"><div class="pj-in">'+
+   '<p class="pj-kick">Stop '+(i+1)+' of '+n+'</p>'+
+   '<h2 class="pj-sign" id="pj-h-'+p.id+'" tabindex="-1"><span>'+esc(p.name)+'</span></h2>'+
+   '<div class="pj-body"><span class="pj-num" aria-hidden="true">'+(i+1)+'</span><div>'+
+   '<p class="pj-txt">'+esc(p.text)+'</p>'+
+   (p.tag?'<p class="pj-tag">'+esc(p.tag)+'</p>':'')+
+   (p.link?'<p class="pj-link"><a href="'+esc(p.link)+'" target="_blank" rel="noopener">Visit '+esc(p.linkText)+' \u2192</a></p>':'')+
+   '</div></div>'+
+   '<p class="pj-next">'+(nx?'<a href="#'+nx.id+'">Next stop: '+esc(nx.name)+' \u2192</a>':'Last stop. <a href="index.html">Change here for the main line \u2192</a>')+'</p>'+
+   '</div></section>'});
+ root.innerHTML=h;
+
+ var strip=root.querySelector('.pj-strip'),stops=[].slice.call(root.querySelectorAll('.pj-stop')),secs=[].slice.call(root.querySelectorAll('.pj-sec')),
+  train=root.querySelector('.pj-train'),rn=document.getElementById('pj-rn'),rs=document.getElementById('pj-rs');
+ function size(){document.documentElement.style.setProperty('--pj-h',strip.offsetHeight+'px')}
+ function setActive(i){if(i==cur)return;cur=i;
+  stops.forEach(function(a,k){a.classList.toggle('pj-lit',k<=i);a.classList.toggle('pj-now',k==i);if(k==i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  train.style.left=(100/n*(i+.5))+'%';rn.textContent=P[i].name;rs.innerHTML='<i class="pj-long">Stop '+(i+1)+' of '+n+(i==n-1?' \u00b7 last stop':'')+'</i><i class="pj-short" aria-hidden="true">'+(i+1)+'/'+n+'</i>'}
+ /* the stop in view: the last section whose top has passed a line a third of the way down below the strip */
+ function track(){var b=strip.getBoundingClientRect().bottom,line=b+(innerHeight-b)*.34,i=0;
+  secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=line)i=k});
+  setActive(i)}
+ var onScroll=track;
+ function go(id,instant,focus){var i=ids.indexOf(id);if(i<0)return false;size();
+  secs[i].scrollIntoView({behavior:instant||still.matches?'instant':'smooth',block:'start'});
+  if(focus)secs[i].querySelector('.pj-sign').focus({preventScroll:true});
+  clearTimeout(late);
+  if(instant||still.matches)track();
+  /* if the smooth scroll never ran (a throttled or frozen tab), land there anyway */
+  else late=setTimeout(function(){var d=secs[i].getBoundingClientRect().top-strip.getBoundingClientRect().bottom;if(Math.abs(d)>40&&innerHeight+scrollY<document.documentElement.scrollHeight-4){secs[i].scrollIntoView({behavior:'instant',block:'start'})}track()},1300);
+  return true}
+ var late=0;['wheel','touchstart','keydown'].forEach(function(t){addEventListener(t,function(){clearTimeout(late)},{passive:true})});
+ root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+  if(ids.indexOf(id)<0)return;e.preventDefault();history.pushState(null,'','#'+id);go(id,false,true)});
+ function route(){var id=location.hash.slice(1);if(!go(id,true)){var el=id&&document.getElementById(id);if(el)el.scrollIntoView()}}
+ size();setActive(0);
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){size();onScroll()});
+ addEventListener('hashchange',route);addEventListener('popstate',route);
+ if(location.hash)route();track();
+}
+</script>
+<script src="assets/palette.js?v=2" defer></script>
+<script src="assets/projects-draft.js" defer></script>
+</body></html>
