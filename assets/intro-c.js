@@ -7,8 +7,8 @@
 'use strict';
 var D=document,R=D.documentElement,SVGNS='http://www.w3.org/2000/svg';
 /* the timetable, in ms */
-var T={say:120,b2:3200,b3:5700,ext:2800,stop:7400,sub:7500,hold:8500,reveal:9000,out:900};
-var V=400;                    /* tunnel speed, in window-heights/100 per second */
+var T={say:150,b2:4800,b3:8800,ext:4400,stop:11600,sub:11800,hold:13800,reveal:14400,out:1000}; /* slowed (was 9 s) */
+var V=290;                    /* tunnel speed, in window-heights/100 per second */
 var EXT='cubic-bezier(.33,.42,.6,1)';/* cruising, then a long brake into the station */
 var ROLL='cubic-bezier(.6,0,.2,1)';
 var LINES=[['7','#b933ad'],['4','#00933c'],['D','#ff6319'],['N','#fccc0a',1],['Q','#fccc0a',1],['R','#fccc0a',1],['W','#fccc0a',1],['B','#ff6319'],['F','#ff6319'],['M','#ff6319'],['E','#0039a6']];

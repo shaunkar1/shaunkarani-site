@@ -16,8 +16,8 @@ var auto=!reduce&&!q.has('nointro')&&!q.has('introAt')&&(forced||(!location.hash
 function play(){try{sessionStorage.setItem('kl-intro-seen','1')}catch(e){}
   try{window.KLIntro&&window.KLIntro.play()}catch(e){}
   if(window.__klUnhide)window.__klUnhide()}
-var l=document.createElement('link');l.rel='stylesheet';l.href='assets/intro-'+id+'.css?v=3';document.head.appendChild(l);
-var s=document.createElement('script');s.src='assets/intro-'+id+'.js?v=3';
+var l=document.createElement('link');l.rel='stylesheet';l.href='assets/intro-'+id+'.css?v=4';document.head.appendChild(l);
+var s=document.createElement('script');s.src='assets/intro-'+id+'.js?v=4';
 function unhide(){if(window.__klUnhide)window.__klUnhide()}
 s.onerror=unhide;
 s.onload=function(){if(!auto)return unhide();
