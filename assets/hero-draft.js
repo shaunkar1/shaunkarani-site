@@ -12,9 +12,8 @@ var OPTS=[
  ['5','Dotted map, icons'],
  ['6','Gold threads, stars']];
 var q=new URLSearchParams(location.search),id=q.get('hero');
-if(!OPTS.some(function(o){return o[0]==id})){try{id=sessionStorage.getItem('kl-hero')}catch(e){}}
-if(!OPTS.some(function(o){return o[0]==id}))id='0';
-try{sessionStorage.setItem('kl-hero',id)}catch(e){}
+/* chosen: the colours of option 2 with the real-train markers of option 4 */
+id='7';
 var NS='http://www.w3.org/2000/svg',N='#1b2a41',svg=M.svg;
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 
@@ -25,6 +24,7 @@ var WEB={ /* stroke(colour of the route)->paint, width, opacity, dash */
  '3':{c:function(){return '#fff8e6'},w:2.2,o:.75,under:N,uo:.10},
  '4':{c:function(){return N},w:1.5,o:.2},
  '5':{c:function(){return N},w:1.8,o:.32,dash:'1 4.2',cap:'round'},
+ '7':{c:function(c){return c},w:2,o:.32},
  '6':{c:function(){return '#b8862b'},w:1.4,o:.5}}[id];
 if(WEB&&window.SUBWAY){var g=el('g',{class:'subweb','aria-hidden':'true','pointer-events':'none'});
  svg.insertBefore(g,svg.children[1]||null);
@@ -42,7 +42,7 @@ if(id!='0'){
   if(id=='2'){el('circle',{cx:x,cy:y,r:10.5,fill:N,stroke:'#f3e6c8','stroke-width':1.6},g);
    el('text',{x:x,y:y+4.7,'text-anchor':'middle',fill:Y,style:'font:900 13px var(--disp)'},g).textContent='K'}
   else if(id=='3'){el('rect',{x:x-7,y:y-7,width:14,height:14,transform:'rotate(45 '+x+' '+y+')',fill:e[3],stroke:N,'stroke-width':2.4},g)}
-  else if(id=='4'){if(e[4]=='NJT'){el('rect',{x:x-15,y:y-9,width:30,height:18,rx:9,fill:e[5]},g);
+  else if(id=='4'||id=='7'){if(e[4]=='NJT'){el('rect',{x:x-15,y:y-9,width:30,height:18,rx:9,fill:e[5]},g);
     el('text',{x:x,y:y+3.8,'text-anchor':'middle',fill:e[6],style:'font:800 10px Helvetica,Arial,sans-serif;letter-spacing:.04em'},g).textContent='NJT'}
    else{el('circle',{cx:x,cy:y,r:10.5,fill:e[5]},g);
     el('text',{x:x,y:y+4.6,'text-anchor':'middle',fill:e[6],style:'font:700 13px Helvetica,Arial,sans-serif'},g).textContent=e[4]}}
@@ -71,5 +71,5 @@ function ui(){var box=document.createElement('div');box.setAttribute('role','gro
   box.appendChild(b)});
  var n=document.createElement('span');n.textContent=OPTS.filter(function(o){return o[0]==id})[0][1];n.style.cssText='margin-left:6px;font-weight:500';box.appendChild(n);
  document.body.appendChild(box)}
-ui();
+/* switcher off: the choice is made */
 };
