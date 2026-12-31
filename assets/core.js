@@ -20,7 +20,7 @@ const GEOTX=[['boro sm','MANHATTAN','L_man2',-62],['boro','THE BRONX','L_bx',0],
  ['wtr','Hudson River','L_hud',-62],['wtr','Upper Bay','L_bay',0],['wtr','Atlantic Ocean','L_atl',0],['wtr','Raritan Bay','L_rar',0],['wtr','Long Island Sound','L_lis',-28],['wtr','Jamaica Bay','L_jam',0]];
 const TC={B:'#ff6319',D:'#ff6319',F:'#ff6319',M:'#ff6319',N:'#fccc0a',Q:'#fccc0a',R:'#fccc0a',W:'#fccc0a','7':'#b933ad','4':'#00933c',E:'#0039a6'};
 const mk=(id,st,org,y0,y1,tags,o)=>Object.assign({id,st,ln:STN[st].ln,org,role:by[id].role.replace(/\.$/,''),what:by[id].what,when:by[id].when,yr:by[id].yr,y0,y1,tags},o||{});
-const ITEMS=[mk('ffm','ffm','Flushing Food Mart',2018,2022,['Retail','Four years']),
+const ITEMS=[mk('ffm','ffm','Flushing Food Mart',2018,2022,['Retail','Four years'],{role:'Cashier'}),
  mk('bx','bx','The Bronx High School of Science',2019,2023,['Math Bulletin','Cybersecurity Club','Congressional Debate'],{role:'Editor-in-Chief of the Math Bulletin',when:'High school'}),
  mk('dot','dot','NYC Department of Transportation',2022,2022,['Data science','Vision Zero']),
  mk('bpe','bal','Balyasny Asset Management',2023,2023,['Private equity','Cybersecurity','LLMs']),
