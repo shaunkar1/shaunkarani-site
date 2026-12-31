@@ -118,6 +118,13 @@ radar:{verb:'Mind the pothole',sub:'CEE 420 · Princeton',bg:'#f2c14e',blk:N,ink
  [[112,200,16,6],[186,178,12,4.5],[170,226,20,7]].forEach(function(p){var x=p[0],y=p[1],w=p[2],h=p[3];s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+N+'"/><path d="M'+(x-w*.6)+','+y+'l'+w*.4+','+(-h*.4)+'l'+w*.3+','+h*.6+'l'+w*.5+','+(-h*.5)+'" fill="none" stroke="'+Rdk+'" stroke-width="1.5"/>';
   var a=w+6,b=h+7,c=6;s+='<path d="M'+(x-a)+','+(y-b+c)+'v'+(-c)+'h'+c+'M'+(x+a-c)+','+(y-b)+'h'+c+'v'+c+'M'+(x+a)+','+(y+b-c)+'v'+c+'h'+(-c)+'M'+(x-a+c)+','+(y+b)+'h'+(-c)+'v'+(-c)+'" fill="none" stroke="'+Rd+'" stroke-width="2.6"/>'});
  s+='<path d="M0,276V252Q150,236 300,252V276Z" fill="'+N+'"/><rect x="134" y="222" width="32" height="54" rx="5" fill="'+N+'"/><rect x="138" y="227" width="24" height="42" rx="2" fill="'+C+'"/>'+poly('150,232 141,262 159,262',Rdk)+R(146,248,6,4,Rd)+circ(150,224.5,1.2,C);return s}},
+'tower-club':{verb:'Built for',sub:'Website and member tools',bg:'#a9cdc7',blk:'#1f5d63',ink:C,acc:'#f6dc9a',art:function(){var T='#1f5d63',Rd='#c8452c',Y='#f6c544',s='';
+ s+='<circle cx="232" cy="60" r="34" fill="'+C+'"/><path d="M0,236Q80,206 160,228T300,214V272H0Z" fill="'+T+'"/>';
+ s+='<rect x="40" y="150" width="220" height="100" fill="'+Rd+'" stroke="'+N+'" stroke-width="5"/><path d="M30,150L150,96L270,150Z" fill="'+N+'"/>';
+ s+='<rect x="124" y="56" width="52" height="194" fill="'+Rd+'" stroke="'+N+'" stroke-width="5"/><path d="M118,56h64v-14h-12v8h-14v-8h-12v8h-14v-8h-12z" fill="'+N+'"/><rect x="147" y="18" width="4" height="26" fill="'+N+'"/><path d="M151,18l22,8l-22,8z" fill="'+Y+'"/>';
+ s+='<rect x="138" y="78" width="24" height="34" rx="12" fill="'+Y+'" stroke="'+N+'" stroke-width="4"/><path d="M136,250v-44q14,-16 28,0v44z" fill="'+N+'"/>';
+ [60,92,188,220].forEach(function(x){s+='<rect x="'+x+'" y="172" width="22" height="34" fill="'+Y+'" stroke="'+N+'" stroke-width="4"/>'});
+ return s}},
 'new':{verb:'Opening soon',sub:'Track under construction',bg:'#a9cdc7',blk:'#c8452c',ink:C,acc:'#f6dc9a',art:function(){var Y='#e9b44c',Y2='#d39a2f',Rd='#c8452c',s='';
  s+=circ(226,70,30,C)+R(40,50,70,10,C,' rx="5"')+R(58,40,36,10,C,' rx="5"')+gull(150,44,.7,N);
  s+='<path d="M0,150Q80,128 160,146T300,140V276H0Z" fill="'+Y+'"/><path d="M0,236Q150,214 300,236V276H0Z" fill="'+Y2+'"/>';
@@ -155,8 +162,8 @@ function page(sec){var s=SITE.stops.filter(function(x){return x.sec==sec})[0];re
 /* the four projects, read from SITE's Projects page */
 function projects(){var t=document.createElement('div');t.innerHTML=page('Projects');var lead=t.querySelector('p');
  var list=[].map.call(t.querySelectorAll('.cards>div'),function(c){var g=function(q){var e=c.querySelector(q);return e?e.textContent.trim():''},b=g('b'),id=b.toLowerCase();
-  var name=id=='new'?'New':id=='comida'?'Comida':id=='kinvoice'?'KinVoice':b,d=Object.create(PART[id]);d.lines=[name];
-  return {id:id,name:name,text:g('span'),tag:g('em'),open:id!='new',d:d,svg:function(big){return draw(d,big?'Poster: '+name+', '+d.sub:'')}}});
+  id=id.replace(/[^a-z0-9]+/g,'-');var lk=c.querySelector('a');var name=id=='new'?'New':id=='comida'?'Comida':id=='kinvoice'?'KinVoice':id=='tower-club'?'Tower Club Website':b,d=Object.create(PART[id]||PART['new']);d.lines=id=='tower-club'?['Tower Club']:[name];
+  return {id:id,name:name,text:g('span'),tag:g('em'),link:lk?lk.getAttribute('href'):'',linkText:lk?lk.textContent:'',open:id!='new',d:d,svg:function(big){return draw(d,big?'Poster: '+name+', '+d.sub:'')}}});
  list.lead=lead?lead.textContent:'';return list}
 /* one shared dialog */
 var D,body,nav=null,onclose=null;

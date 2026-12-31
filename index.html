@@ -34,7 +34,7 @@
 <script>if(location.hash=='#campus')location.replace('campus.html');
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
-(['assets/content.js?v=2','assets/map.js','assets/geo.js','assets/core.js?v=2','assets/alt-ffm.js?v=2','assets/alt-bx.js','assets/alt-pr.js','assets/alt-bal.js','assets/poster.js?v=6']);
+(['assets/content.js?v=3','assets/map.js','assets/geo.js','assets/core.js?v=2','assets/alt-ffm.js?v=2','assets/alt-bx.js','assets/alt-pr.js','assets/alt-bal.js','assets/poster.js?v=7']);
 var W,ORDER,M,cur=null;
 function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function poster(st,decor){return KL.station(st,!decor)}var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
  ORDER=['bx','pr','ffm','dot','bal','nbc','li']; /* school first, then work in date order */
@@ -60,7 +60,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
- var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','What he has run and joined at Princeton and at Bronx Science.','var(--tag3)']];
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and the Tower Club website.','var(--tag2)'],['Campus','CMP','What he has run and joined at Princeton and at Bronx Science.','var(--tag3)']];
  $('#ltags').innerHTML=TAGS.map(function(t){var LK={Projects:['projects.html','Take the branch line'],Campus:['campus.html','See the campus page']},prj=LK[t[0]],in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?prj[1]:'Open the tag')+' &rarr;</em>';
   return '<div class="ltagw">'+(prj?'<a class="ltag" href="'+prj[0]+'" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
  $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
@@ -68,7 +68,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
   KL.show('<div class="leaf"><p class="lab k">Luggage tag &middot; '+t[1]+'</p><h2>'+sec+'</h2><div class="pg">'+page(sec)+'</div></div>',sec,'#'+sec.toLowerCase())}
 
  /* side trips */
- $('#sidelead').textContent='Four stops off the main line: '+PRJ.map(function(p){return p.name}).join(', ').replace(/, ([^,]*)$/,' and one platform marked $1')+'.';
+ $('#sidelead').textContent='Four stops off the main line: '+PRJ.map(function(p){return p.name}).join(', ').replace(/, ([^,]*)$/,' and the $1')+'.';
  $('#strip4').innerHTML=PRJ.map(function(p){return '<a class="po" href="projects.html#'+p.id+'" aria-label="Project poster: '+esc(p.name)+'"><span class="pw grain">'+p.svg()+'</span><span class="cap"><span>'+esc(p.name)+'<small>'+esc(p.tag||p.d.sub)+'</small></span></span></a>'}).join('');
 
 
