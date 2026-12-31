@@ -134,12 +134,12 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function draw(d,label){var off=d.top?148:0,ty=d.top?0:272,L=d.lines,t='';
  function line(tx,y,fs){var w=Math.min(250,tx.length*fs*.5);return '<text x="150" y="'+y+'" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+d.ink+'" textLength="'+w.toFixed(0)+'" lengthAdjust="spacingAndGlyphs">'+esc(tx.toUpperCase())+'</text>'}
  var st=d.stop;
- if(L.length==1){var fs=Math.min(st?60:70,250/(L[0].length*.5));t+=line(L[0],ty+(st?66:70)+fs*.36,fs)}
- else{var f1=Math.min(st?43:48,250/(L[0].length*.5)),f2=Math.min(st?43:48,250/(L[1].length*.5));t+=line(L[0],ty+(st?64:70),f1)+line(L[1],ty+(st?64:70)+f2*.92,f2)}
+ if(L.length==1){var fs=Math.min(st?66:70,250/(L[0].length*.5));t+=line(L[0],ty+(st?56:70)+fs*.36,fs)}
+ else{var f1=Math.min(st?47:48,250/(L[0].length*.5)),f2=Math.min(st?47:48,250/(L[1].length*.5));t+=line(L[0],ty+(st?54:70),f1)+line(L[1],ty+(st?54:70)+f2*.92,f2)}
  return '<svg class="psvg" viewBox="0 0 300 420" '+(label?'role="img" aria-label="'+esc(label)+'"':'aria-hidden="true"')+'><rect width="300" height="420" fill="'+d.bg+'"/><g transform="translate(0 '+off+')">'+d.art()+'</g>'+
  R(0,ty,300,148,d.blk)+R(0,d.top?145:272,300,3,C)+
- '<text x="150" y="'+(ty+(d.top?30:26))+'" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing="3.5" fill="'+d.acc+'">'+esc(d.verb.toUpperCase())+'</text>'+t+
- (st?'<text x="150" y="'+(ty+(d.top?130:131))+'" font-size="14.5" font-weight="800" text-anchor="middle" letter-spacing="1.6" fill="#f6c544"'+(st.length>20?' textLength="246" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(st.toUpperCase())+'</text>':
+ (st?'':'<text x="150" y="'+(ty+(d.top?30:26))+'" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing="3.5" fill="'+d.acc+'">'+esc(d.verb.toUpperCase())+'</text>')+t+
+ (st?'<text x="150" y="'+(ty+(d.top?126:127))+'" font-size="14.5" font-weight="800" text-anchor="middle" letter-spacing="1.6" fill="#f6c544"'+(st.length>20?' textLength="246" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(st.toUpperCase())+'</text>':
  '<text x="150" y="'+(ty+(d.top?136:134))+'" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="2.2" fill="'+d.acc+'">'+esc(d.sub.toUpperCase())+'</text>')+
  '<rect x="5" y="5" width="290" height="410" fill="none" stroke="'+C+'" stroke-width="10"/></svg>'}
 function stopName(st){var s=WORK.STN[st];return s.stop==s.name?s.stop+' \u00b7 NJ Transit':s.stop}
