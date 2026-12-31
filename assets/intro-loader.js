@@ -10,7 +10,8 @@ var forced=q.get('intro'),id=forced;
 if(ids.indexOf(id)<0)id=DEFAULT;
 if(ids.indexOf(forced)<0)forced=null;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var seen=false;try{seen=!!sessionStorage.getItem('kl-intro-seen')}catch(e){}
+/* plays on every visit to The Line, except when arriving from another page of this site */
+var seen=false;try{var r=document.referrer?new URL(document.referrer):null;seen=!!r&&r.origin==location.origin&&/\/(campus|projects|contact)[^\/]*\.html$/.test(r.pathname)}catch(e){}
 var auto=!reduce&&!q.has('nointro')&&!q.has('introAt')&&(forced||(!location.hash&&(DRAFT||!seen)));
 function play(){try{sessionStorage.setItem('kl-intro-seen','1')}catch(e){}
   try{window.KLIntro&&window.KLIntro.play()}catch(e){}
