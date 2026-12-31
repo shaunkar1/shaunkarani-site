@@ -213,13 +213,19 @@ var HS=[
    Claude Builder Clubs: claude.com/programs/campus
    Princeton Private Equity: no public source found; the line says only what the home page already says. */
 
+/* draft: ?cards=logos swaps each poster for the organisation's own logo where one was found on its site */
+var LOGOMODE=/[?&]cards=logos/.test(location.search);
+var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
+ 'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
+ 'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};
+document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='cdraft';d.innerHTML='<b>Cards \u00b7 draft</b><a href="campus.html"'+(LOGOMODE?'':' aria-current="true"')+'>A posters</a><a href="campus.html?cards=logos"'+(LOGOMODE?' aria-current="true"':'')+'>B logos</a>';document.body.appendChild(d)});
 window.campusStart=function(){
  var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
  var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS]],P=ROLES.concat(HS),n=P.length;
  COLS.forEach(function(c){c[2].forEach(function(p){p.sch=c[1];p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}})});
  [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site. The posters are generic scenes, not the organizations\u2019 own artwork.'});
  $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2><div class="cgrid">'+c[2].map(function(p){
-   return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span></button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p>'+(p.mine?'<p>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</div></section>'}).join('<div class="cbar" aria-hidden="true"></div>');
+   return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster">'+(LOGOMODE?(LOGOS[p.id]?'<span class="lg"><img src="'+LOGOS[p.id]+'" alt="" referrerpolicy="no-referrer"></span>':'<span class="lg none"><b>'+esc(p.short||p.org)+'</b><i>no logo found</i></span>'):'<span class="pw grain">'+p.svg()+'</span>')+'</button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p>'+(p.mine?'<p>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</div></section>'}).join('<div class="cbar" aria-hidden="true"></div>');
  function openP(id){var i=P.map(function(p){return p.id}).indexOf(id);if(i<0)return;var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];
   KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">'+esc(p.sch)+'</p><h2>'+esc(p.org)+'</h2><p class="tagline">'+esc(p.role)+'</p>'+
    (p.mine?'<p class="lead">'+esc(p.mine)+'</p>':'')+

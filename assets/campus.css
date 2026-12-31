@@ -111,3 +111,12 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .ccols{gap:0 48px}.ccol h2{margin-bottom:28px}
 @media(max-width:1300px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* draft B: real logos in place of posters */
+.cmini .lg{display:grid;place-items:center;aspect-ratio:300/420;background:#fff;border:3px solid var(--navy);box-shadow:2px 3px 0 #1b2a4138;padding:14%;box-sizing:border-box}
+.cmini .lg img{max-width:100%;max-height:100%;object-fit:contain}
+.cmini .lg.none{background:transparent;border-style:dashed;text-align:center;align-content:center;gap:8px}
+.cmini .lg.none b{font:900 20px/1.05 var(--disp);text-transform:uppercase;color:var(--navy)}
+.cmini .lg.none i{font:italic 13px var(--serif);color:var(--navy);opacity:.7}
+.cdraft{position:fixed;left:120px;bottom:10px;z-index:50;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #1b2a41;border-radius:999px;padding:5px 12px;font:600 12px Helvetica,Arial,sans-serif;color:#1b2a41}
+.cdraft a{color:#1b2a41;text-decoration:none;padding:2px 8px;border-radius:999px}.cdraft a[aria-current]{background:#1b2a41;color:#fff}
