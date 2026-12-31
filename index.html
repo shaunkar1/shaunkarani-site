@@ -4,25 +4,28 @@
 <meta name="description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map.">
 <meta property="og:title" content="Shaun Karani"><meta property="og:description" content="Shaun Karani: CS and math at Princeton, from New York City. Every place he has worked and studied, drawn as travel posters on one subway-style map."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css"><link rel="stylesheet" href="assets/intro.css">
 </head>
 <body>
 <nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
 <main>
 <div class="top">
- <div>
+ <div class="herocol">
   <div class="hero grain">
-   <header><h1><small>See the</small>Karani Line</h1><p id="hsub"></p></header>
+   <header><h1><small>See the</small>Karani Line</h1></header>
    <div id="m"></div>
-   <footer><b id="hname"></b><span id="hkey"></span></footer>
+   <footer><b id="hname"></b><span id="htag"></span></footer>
   </div>
   <p class="fine"></p>
  </div>
  <div class="wallcol">
-  <p class="lab" style="color:var(--red);margin:0 0 6px">The poster wall</p>
-  <h2>Seven destinations, <i>one fare.</i></h2>
-  <p>Every place Shaun has worked or studied, printed as a travel poster. Pick a poster, or a station on the map, to read the small print.</p>
-  <div class="wall" id="wall"></div>
+  <div id="wallview">
+   <p class="lab k" style="margin:0 0 6px">The poster wall</p>
+   <h2>Seven destinations, <i>one fare.</i></h2>
+   <p>Every place Shaun has worked or studied, printed as a travel poster. Pick a poster, or a station on the map, and the line takes you there.</p>
+   <div class="wall" id="wall"></div>
+  </div>
+  <div id="detail" hidden></div>
  </div>
 </div>
 <section class="blk" id="sidetrips"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
@@ -35,26 +38,32 @@
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
 (['assets/content.js','assets/map.js','assets/geo.js','assets/core.js','assets/poster.js']);
 var W,ORDER,M,cur=null;
-function span(st){var a=W.at(st);return a.length>1?'Summers '+a.map(function(x){return x.when.replace('Summer ','')}).join(' & '):a[0].when}
 function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function poster(st,decor){return KL.station(st,!decor)}var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
  ORDER=[];W.ITEMS.forEach(function(x){if(ORDER.indexOf(x.st)<0)ORDER.push(x.st)});
- KL.foot();$('#hname').textContent=SITE.name;
- $('#hsub').textContent=ORDER.length+' stations · '+W.ITEMS.length+' engagements · New York & New Jersey';
- $('#hkey').innerHTML=W.bul('W')+'Work line&nbsp;&nbsp;'+W.bul('S')+'School line';
- var mob=matchMedia('(max-width:1000px)').matches;M=W.map($('#m'),{vbox:mob?[14,6,1052,930]:[62,6,972,930],casing:1,roundBul:1,radius:30});
- M.on(function(st,src){$$('.po').forEach(function(p){p.classList.toggle('hl',p.dataset.st==st)});if(src=='map')openPoster(st)});
+ KL.foot();$('#hname').textContent=SITE.name;$('#htag').textContent=SITE.tagline;
+ var mob=matchMedia('(max-width:1000px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),FULL=mob.matches?[14,6,1052,930]:[62,6,972,930];
+ M=W.map($('#m'),{vbox:FULL,casing:1,roundBul:1,radius:30,train:1});
+ M.on(function(st,src){$$('.po[data-st]').forEach(function(p){p.classList.toggle('hl',p.dataset.st==st)});if(src=='map'&&st)select(st)});
+
+ /* home star: not a station */
+ (function(){var H=W.HOME,p=W.G[H.p],x=p[0],y=p[1],pts=[],g=M.el('g',{class:'home'},M.extra),big=mob.matches;
+  for(var i=0;i<10;i++){var r=i%2?4.6:11,a=-Math.PI/2+i*Math.PI/5;pts.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}
+  M.el('polygon',{points:pts.join(' ')},g);
+  M.el('text',{class:'hn',x:x,y:y-(big?36:29),'text-anchor':'middle'},g).textContent=H.stop||H.name;
+  M.el('text',{class:'ht',x:x,y:y-(big?19:17),'text-anchor':'middle'},g).textContent=H.note;
+  (H.tr||'').split(' ').filter(Boolean).forEach(function(t,i){var c=W.TC[t]||'#555',R=big?9:6.6,bx=x+(big?24:19)+i*(R*2+1.5);M.el('circle',{class:'hb',cx:bx,cy:y,r:R,style:'fill:'+c},g);M.el('text',{class:'hbt',x:bx,y:y+R*.4,'text-anchor':'middle',style:'font-size:'+(R*1.25)+'px;fill:'+(c=='#fccc0a'?'#000':'#fff')},g).textContent=t})})();
 
  /* wall */
- $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="Open poster: '+esc(s.stop)+', '+esc(s.name)+'"><span class="pw grain">'+poster(st,1)+'</span><span class="cap">'+W.bul(s.ln)+'<span>'+esc(s.name)+'<small>'+esc(span(st))+'</small></span></span></button>'}).join('')+
+ $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(KL.stopName(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'}).join('')+
   '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="#luggage">Luggage tags<small>About, Campus</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav>';
- $$('.po').forEach(function(b){b.onclick=function(){openPoster(b.dataset.st)}});
+ $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
- var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','#e9a93a'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','#8fc2b4'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','#ee9a7a']];
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','var(--tag1)'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','var(--tag2)'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','var(--tag3)']];
  $('#ltags').innerHTML=TAGS.map(function(t){var prj=t[0]=='Projects',in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?'Take the branch line':'Open the tag')+' &rarr;</em>';
   return '<div class="ltagw">'+(prj?'<a class="ltag" href="projects.html" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
  $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
- function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];if(!t)return;cur=null;
+ function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];if(!t)return;if(cur)back(1);
   KL.show('<div class="leaf"><p class="lab k">Luggage tag &middot; '+t[1]+'</p><h2>'+sec+'</h2><div class="pg">'+page(sec)+'</div></div>',sec,'#'+sec.toLowerCase())}
 
  /* side trips */
@@ -65,18 +74,40 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var tmp=document.createElement('div');tmp.innerHTML=page('Contact');var links=tmp.querySelector('.links');links.remove();
  $('#card').innerHTML='<div class="msg">'+tmp.innerHTML+'<p class="sig">'+esc(SITE.name.split(' ')[0])+'</p></div><div class="addr"><div class="stamps"><div class="pmark"><span>Karani<br>Line<br>'+esc(SITE.place)+'</span></div><div class="stamp">'+poster('li',1)+'</div></div><p class="to" style="margin:0">Write back to</p>'+links.outerHTML+'</div>';
 
+ /* ---- the map reacts to the selected experience ---- */
+ var vb=FULL.slice(),raf=0,ZOOM={bal:.4,nbc:.4,li:.4,dot:.46,ffm:.5,bx:.5,pr:.52},pulse=null;
+ function setVB(){M.svg.setAttribute('viewBox',vb.map(function(v){return v.toFixed(1)}).join(' '))}
+ function zoomTo(t){clearTimeout(raf);if(still.matches){vb=t.slice();return setVB()}
+  var a=vb.slice(),t0=Date.now(),ms=1100;(function f(){var u=Math.min(1,Math.max(0,(Date.now()-t0)/ms)),k=u<.5?2*u*u:1-2*(1-u)*(1-u);vb=a.map(function(v,i){return v+(t[i]-v)*k});setVB();if(u<1)raf=setTimeout(f,16)})()}
+ function boxFor(st){var p=M.pt(st),w=FULL[2]*ZOOM[st],h=FULL[3]*ZOOM[st],cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  return [cl(p[0]-w*.42,FULL[0],FULL[0]+FULL[2]-w),cl(p[1]-h/2,FULL[1],FULL[1]+FULL[3]-h),w,h]}
+ function mapSelect(st){var ln=st&&W.STN[st].ln;M.svg.classList.toggle('sel',!!st);
+  for(var k in M.nodes)M.nodes[k].classList.toggle('dim',!!st&&k!=st);
+  var cs=M.svg.querySelectorAll('.case');[].forEach.call(M.svg.querySelectorAll('.ln'),function(e,i){var d=!!st&&e.getAttribute('data-ln')!=ln;e.classList.toggle('dim',d);if(cs[i])cs[i].classList.toggle('dim',d)});
+  if(pulse){pulse.remove();pulse=null}
+  if(st){var p=M.pt(st);pulse=M.el('circle',{class:'pulse',cx:p[0],cy:p[1],r:15},M.extra);M.ride(st,1300);zoomTo(boxFor(st))}else zoomTo(FULL)}
 
- /* dialog */
- KL.onclose=function(){cur=null};
- function openPoster(st){cur=st;var s=W.STN[st],a=W.at(st),i=ORDER.indexOf(st),n=ORDER.length,pv=ORDER[(i+n-1)%n],nx=ORDER[(i+1)%n];
+ /* ---- detail panel beside the map ---- */
+ var det=$('#detail'),wallv=$('#wallview');
+ function select(st){if(!W.STN[st])return;var first=!cur;cur=st;var s=W.STN[st],a=W.at(st),i=ORDER.indexOf(st),n=ORDER.length,pv=ORDER[(i+n-1)%n],nx=ORDER[(i+1)%n];
   if(M.sel!=st)M.pick(st,'panel');
   var vis=a.map(function(x,k){return '<div class="visit"><p class="wh">'+(a.length>1?(k?'Return visit':'First visit')+' &middot; ':'')+esc(x.when)+'</p><h3>'+esc(x.org)+'</h3><p class="rl">'+esc(x.role)+'</p><p>'+esc(x.what)+'</p><p class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p></div>'}).join('');
-  KL.show('<div class="big"><span class="pw grain">'+poster(st)+'</span><div class="small"><p class="lab k">Destination '+(i+1)+' of '+n+' &middot; '+W.LN[s.ln].name+' line</p><h2>'+esc(s.name)+'</h2><p class="stop">'+W.bul(s.ln)+esc(s.stop)+' '+W.trains(st)+'</p>'+vis+
-   '<p class="terms">The small print: this poster is one of '+n+' on the Karani Line, a personal site and not a real railway. The picture is a generic scene, not a likeness of any building. '+(a.length>1?'One poster covers both summers here. ':'')+'No ticket required.</p>'+
-   '<div class="pn"><button data-go="'+pv+'">&larr; '+esc(W.STN[pv].name)+'</button><button data-go="'+nx+'">'+esc(W.STN[nx].name)+' &rarr;</button></div></div></div>','Poster: '+s.stop,'#'+st,{prev:function(){openPoster(pv)},next:function(){openPoster(nx)},go:openPoster})}
- function route(){var h=location.hash.slice(1);if(!h)return;if(h=='projects')return location.replace('projects.html');if(W.STN[h])return openPoster(h);var t=TAGS.filter(function(x){return x[0].toLowerCase()==h})[0];if(t)return openLeaf(t[0]);
+  det.innerHTML='<button class="back btn">&larr; Back to all posters</button><div class="dgrid"><span class="pw grain">'+poster(st)+'</span><div class="small"><p class="lab k">Destination '+(i+1)+' of '+n+' &middot; '+W.LN[s.ln].name+' line</p><h2>'+esc(s.name)+'</h2><p class="stop"><span>'+esc(KL.stopName(st))+'</span>'+W.trains(st)+'</p>'+vis+
+   '<div class="pn"><button data-go="'+pv+'">&larr; '+esc(W.STN[pv].name)+'</button><button data-go="'+nx+'">'+esc(W.STN[nx].name)+' &rarr;</button></div></div></div>';
+  det.hidden=false;wallv.hidden=true;document.body.classList.add('sel');det.scrollTop=0;
+  det.querySelector('.back').onclick=function(){back()};
+  [].forEach.call(det.querySelectorAll('[data-go]'),function(b,j){b.onclick=function(){select(b.dataset.go);var q=det.querySelectorAll('[data-go]')[j];if(q)q.focus({preventScroll:true})}});
+  history.replaceState(null,'','#'+st);mapSelect(st);
+  if(first){det.querySelector('.back').focus({preventScroll:true});if(mob.matches)scrollTo(0,$('.top').getBoundingClientRect().top+scrollY)}}
+ function back(quiet){var was=cur;if(!was)return;cur=null;det.hidden=true;det.innerHTML='';wallv.hidden=false;document.body.classList.remove('sel');M.pick(null,'panel');mapSelect(null);
+  if(!quiet){history.replaceState(null,'',location.pathname+location.search);var b=$('.po[data-st="'+was+'"]');if(b)b.focus({preventScroll:!mob.matches})}}
+ document.addEventListener('keydown',function(e){if(!cur||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;var i=ORDER.indexOf(cur),n=ORDER.length;
+  if(e.key=='Escape')back();else if(e.key=='ArrowRight')select(ORDER[(i+1)%n]);else if(e.key=='ArrowLeft')select(ORDER[(i+n-1)%n])});
+
+ function route(){var h=location.hash.slice(1);if(!h)return;if(h=='projects')return location.replace('projects.html');if(W.STN[h])return select(h);var t=TAGS.filter(function(x){return x[0].toLowerCase()==h})[0];if(t)return openLeaf(t[0]);
   var el=document.getElementById(h);if(el){var r=document.documentElement.style;r.scrollBehavior='auto';el.scrollIntoView();r.scrollBehavior=''}}
  route();addEventListener('hashchange',route);
 }
 </script>
+<script src="assets/palette.js" defer></script><script src="assets/intro.js" defer></script>
 </body></html>

@@ -4,7 +4,7 @@
 <meta name="description" content="Projects by Shaun Karani, drawn as travel posters on a branch line: Comida, KinVoice, RADAR, and one platform still under construction.">
 <meta property="og:title" content="Shaun Karani — Projects"><meta property="og:description" content="Projects by Shaun Karani, drawn as travel posters on a branch line: Comida, KinVoice, RADAR, and one platform still under construction."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3e6c8'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%231b2a41'/%3E%3Ccircle cx='42' cy='22' r='10' fill='%23f3e6c8'/%3E%3Cpath d='M6 46 Q24 44 32 32 T58 18' fill='none' stroke='%23e9a93a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3e6c8' stroke='%231b2a41' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css">
+<link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css"><link rel="stylesheet" href="assets/palettes.css">
 </head>
 <body>
 <nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html">The Line</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
@@ -40,10 +40,10 @@ function start(){var esc=KL.esc,$=function(s){return document.querySelector(s)},
  $('#lead').textContent=P.lead+' Pick a poster, or a stop on the branch, to read the small print.';
 
  /* branch-line diagram: the main line across the top, the branch running down through the four projects */
- var X=[[196,206],[290,288],[384,370],[468,442]],Y='#e9a93a',Rd='#c8452c',N='#1b2a41',C='#f3e6c8',T='#1f5d63',s='';
+ var X=[[196,206],[290,288],[384,370],[468,442]],Y='#fccc0a',Rd='#c8452c',N='#1b2a41',C='#f3e6c8',T='#1f5d63',s='';
  s+='<svg viewBox="0 0 600 574" role="group" aria-label="Diagram of the Projects branch line with four stops"><rect width="600" height="574" fill="'+C+'"/>';
  s+='<path d="M0,574V430Q60,396 120,440T230,500T330,574Z" fill="'+T+'"/><path d="M14,470q12,-9 24,0t24,0M60,520q12,-9 24,0t24,0t24,0M24,548q12,-9 24,0t24,0" fill="none" stroke="#5fa8b8" stroke-width="3"/>';
- s+='<circle cx="500" cy="170" r="54" fill="'+Y+'" opacity=".55"/><path d="M430,64q8,-9 16,0q8,-9 16,0M476,92q6,-7 12,0q6,-7 12,0" fill="none" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>';
+ s+='<circle cx="500" cy="170" r="54" fill="#e9a93a" opacity=".55"/><path d="M430,64q8,-9 16,0q8,-9 16,0M476,92q6,-7 12,0q6,-7 12,0" fill="none" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>';
  s+='<path d="M-10,96H610" stroke="'+N+'" stroke-width="20"/><path d="M-10,96H610" stroke="'+Y+'" stroke-width="13"/>';
  s+='<path d="M92,96Q92,170 196,206L384,370" fill="none" stroke="'+N+'" stroke-width="20" stroke-linecap="round"/><path d="M92,96Q92,170 196,206L384,370" fill="none" stroke="'+Rd+'" stroke-width="13" stroke-linecap="round"/>';
  s+='<path d="M384,370L468,442" stroke="'+N+'" stroke-width="5" stroke-dasharray="4 9"/><path d="M376,381L460,453M392,359L476,431" stroke="'+N+'" stroke-width="2.5" stroke-dasharray="9 7"/>';
@@ -67,4 +67,5 @@ function start(){var esc=KL.esc,$=function(s){return document.querySelector(s)},
  route();addEventListener('hashchange',route);
 }
 </script>
+<script src="assets/palette.js" defer></script>
 </body></html>
