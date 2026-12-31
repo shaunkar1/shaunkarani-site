@@ -56,7 +56,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="campus.html">Campus<small>Princeton and Bronx Science</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Projects<small>Things I\u2019ve built</small></a><a href="campus.html">Campus<small>Clubs I\u2019ve led and joined</small></a><a href="#luggage">Luggage tags<small>About</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */

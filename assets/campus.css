@@ -120,3 +120,13 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .cmini .lg.none i{font:italic 13px var(--serif);color:var(--navy);opacity:.7}
 .cdraft{position:fixed;left:120px;bottom:10px;z-index:50;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #1b2a41;border-radius:999px;padding:5px 12px;font:600 12px Helvetica,Arial,sans-serif;color:#1b2a41}
 .cdraft a{color:#1b2a41;text-decoration:none;padding:2px 8px;border-radius:999px}.cdraft a[aria-current]{background:#1b2a41;color:#fff}
+
+/* draft C: no cards, role and one or two impact bullets */
+.cgrid.tx{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px}
+.cgrid.tx .ctext{border-top:3px solid var(--navy);padding-top:10px}
+.cgrid.tx .ctext h3{font-size:23px;margin:0}
+.cgrid.tx .ctext .rl{font:italic 16.5px var(--serif);margin:4px 0 8px}
+.ctext ul{margin:0;padding-left:1.1em;font:16.5px/1.45 var(--serif)}
+.ctext li{margin:3px 0}.ctext li.tbd{opacity:.45;font-style:italic}
+@media(max-width:1300px){.cgrid.tx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cgrid.tx{grid-template-columns:minmax(0,1fr)}}
