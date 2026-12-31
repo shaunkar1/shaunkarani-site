@@ -1,0 +1,77 @@
+/* The Karani Line: welcome animation, option D "Signage" (pairs with intro-d.js).
+   A black sign with a white top rule; route bullets in the true line colours; a tile name tablet; a new line in the site's accent colour.
+   Everything inside .kd-stage is sized in em, and one em is --kd-u (set by the script from the window size), so the whole piece scales as one. */
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro-d{--kd-field:#0c0c0e;--kd-white:#fff;--kd-acc:var(--must,#e9a93a);
+ position:fixed;inset:0;z-index:2147483000;margin:0;overflow:hidden;outline:none;cursor:pointer;background:var(--kd-field);color:var(--kd-white);
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.kl-intro-d *{box-sizing:border-box}
+.kl-intro-d.kl-leaving{background:transparent;pointer-events:none}
+
+/* two doors, each holding an identical copy of the artwork, so the sign splits down the middle */
+.kd-door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:var(--kd-field);will-change:transform}
+.kd-l{left:0}.kd-r{right:0}
+.kd-door::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--kd-acc);opacity:0;transition:opacity .12s}
+.kd-l::after{right:0}.kd-r::after{left:0}
+.kl-leaving .kd-door::after{opacity:1}
+.kd-pan{position:absolute;top:0;bottom:0;left:0;width:200%}
+.kd-r .kd-pan{left:-100%}
+.kd-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:var(--kd-u,10px);line-height:1}
+.kd-stage>*{position:absolute;margin:0}
+
+.kd-rule{background:var(--kd-white);transform-origin:0 50%}
+.kd-line{background:var(--kd-acc);transform-origin:0 50%;z-index:1}
+.kd-dot{z-index:2;border-radius:50%;background:var(--kd-white);border:.5em solid var(--kd-field)}
+.kd-slim .kd-dot{border-width:.34em}
+
+/* route bullets */
+.kd-b{left:0;z-index:3}
+.kd-by{position:absolute;inset:0;transform-origin:50% 100%}
+.kd-bi{position:absolute;left:0;top:0;width:1.6129em;height:1.6129em;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ color:#fff;font-weight:800;line-height:1;letter-spacing:0;padding-top:.04em}
+.kd-star{z-index:3}
+.kd-star i{position:absolute;inset:2%;background:var(--kd-acc);clip-path:polygon(50% 0,61.8% 34.5%,97.6% 34.5%,69.1% 56.6%,79.4% 90.5%,50% 70%,20.6% 90.5%,30.9% 56.6%,2.4% 34.5%,38.2% 34.5%)}
+.kd-lab{display:flex;flex-direction:column;justify-content:center;gap:.2em;font-weight:700;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.kd-k{z-index:4;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--kd-acc);color:#000;font-weight:800;line-height:1;
+ box-shadow:0 0 0 .1em var(--kd-field)}
+
+/* sign lettering */
+.kd-say,.kd-ttl{font-weight:700;letter-spacing:-.005em;transform-origin:50% 0}
+.kd-fit{display:inline-block;white-space:nowrap;line-height:1.04}
+.kd-ln{display:block}.kd-w{display:inline-block}
+.kd-end{display:flex;flex-direction:column;align-items:flex-start}
+.kd-end>*{margin:0}
+.kd-ttl{display:flex;flex-direction:column;align-items:flex-start}
+.kd-pre{font-size:2.6em;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.25em}
+.kd-name{display:block;white-space:nowrap;font-weight:800;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+.kd-cap{margin-top:.6em;font-size:3.3em;font-weight:500;line-height:1.2;letter-spacing:.01em}
+.kd-slim .kd-cap{font-size:2em;margin-top:.8em;max-width:15em;text-wrap:balance}
+
+/* the tile name tablet */
+.kd-tab{z-index:2}
+.kd-t{position:absolute;background:#f6f3ea}
+.kd-te{background:var(--kd-acc)}
+.kd-grout{position:absolute;z-index:1;inset:-.1em;pointer-events:none;
+ background:
+  repeating-linear-gradient(90deg,var(--kd-field) 0 .2em,transparent .2em var(--kd-tile,3em)),
+  repeating-linear-gradient(0deg,var(--kd-field) 0 .2em,transparent .2em var(--kd-tile,3em));opacity:.9}
+.kd-tt{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;color:#111;font-weight:800;text-transform:uppercase;letter-spacing:.03em;word-spacing:.22em}
+.kd-tt .kd-fit{line-height:1.02}
+
+.kd-lines{display:none}
+.kd-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+.kl-intro-d .kl-skip{position:absolute;z-index:5;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--kd-field);color:var(--kd-white);border:2px solid var(--kd-white);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);letter-spacing:.2em;text-transform:uppercase;transition:opacity .15s}
+.kl-intro-d .kl-skip:hover{background:var(--kd-white);color:var(--kd-field)}
+.kl-intro-d .kl-skip:focus-visible{outline:3px solid var(--kd-acc);outline-offset:3px}
+.kl-intro-d.kl-leaving .kl-skip{opacity:0}
+
+/* still card (reduced motion): the finished sign with the three sentences above it */
+.kl-intro-d.kl-static{cursor:default;-webkit-user-select:text;user-select:text}
+.kl-static .kd-lines{display:block}
+.kd-lines p{margin:0 0 .35em;font-size:2.5em;font-weight:600;line-height:1.18}
+.kd-slim .kd-lines p{font-size:1.75em}

@@ -1,0 +1,139 @@
+/* The Karani Line: welcome animation, option A "Platform" (pairs with intro-a.js).
+   A night platform: tiled wall, hanging arrivals board, a train that rushes through, a train that stops.
+   intro-a.js adds kl-intro-on to <html> while the overlay is up and the page behind must not scroll. */
+
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro.kl-intro-a{position:fixed;inset:0;z-index:2147483000;margin:0;outline:none;cursor:pointer;color:var(--paper,#f3e6c8);
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+ /* --kh train height, --kp platform depth, --kr one row of the arrivals board */
+ --kh:min(40vh,62vw);--kp:11vh;--kr:clamp(28px,5.4vh,50px);--ksw:92vw;--kst:5.6vw;
+ --kdark:#0e1622;--kwall:#22324a;--kbody:#b9b6ab;--kbody2:#8f8f8a;--klit:#f6e3ae;--kled:#07090c}
+@supports (color:color-mix(in srgb,red,blue)){
+ .kl-intro.kl-intro-a{--kdark:color-mix(in srgb,var(--navy,#1b2a41) 54%,#000);--kwall:color-mix(in srgb,var(--navy,#1b2a41) 93%,var(--paper,#f3e6c8));
+  --kbody:color-mix(in srgb,var(--paper,#f3e6c8) 66%,var(--navy,#1b2a41));--kbody2:color-mix(in srgb,var(--paper,#f3e6c8) 46%,var(--navy,#1b2a41));
+  --klit:color-mix(in srgb,var(--paper,#f3e6c8) 72%,var(--must,#e9a93a))}}
+@supports (width:1cqh){
+ .kl-intro-a .kl-in{container-type:size}
+ .kl-intro.kl-intro-a{--kh:min(40cqh,62cqw);--kp:11cqh;--kr:clamp(28px,5.4cqh,50px);--ksw:92cqw;--kst:5.6cqw}}
+.kl-intro-a *{box-sizing:border-box}
+.kl-intro-a.kl-leaving{pointer-events:none}
+.kl-intro-a .kl-in{position:absolute;inset:0;overflow:hidden;background:var(--kdark)}
+/* paper grain, same recipe as the posters */
+.kl-intro-a .kl-in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.3;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.kla-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- the station ---- */
+.kla-scene{position:absolute;inset:0;transform-origin:50% calc(100% - var(--kp) - var(--kh)*.4)}
+/* far wall: brick-bond tiles */
+.kla-wall{position:absolute;left:0;right:0;top:0;bottom:var(--kp);background-color:var(--kwall);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48'%3E%3Cpath d='M0 .5H72M0 24.5H72M.5 0V24M36.5 24V48' fill='none' stroke='%23000' stroke-opacity='.3'/%3E%3Cpath d='M0 1.5H72M0 25.5H72M1.5 0V24M37.5 24V48' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E");
+ box-shadow:inset 0 9vh 12vh -6vh #000a}
+/* the tile band, just above the roof line of a train */
+.kla-band{position:absolute;left:0;right:0;bottom:calc(var(--kp) + var(--kh) + 9px);height:12px;
+ background:linear-gradient(var(--red,#c8452c) 0 3px,var(--must,#e9a93a) 3px 9px,var(--red,#c8452c) 9px 12px)}
+.kla-band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11px,var(--kdark) 11px 12px);opacity:.55}
+/* framed posters along the lower wall, where the trains pass */
+.kla-ads{position:absolute;left:0;right:0;bottom:calc(var(--kp) + var(--kh)*.27);height:calc(var(--kh)*.56);display:flex;justify-content:center;gap:calc(var(--kh)*.3)}
+.kla-ads i{position:relative;flex:none;height:100%;aspect-ratio:3/4;overflow:hidden;border:calc(var(--kh)*.018) solid var(--paper,#f3e6c8);box-shadow:0 0 0 2px var(--kdark);opacity:.82}
+.kla-ads i::before{content:"";position:absolute;left:50%;top:16%;width:42%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--paper,#f3e6c8)}
+.kla-ads i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:var(--navy,#1b2a41)}
+/* track bed with two rails */
+.kla-bed{position:absolute;left:0;right:0;bottom:var(--kp);height:calc(var(--kh)*.17);background:var(--kdark);border-top:2px solid #0007}
+.kla-bed i{position:absolute;left:0;right:0;height:2px;background:var(--paper,#f3e6c8);opacity:.16}
+.kla-bed i:nth-child(1){top:38%}.kla-bed i:nth-child(2){top:70%}
+/* headlights coming down the tunnel */
+.kla-glow{position:absolute;right:0;bottom:var(--kp);height:var(--kh);width:78%;pointer-events:none;opacity:0;transform-origin:100% 70%;
+ background:radial-gradient(ellipse 100% 62% at 100% 72%,var(--klit) 0,rgba(246,227,174,.5) 16%,rgba(246,227,174,.14) 42%,transparent 70%)}
+
+/* ---- trains: everything inside is sized in em, where 1em = the car height ---- */
+.kla-train{position:absolute;left:0;bottom:var(--kp);height:var(--kh);font-size:var(--kh);display:flex;white-space:nowrap;will-change:transform}
+.kla-t2{left:50%;margin-left:-7.47em}
+.kla-car{position:relative;flex:none;width:4.94em;height:1em;margin-right:.06em;border-radius:.06em .06em 0 0;overflow:hidden;
+ background:linear-gradient(var(--kbody2) 0 .045em,var(--kbody) .045em .665em,var(--must,#e9a93a) .665em .7em,var(--kbody) .7em .93em,var(--kbody2) .93em 1em)}
+.kla-car>*{position:absolute}
+.kla-win{top:.3em;height:.3em;width:.25em;border-radius:.03em;background:var(--klit);box-shadow:0 0 0 .012em var(--kdark)}
+.kla-rs{top:.3em;height:.3em;width:.25em;border-radius:.03em;background:var(--kled);display:grid;place-items:center}
+.kla-rs b{display:grid;place-items:center;width:1.72em;height:1.72em;border-radius:50%;font:800 .105em/1 var(--disp,sans-serif);color:#fff}
+.kla-door{top:.25em;height:.68em;width:.64em;overflow:hidden;background:var(--paper,#f3e6c8);box-shadow:0 0 0 .014em var(--kdark)}
+.kla-door::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fff 0,transparent 75%);opacity:.5}
+.kla-leaf{position:absolute;top:0;bottom:0;width:50%;background:var(--kbody);will-change:transform}
+.kla-leaf.kla-l{left:0;border-right:.008em solid var(--kdark)}.kla-leaf.kla-r{right:0;border-left:.008em solid var(--kdark)}
+.kla-leaf::before{content:"";position:absolute;left:18%;right:18%;top:.07em;height:.27em;border-radius:.03em;background:var(--klit);box-shadow:0 0 0 .012em var(--kdark)}
+.kla-leaf::after{content:"";position:absolute;left:0;right:0;top:.415em;height:.035em;background:var(--must,#e9a93a)}
+.kla-sign{left:2.47em;top:.065em;height:.17em;width:min(3.2em,var(--ksw));transform:translateX(-50%);border-radius:.02em;background:var(--kled);
+ display:flex;align-items:center;justify-content:center;gap:.05em;overflow:hidden}
+.kla-sign span{font:800 min(.118em,var(--kst))/1 var(--disp,sans-serif);letter-spacing:.07em;text-transform:uppercase;color:var(--must,#e9a93a);padding-top:.06em}
+.kla-sign b{flex:none;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font:800 min(.082em,calc(var(--kst)*.7))/1 var(--disp,sans-serif);
+ background:var(--must,#e9a93a);color:var(--kled)}
+/* the train that does not stop: soft-edged lights read as speed */
+.kla-fast .kla-win{background:linear-gradient(90deg,transparent,var(--klit) 34%,var(--klit) 66%,transparent);box-shadow:none;width:.29em;margin-left:-.02em}
+.kla-fast .kla-leaf::before{background:linear-gradient(90deg,transparent,var(--klit) 40%,var(--klit) 60%,transparent);box-shadow:none}
+.kla-fast .kla-sign{display:none}.kla-fast .kla-door{box-shadow:none}.kla-fast .kla-leaf{border:0}
+.kla-streak{position:absolute;left:0;height:3px;width:60%;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,transparent,var(--klit) 30%,var(--klit) 70%,transparent)}
+
+/* ---- platform, nearest the viewer ---- */
+.kla-plat{position:absolute;left:0;right:0;bottom:0;height:var(--kp);background:linear-gradient(var(--kdark),#000 190%);border-top:2px solid #000}
+.kla-edge{position:absolute;left:0;right:0;top:0;height:30%;min-height:12px;background-color:var(--must,#e9a93a);
+ background-image:radial-gradient(circle,#0005 0 2.2px,transparent 2.8px);background-size:14px 9px;border-bottom:2px solid #0008}
+.kla-spill{position:absolute;left:50%;top:0;height:100%;width:calc(var(--kh)*1.5);margin-left:calc(var(--kh)*-.75);opacity:0;pointer-events:none;
+ clip-path:polygon(29% 0,71% 0,100% 100%,0 100%);background:linear-gradient(var(--paper,#f3e6c8),transparent 120%)}
+
+/* ---- above the roof line: the arrivals board, then the wall lettering ---- */
+.kla-top{position:absolute;left:0;right:0;top:0;bottom:calc(var(--kp) + var(--kh) + 24px);display:flex;flex-direction:column;align-items:center}
+.kla-board{position:relative;flex:none;width:min(94%,780px);margin-top:calc(var(--kr)*.5);padding:calc(var(--kr)*.12) 0;background:var(--kled);
+ border:3px solid #2b313a;border-radius:5px;box-shadow:0 10px 26px #0009}
+.kla-board::before,.kla-board::after{content:"";position:absolute;bottom:100%;width:7px;height:calc(var(--kr)*.5 + 3px);background:#2b313a}
+.kla-board::before{left:13%}.kla-board::after{right:13%}
+.kla-row{position:relative;display:grid;height:var(--kr);perspective:520px}
+.kla-row+.kla-row{border-top:1px solid #ffffff17}
+.kla-face{grid-area:1/1;min-width:0;display:flex;align-items:center;gap:.55em;padding:0 .75em;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+ font:800 calc(var(--kr)*.56)/1 var(--disp,sans-serif);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--must,#e9a93a)}
+.kla-face .kla-b{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-size:.78em;letter-spacing:0;color:#fff}
+.kla-face .kla-d{flex:1;min-width:0;padding-top:.08em}
+.kla-face .kla-m{flex:none;color:var(--paper,#f3e6c8);padding-top:.08em}
+.kla-face.kla-msg{justify-content:center;letter-spacing:.16em;padding-top:.08em;color:var(--paper,#f3e6c8)}
+.kla-face.kla-msg.kla-hi{color:var(--must,#e9a93a)}
+
+.kla-zone{flex:1;min-height:0;width:100%;display:grid;place-items:center;padding:6px clamp(14px,3vw,40px) 0}
+.kla-zone>*{grid-area:1/1;min-width:0}
+/* beat 1: poster lettering on the wall */
+.kla-say{margin:0;max-width:16em;text-align:center;font:800 min(6vw,9.4vh)/.98 var(--disp,sans-serif);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance;
+ color:var(--paper,#f3e6c8);text-shadow:0 .04em 0 #0006}
+.kla-say span{display:inline-block}
+.kla-say .kla-hi{color:var(--must,#e9a93a)}
+/* the station name tablet */
+.kla-tab{display:grid;justify-items:center;align-items:center;max-width:100%;font-size:64px;padding:.16em .3em .14em;background:var(--kdark);
+ border:2px solid var(--paper,#f3e6c8);box-shadow:0 0 0 4px var(--kdark),0 0 0 9px var(--must,#e9a93a),0 0 0 12px var(--red,#c8452c)}
+.kla-tab>div{grid-area:1/1;display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
+.kla-k{margin:0 0 .35em;font:700 max(11px,.15em)/1 var(--disp,sans-serif);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;white-space:nowrap;color:var(--paper,#f3e6c8)}
+.kla-hname{margin:0;font:800 .6em/.95 var(--disp,sans-serif);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;color:var(--paper,#f3e6c8);padding-bottom:.1em}
+.kla-name{display:block;margin:0;overflow:hidden;white-space:nowrap;padding:.05em .06em .08em;font:800 1em/.9 var(--disp,sans-serif);letter-spacing:.01em;text-transform:uppercase;
+ color:var(--must,#e9a93a);text-shadow:.035em .04em 0 var(--red,#c8452c)}
+.kla-name span{display:inline-block}.kla-name .kla-sp{width:.24em}
+
+/* the light inside the car, which becomes the page */
+.kla-wash{position:absolute;inset:0;z-index:4;background:var(--paper,#f3e6c8);opacity:0;pointer-events:none}
+
+.kl-intro-a .kl-skip{position:absolute;z-index:5;right:clamp(12px,2.4vw,34px);bottom:clamp(10px,2vh,26px);margin:0;cursor:pointer;
+ background:var(--kdark);color:var(--paper,#f3e6c8);border:2px solid var(--paper,#f3e6c8);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.kl-intro-a .kl-skip:hover{background:var(--paper,#f3e6c8);color:var(--kdark)}
+.kl-intro-a .kl-skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* still version (reduced motion): the last frame before the doors open */
+.kl-intro-a.kl-static{cursor:default;-webkit-user-select:text;user-select:text}
+.kl-static .kla-face.kla-msg{letter-spacing:.05em;font-size:calc(var(--kr)*.5)}
+
+@media (max-width:699px){
+ .kla-say{font-size:min(11.2vw,6.4vh)}
+ .kla-face{font-size:calc(var(--kr)*.5);gap:.45em;padding:0 .55em;letter-spacing:.04em}
+ .kla-face.kla-msg{letter-spacing:.1em}
+ .kl-static .kla-face.kla-msg{letter-spacing:.01em;font-size:calc(var(--kr)*.43)}
+ .kla-wall{background-size:54px 36px}
+}
+.kla-ads i:nth-child(even)::before{left:68%;top:12%;width:30%}
+.kla-ads i:nth-child(even)::after{height:48%;clip-path:polygon(0 30%,22% 30%,22% 0,48% 0,48% 45%,72% 45%,72% 18%,100% 18%,100% 100%,0 100%)}
