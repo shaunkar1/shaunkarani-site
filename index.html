@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded',function(){new MutationObserver(fun
   <div id="detail" hidden></div>
  </div>
 </div>
-<nav class="go3" aria-label="More pages"><a href="campus.html">Campus Experience</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+<nav class="go3" aria-label="More pages"><a href="campus.html">Campus Involvements</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
 <section class="blk" id="sidetrips" style="display:none"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
 <section class="blk" id="luggage" style="display:none"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
 
@@ -67,7 +67,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var PO=function(st){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="'+esc(s.name)+', '+esc(KL.stopName(st))+': show on the map"><span class="pw grain">'+poster(st,1)+'</span><span class="cap"><span>'+esc(s.name)+'<small>'+esc(ROLE(st))+'</small><span class="trs">'+W.trains(st)+'</span></span></span></button>'};
  $('#wall').classList.add('split');
  $('#wall').innerHTML='<div class="grp sch"><h3 class="glab">School</h3>'+ORDER.slice(0,2).map(PO).join('')+'</div><div class="gbar" aria-hidden="true"></div><div class="grp"><h3 class="glab">Work, in order</h3><div class="wkg">'+ORDER.slice(2).map(PO).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Projects<small>Things I\u2019ve built</small></a><a href="campus.html">Campus<small>Clubs I\u2019ve led and joined</small></a><a href="contact.html">Postcard<small>Contact</small></a></nav></div></div>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="campus.html">Campus Involvements</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav></div></div>';
  $$('.po[data-st]').forEach(function(b){b.onclick=function(){select(b.dataset.st)}});
 
  /* luggage tags */
