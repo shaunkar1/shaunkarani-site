@@ -35,7 +35,7 @@
 <script>
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
-(['assets/content.js','assets/poster.js']);
+(['assets/content.js?v=2','assets/poster.js']);
 function start(){var esc=KL.esc,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},P=KL.projects(),n=P.length,cur=null;
  KL.foot();$('#hname').textContent=SITE.name;
  var open=P.filter(function(p){return p.open}).length;
@@ -58,7 +58,7 @@ function start(){var esc=KL.esc,$=function(s){return document.querySelector(s)},
  $('#bm').innerHTML=s+'</svg>';
 
  var NEWTXT='Track under construction. This platform is being kept for the next project, and there is nothing to announce yet.';
- $('#pcards').innerHTML=P.map(function(p,i){return '<article class="pc"><button class="po" data-id="'+p.id+'" aria-label="Open poster: '+esc(p.name)+'"><span class="pw grain">'+p.svg()+'</span></button><div><p class="lab k">Side trip '+(i+1)+' of '+n+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.text||NEWTXT)+'</p><em>'+esc(p.tag||'Opening soon')+'</em><button class="more" data-id="'+p.id+'">Read the small print</button></div></article>'}).join('');
+ $('#pcards').innerHTML=P.map(function(p,i){return '<article class="pc"><button class="po" data-id="'+p.id+'" aria-label="Open poster: '+esc(p.name)+'"><span class="pw grain">'+p.svg()+'</span></button><div><p class="lab k">Side trip '+(i+1)+' of '+n+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.text||NEWTXT)+'</p><em>'+esc(p.tag||'Opening soon')+'</em></div></article>'}).join('');
  function openP(id){var i=P.map(function(p){return p.id}).indexOf(id);if(i<0)return;var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];cur=id;
   $$('.bst').forEach(function(g){g.classList.toggle('on',g.dataset.id==id)});
   KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">Side trip '+(i+1)+' of '+n+' &middot; Projects branch</p><h2>'+esc(p.name)+'</h2><p class="tagline">'+esc(p.tag||'Opening soon')+'</p><p class="lead">'+esc(p.text||NEWTXT)+'</p>'+

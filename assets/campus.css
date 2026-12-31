@@ -130,3 +130,17 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .ctext li{margin:3px 0}.ctext li.tbd{opacity:.45;font-style:italic}
 @media(max-width:1300px){.cgrid.tx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cgrid.tx{grid-template-columns:minmax(0,1fr)}}
+
+/* the Campus line: one route down the side of each school, a stop per role */
+.cgrid.tx{grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding-left:46px;--ln:#e77500}
+#bronx-science .cgrid.tx{--ln:#00693e}
+.cgrid.tx::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:10px;border-radius:5px;background:var(--ln);transform-origin:top}
+.cgrid.tx.anim::before{transform:scaleY(0);transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+.cgrid.tx.anim.drawn::before{transform:none}
+.cgrid.tx .ctext{border-top:0;padding:0 0 30px;position:relative}
+.cgrid.tx .ctext:last-child{padding-bottom:0}
+.cgrid.tx .ctext::before{content:"";position:absolute;left:-46px;top:0;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid var(--navy)}
+.cgrid.tx .ctext::after{content:"";position:absolute;left:-16px;top:12px;width:10px;height:6px;background:var(--navy)}
+.cgrid.tx .ctext h3{font-size:25px;line-height:30px}
+.cgrid.tx.anim .ctext{opacity:0;transform:translateX(-34px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cgrid.tx.anim .ctext.in{opacity:1;transform:none}

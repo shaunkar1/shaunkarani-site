@@ -32,7 +32,7 @@ stops:[
  <div class="cards">
  <div><b>COMIDA</b><span>Helping people facing food insecurity find food near them.</span><em>Community</em></div>
  <div><b>KINVOICE</b><span>For people whose way of speaking is only understood by those closest to them. A caregiver records one short conversation and does a little labeling, and KinVoice turns that into something a teacher, doctor or new caregiver can understand.</span><em>Winner, Emory Hacks 2026</em></div>
- <div><b>RADAR</b><span>Road Assessment and Damage Analysis for Repairs. Computer vision that spots cracks and potholes from a phone on the dashboard, then a map that ranks Princeton's roads by the damage it found, so the town can fix them before someone on a bike gets hurt.</span><em>CEE 420, Princeton</em></div>
+ <div><b>RADAR</b><span>Road Assessment and Damage Analysis for Repairs: a computer vision system that detects cracks and potholes in dashboard phone video. It maps each detection to a road segment and ranks Princeton's roads by observed damage, giving the town a basis for prioritizing repairs. Built on a YOLO26 object detection model (Ultralytics) trained on the RDD2022 road damage dataset on Princeton's Adroit cluster, with detections located by GPS and matched to New Jersey's public road map.</span><em>CEE 420, Princeton</em></div>
  <div class="new"><b>NEW</b></div>
  </div>`},
 {mi:4.5,name:'Pier 84',sec:'Experience',
