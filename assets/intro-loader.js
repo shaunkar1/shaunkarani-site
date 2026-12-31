@@ -4,7 +4,7 @@
    When one option is chosen for good: set DEFAULT, delete the others and the chooser. */
 (function(){
 'use strict';
-var OPTS=[['a','Platform'],['b','The Map'],['c','The Ride'],['d','Signage'],['e','Map + real map'],['f','Map + train'],['g','Ride into map'],['h','F + skyline ride']],DEFAULT='a',DRAFT=false; /* DRAFT: play on every visit while options are being compared */
+var OPTS=[['a','Platform'],['b','The Map'],['c','The Ride'],['d','Signage'],['e','Map + real map'],['f','Map + train'],['g','Ride into map'],['h','F + skyline ride'],['j','Skyline into station']],DEFAULT='a',DRAFT=false; /* DRAFT: play on every visit while options are being compared */
 var q=new URLSearchParams(location.search),ids=OPTS.map(function(o){return o[0]});
 var forced=q.get('intro'),id=forced;
 try{if(ids.indexOf(id)<0)id=localStorage.getItem('kl-intro-variant')}catch(e){}
