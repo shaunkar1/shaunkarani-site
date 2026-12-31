@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/train.css"><link rel="stylesheet" href="assets/work.css"><link rel="stylesheet" href="assets/poster.css">
 </head>
 <body>
-<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#itinerary">Itinerary</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#writing">Writing</a></li><li><a href="index.html#postcard">Contact</a></li><li><a href="index.html#timetable">R&eacute;sum&eacute;</a></li></ul></nav>
+<nav class="bar" aria-label="Site"><a class="brand" href="index.html">The Karani Line</a><ul><li><a href="index.html" aria-current="page">The Line</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#campus">Campus</a></li><li><a href="index.html#postcard">Contact</a></li></ul></nav>
 <main>
 <div class="top">
  <div>
@@ -26,12 +26,10 @@
  </div>
 </div>
 <section class="blk" id="sidetrips"><div class="side"><div><p class="lab" style="color:var(--red);margin:0 0 6px">Change here for the branch line</p><h3>Side trips: <i>the projects.</i></h3><p id="sidelead"></p><a class="btn" href="projects.html">Ride the Projects branch &rarr;</a></div><div class="strip4" id="strip4"></div></div></section>
-<section class="blk" id="itinerary"><div class="rule"><h2><small>All eight engagements, in date order</small>The Itinerary</h2></div><ol class="itin" id="itin"></ol></section>
-<section class="blk" id="luggage"><div class="rule"><h2><small>Four tags, four more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
+<section class="blk" id="luggage"><div class="rule"><h2><small>Three tags, three more pages</small>Luggage Tags</h2></div><div class="ltags" id="ltags"></div></section>
 <section class="blk" id="postcard"><div class="rule"><h2><small>Contact</small>Send a Postcard</h2></div><div class="card" id="card"></div></section>
-<section class="blk" id="timetable"><div class="rule"><h2><small>R&eacute;sum&eacute;</small>The Timetable</h2></div><div class="sheet" id="sheet"></div></section>
 </main>
-<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="index.html#itinerary">Itinerary</a> &middot; <a href="index.html#postcard">Contact</a> &middot; <a href="index.html#timetable">R&eacute;sum&eacute;</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
+<footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
 <script>
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
@@ -48,20 +46,15 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
 
  /* wall */
  $('#wall').innerHTML=ORDER.map(function(st,i){var s=W.STN[st];return '<button class="po" data-st="'+st+'" aria-label="Open poster: '+esc(s.stop)+', '+esc(s.name)+'"><span class="pw grain">'+poster(st,1)+'</span><span class="cap">'+W.bul(s.ln)+'<span>'+esc(s.name)+'<small>'+esc(span(st))+'</small></span></span></button>'}).join('')+
-  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="#itinerary">Itinerary<small>All eight roles in date order</small></a><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="#luggage">Luggage tags<small>About, Campus, Writing</small></a><a href="#postcard">Postcard<small>Contact</small></a><a href="#timetable">Timetable<small>R&eacute;sum&eacute;</small></a></nav>';
+  '<nav class="office" aria-label="More of the site"><h3>Ticket office</h3><a href="projects.html">Side trips<small>The Projects branch</small></a><a href="#luggage">Luggage tags<small>About, Campus</small></a><a href="#postcard">Postcard<small>Contact</small></a></nav>';
  $$('.po').forEach(function(b){b.onclick=function(){openPoster(b.dataset.st)}});
 
- /* itinerary */
- $('#itin').innerHTML=W.ITEMS.map(function(x,i){var s=W.STN[x.st];return '<li style="--lc:'+W.LN[x.ln].c+'"><div class="wh"><small>Leg '+(i+1)+' of '+W.ITEMS.length+'</small>'+esc(x.when)+'</div><span class="dot"></span><div class="body"><h3>'+esc(x.org)+'</h3><p class="rl">'+esc(x.role)+'</p><p class="where">'+W.bul(x.ln)+esc(s.stop)+' '+W.trains(x.st)+'</p><p>'+esc(x.what)+'</p><p class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p></div>'+
-  '<button class="mini" data-st="'+x.st+'" aria-label="Open the '+esc(s.stop)+' poster"><span class="pw">'+poster(x.st,1)+'</span><small>See poster</small></button></li>'}).join('');
- $$('.mini').forEach(function(b){b.onclick=function(){openPoster(b.dataset.st)}});
-
  /* luggage tags */
- var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','#e9a93a'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','#8fc2b4'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','#ee9a7a'],['Writing','WRT','A note written every May about the year just finished.','#c9cf8e']];
+ var TAGS=[['About','ABT','Who is travelling: Shaun, CS and math at Princeton, from New York City.','#e9a93a'],['Projects','PRJ','Comida, KinVoice, RADAR, and one empty slot marked New.','#8fc2b4'],['Campus','CMP','Business Today, HackPrinceton and the rest of what he has run and joined.','#ee9a7a']];
  $('#ltags').innerHTML=TAGS.map(function(t){var prj=t[0]=='Projects',in_='<span class="code">'+t[1]+'</span><b>'+t[0]+'</b><span>'+t[2]+'</span><em>'+(prj?'Take the branch line':'Open the tag')+' &rarr;</em>';
   return '<div class="ltagw">'+(prj?'<a class="ltag" href="projects.html" style="--tc:'+t[3]+'">'+in_+'</a>':'<button class="ltag" data-sec="'+t[0]+'" style="--tc:'+t[3]+';width:100%">'+in_+'</button>')+'</div>'}).join('');
  $$('button.ltag').forEach(function(b){b.onclick=function(){openLeaf(b.dataset.sec)}});
- function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];cur=null;
+ function openLeaf(sec){var t=TAGS.filter(function(x){return x[0]==sec})[0];if(!t)return;cur=null;
   KL.show('<div class="leaf"><p class="lab k">Luggage tag &middot; '+t[1]+'</p><h2>'+sec+'</h2><div class="pg">'+page(sec)+'</div></div>',sec,'#'+sec.toLowerCase())}
 
  /* side trips */
@@ -72,15 +65,6 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
  var tmp=document.createElement('div');tmp.innerHTML=page('Contact');var links=tmp.querySelector('.links');links.remove();
  $('#card').innerHTML='<div class="msg">'+tmp.innerHTML+'<p class="sig">'+esc(SITE.name.split(' ')[0])+'</p></div><div class="addr"><div class="stamps"><div class="pmark"><span>Karani<br>Line<br>'+esc(SITE.place)+'</span></div><div class="stamp">'+poster('li',1)+'</div></div><p class="to" style="margin:0">Write back to</p>'+links.outerHTML+'</div>';
 
- /* timetable */
- (function(){var L=SITE.resume.split('\n'),out='',sec=null,rows=[];
-  function isT(r){return /\d{4}/.test(r)&&r.length<14}
-  function flush(){if(sec)out+='<section><h3>'+esc(sec)+'</h3>'+rows.map(function(r){return '<div class="tr"><b>'+esc(r.l)+'</b>'+(r.r&&isT(r.r)?'<span class="tm">'+esc(r.r)+'</span>':'')+(r.r&&!isT(r.r)?'<span class="ds">'+esc(r.r)+'</span>':'')+(r.d?'<i>'+esc(r.d)+'</i>':'')+'</div>'}).join('')+'</section>';rows=[]}
-  L.slice(2).forEach(function(ln){if(!ln.trim())return;var ind=ln.match(/^ */)[0].length,last=rows[rows.length-1];
-   if(ind==0){flush();sec=ln.trim()}else if(ind<4||!last){var p=ln.trim().split(/\s{2,}/);rows.push({l:p[0],r:p.slice(1).join(' '),d:''})}
-   else if(ind>=10&&last.r&&!isT(last.r))last.r+=' '+ln.trim();else last.d+=(last.d?' ':'')+ln.trim()});flush();
-  var h=L[1].split('|').map(function(x){return x.trim()});
-  $('#sheet').innerHTML='<header><h3>'+esc(L[0])+'</h3><p>'+esc(h[0])+'<br><a href="'+SITE.linkedin+'" target="_blank" rel="noopener">'+esc(h[1]||'')+'</a></p></header><div class="tt">'+out+'</div>'})();
 
  /* dialog */
  KL.onclose=function(){cur=null};
@@ -88,7 +72,7 @@ function start(){W=WORK;var esc=KL.esc,page=KL.page,PRJ=KL.projects();function p
   if(M.sel!=st)M.pick(st,'panel');
   var vis=a.map(function(x,k){return '<div class="visit"><p class="wh">'+(a.length>1?(k?'Return visit':'First visit')+' &middot; ':'')+esc(x.when)+'</p><h3>'+esc(x.org)+'</h3><p class="rl">'+esc(x.role)+'</p><p>'+esc(x.what)+'</p><p class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</p></div>'}).join('');
   KL.show('<div class="big"><span class="pw grain">'+poster(st)+'</span><div class="small"><p class="lab k">Destination '+(i+1)+' of '+n+' &middot; '+W.LN[s.ln].name+' line</p><h2>'+esc(s.name)+'</h2><p class="stop">'+W.bul(s.ln)+esc(s.stop)+' '+W.trains(st)+'</p>'+vis+
-   '<p class="terms">The small print: this poster is one of '+n+' on the Karani Line, a personal site and not a real railway. The picture is a generic scene, not a likeness of any building. '+(a.length>1?'One poster covers both summers here. ':'')+'Dates and details are as listed in the itinerary on the home page. No ticket required.</p>'+
+   '<p class="terms">The small print: this poster is one of '+n+' on the Karani Line, a personal site and not a real railway. The picture is a generic scene, not a likeness of any building. '+(a.length>1?'One poster covers both summers here. ':'')+'No ticket required.</p>'+
    '<div class="pn"><button data-go="'+pv+'">&larr; '+esc(W.STN[pv].name)+'</button><button data-go="'+nx+'">'+esc(W.STN[nx].name)+' &rarr;</button></div></div></div>','Poster: '+s.stop,'#'+st,{prev:function(){openPoster(pv)},next:function(){openPoster(nx)},go:openPoster})}
  function route(){var h=location.hash.slice(1);if(!h)return;if(h=='projects')return location.replace('projects.html');if(W.STN[h])return openPoster(h);var t=TAGS.filter(function(x){return x[0].toLowerCase()==h})[0];if(t)return openLeaf(t[0]);
   var el=document.getElementById(h);if(el){var r=document.documentElement.style;r.scrollBehavior='auto';el.scrollIntoView();r.scrollBehavior=''}}
