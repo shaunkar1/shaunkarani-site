@@ -228,6 +228,7 @@ var BUL={'private-equity':['Built partnerships with private equity firms.','Led 
  'advisory-board':[TBD],'big-sibs':[TBD],'national-honor-society':[TBD],
  'congressional-debate':['3\u00d7 national and 6\u00d7 regional finalist.','2\u00d7 Tournament of Champions qualifier.'],'research-program':[TBD]};
 
+var TOP={princeton:['claude-builder-club','hackprinceton','business-today'],'bronx-science':['cybersecurity-club','congressional-debate','math-bulletin']},ROLEFIX={'claude-builder-club':'President and Founder'};
 var LOGOS={'private-equity':'https://princeton-private-equity.github.io/logo.jpeg',
  'business-today':'https://images.squarespace-cdn.com/content/v1/5c871bd3840b16e2cb2b67ec/1552359707069-PTIEHARKP7K4IATETZHQ/business_today.png',
  'daily-princetonian':'https://dirgyzwl2hnqq.cloudfront.net/d838e2d2d4559874bae65af2456fbce0/dist/img/prince_logo_6-20-2020.svg'};
@@ -236,8 +237,9 @@ window.campusStart=function(){
  var COLS=[['princeton','Princeton',ROLES],['bronx-science','Bronx Science',HS]],P=ROLES.concat(HS),n=P.length;
  COLS.forEach(function(c){c[2].forEach(function(p){p.sch=c[1];p.svg=function(big){return KL.draw(p.d,big?'Poster: '+p.org+', '+p.role:'')}})});
  [].forEach.call(document.querySelectorAll('.fine'),function(e){e.textContent='A personal site. The posters are generic scenes, not the organizations\u2019 own artwork.'});
- $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2><div class="cgrid'+(TEXTMODE?' tx':'')+'">'+c[2].map(function(p){
-   if(TEXTMODE)return '<article class="crow ctext" id="'+p.id+'"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p><ul>'+(BUL[p.id]||[TBD]).map(function(b){return '<li'+(b==TBD?' class="tbd"':'')+'>'+esc(b)+'</li>'}).join('')+'</ul></article>';
+ $('#ccols').innerHTML=COLS.map(function(c){return '<section class="ccol" id="'+c[0]+'"><h2>'+(c[0]=='princeton'?'<span style="color:#e77500">Princeton</span>':'<span style="color:#00693e">Bronx</span> <span style="color:#c99700">Science</span>')+'</h2><div class="cgrid'+(TEXTMODE?' tx':'')+'">'+(TEXTMODE?(function(){var T=TOP[c[0]]||[],L=c[2],top=T.map(function(id){return L.filter(function(p){return p.id==id})[0]}).filter(Boolean),rest=L.filter(function(p){return T.indexOf(p.id)<0});
+   return top.map(function(p,i){return '<article class="crow ctext ctop" id="'+p.id+'" data-n="'+(i+1)+'"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(ROLEFIX[p.id]||p.role)+'</p><ul>'+(BUL[p.id]||[TBD]).map(function(b){return '<li'+(b==TBD?' class="tbd"':'')+'>'+esc(b)+'</li>'}).join('')+'</ul></article>'}).join('')+
+    (rest.length?'<p class="cmore">Other things I\u2019ve been a part of</p>':'')+rest.map(function(p){return '<article class="crow ctext cmini" id="'+p.id+'"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p></article>'}).join('')})():'')+(TEXTMODE?[]:c[2]).map(function(p){
    return '<article class="crow"><button class="cmini" data-id="'+p.id+'" aria-label="'+esc(p.org)+': open the poster">'+(LOGOMODE?(LOGOS[p.id]?'<span class="lg"><img src="'+LOGOS[p.id]+'" alt="" referrerpolicy="no-referrer"></span>':'<span class="lg none"><b>'+esc(p.short||p.org)+'</b><i>no logo found</i></span>'):'<span class="pw grain">'+p.svg()+'</span>')+'</button><div class="body"><h3>'+esc(p.org)+'</h3><p class="rl">'+esc(p.role)+'</p>'+(p.mine?'<p>'+esc(p.mine)+'</p>':'')+'</div></article>'}).join('')+'</div></section>'}).join('<div class="cbar" aria-hidden="true"></div>');
  function openP(id){var i=P.map(function(p){return p.id}).indexOf(id);if(i<0)return;var p=P[i],pv=P[(i+n-1)%n],nx=P[(i+1)%n];
   KL.show('<div class="big"><span class="pw grain">'+p.svg(1)+'</span><div class="small"><p class="lab k">'+esc(p.sch)+'</p><h2>'+esc(p.org)+'</h2><p class="tagline">'+esc(p.role)+'</p>'+

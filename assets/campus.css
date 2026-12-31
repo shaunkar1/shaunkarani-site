@@ -144,3 +144,12 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .cgrid.tx .ctext h3{font-size:25px;line-height:30px}
 .cgrid.tx.anim .ctext{opacity:0;transform:translateX(-34px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .cgrid.tx.anim .ctext.in{opacity:1;transform:none}
+
+/* top three, then a plain list of the rest */
+.cgrid.tx .ctop::before{content:attr(data-n);width:34px;height:34px;left:-48px;top:-2px;display:grid;place-items:center;font:900 17px/1 var(--disp);color:var(--navy)}
+.cgrid.tx .cmore{font:800 12.5px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:26px 0 18px}
+.cgrid.tx .cmini{padding:0 0 14px;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
+.cgrid.tx .cmini::before{width:18px;height:18px;left:-40px;top:4px;border-width:4px}
+.cgrid.tx .cmini::after{display:none}
+.cgrid.tx .cmini h3{font-size:19px;line-height:26px}
+.cgrid.tx .cmini .rl{margin:0;font-size:15.5px}
