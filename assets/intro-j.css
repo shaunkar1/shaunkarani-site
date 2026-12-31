@@ -1,0 +1,141 @@
+/* The Karani Line: welcome animation, option J "Skyline into station" (pairs with intro-j.js).
+   intro-j.js puts kl-intro-on on <html> while the overlay is up and the page behind must not scroll. */
+html.kl-intro-on,html.kl-intro-on body{overflow:hidden}
+
+.kl-intro.kl-j{position:fixed;inset:0;z-index:2147483000;margin:0;overflow:hidden;color:var(--navy,#1b2a41);outline:none;cursor:pointer;--klj-f:60px;
+ font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.kl-j *{box-sizing:border-box}
+.kl-j.kl-leaving{pointer-events:none}
+
+/* ---- the old world: the map sheet ---- */
+.klj-old{position:absolute;inset:0;z-index:1}
+.klj-bg{position:absolute;inset:0;overflow:hidden;background:var(--paper,#f3e6c8)}
+.klj-bg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.34;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.klj-tangle{position:absolute;inset:0;width:100%;height:100%;display:block}
+.klj-tangle .klj-ln,.klj-tangle .klj-case{fill:none;stroke-linejoin:round}
+.klj-tangle .klj-case{stroke:var(--paper,#f3e6c8)}
+.klj-dot{fill:#fff;stroke:var(--navy,#1b2a41);transform-box:fill-box;transform-origin:50% 50%}
+.klj-bul text{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800}
+.klj-tangle .klj-bul circle{stroke:var(--paper,#f3e6c8);stroke-width:2.5}
+.klj-pop{transform-box:fill-box;transform-origin:50% 50%}
+
+/* beat 1: the legend card */
+.klj-card{position:absolute;left:50%;top:47%;z-index:2;width:min(calc(100% - 36px),clamp(300px,58vw,860px));transform:translate(-50%,-50%);
+ background:var(--paper,#f3e6c8);border:3px solid var(--navy,#1b2a41);box-shadow:7px 8px 0 var(--navy,#1b2a41);text-align:center;pointer-events:none}
+.klj-stripe{display:flex;height:clamp(8px,1.2vh,12px);border-bottom:3px solid var(--navy,#1b2a41)}
+.klj-stripe i{flex:1}
+.klj-say1{margin:0;padding:clamp(20px,3.4vw,48px) clamp(16px,3.2vw,48px) clamp(22px,3.6vw,50px);
+ font:800 clamp(31px,5vw,76px)/.98 var(--disp,sans-serif);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.kl-j p span{display:inline-block}
+.kl-j .klj-hi{color:var(--red,#c8452c)}
+
+/* beats 2 and 3: home, and the sentences under it */
+.klj-mid{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:16px 16px 5vh;text-align:center;pointer-events:none}
+.klj-home{display:block;overflow:visible;max-width:100%;height:auto;flex:none}
+.klj-hlab{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow",sans-serif);font-weight:800;text-transform:uppercase;font-size:3px;letter-spacing:.07em;fill:var(--navy,#1b2a41)}
+.klj-star{fill:var(--red,#c8452c);stroke:var(--paper,#f3e6c8);stroke-width:.9;stroke-linejoin:round;paint-order:stroke;transform-box:fill-box;transform-origin:50% 55%}
+.klj-rip{fill:none;stroke:var(--red,#c8452c);stroke-width:.7;transform-box:fill-box;transform-origin:50% 50%}
+.klj-home .klj-bul circle{stroke:var(--paper,#f3e6c8);stroke-width:.35}
+.klj-txt{margin-top:calc(var(--klj-f)*.3);display:grid;align-items:start;justify-items:center;max-width:100%}
+.klj-txt>*{grid-area:1/1;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.klj-say{margin:0;max-width:11em;font:800 var(--klj-f)/.96 var(--disp,sans-serif);letter-spacing:.008em;text-transform:uppercase;text-wrap:balance;
+ text-shadow:0 0 .12em var(--paper,#f3e6c8),0 0 .3em var(--paper,#f3e6c8)}
+.klj-say3{font-size:calc(var(--klj-f)*1.2);max-width:9.5em}
+.klj-rule{width:clamp(56px,7vw,110px);height:6px;margin-top:calc(var(--klj-f)*.3);background:var(--red,#c8452c)}
+
+/* the gap the page leaves under the star for the train window */
+.klj-sp{position:relative;flex:none;height:0;max-width:100%}
+
+/* ---- the train window, and the ride outside it (option C's drawing). intro-j.js sizes this box: first the small window
+   under the star, then it grows to the car's window, its outer ring spreading into the wall of the car ---- */
+.klj-win{position:absolute;z-index:2;overflow:hidden;pointer-events:none;border:0 solid var(--paper,#f3e6c8);will-change:transform;
+ background:linear-gradient(var(--must,#e9a93a) 0 61%,var(--orange,#e2622b) 61% 100%) padding-box}
+.klj-scene{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform}
+.klj-ring{position:absolute;inset:0;display:block;box-shadow:inset 0 0 0 3px var(--navy,#1b2a41);pointer-events:none}
+.klj-flash{position:absolute;inset:0;background:var(--paper,#f3e6c8);opacity:0;pointer-events:none}
+.klj-mv{position:absolute;inset:-3px 0;overflow:hidden}
+.klj-sun{position:absolute;left:62%;top:27%;height:50%;aspect-ratio:1;border-radius:50%;background:var(--paper,#f3e6c8)}
+.klj-ly{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;display:block;overflow:hidden;will-change:transform}
+.klj-glint{position:absolute;top:-20%;bottom:-20%;left:9%;width:clamp(26px,5.5vw,84px);background:var(--paper,#f3e6c8);opacity:.13;transform:skewX(-24deg);
+ box-shadow:clamp(40px,8vw,120px) 0 0 calc(clamp(26px,5.5vw,84px) * -.3) var(--paper,#f3e6c8)}
+.klj-ly .klj-navy{fill:var(--navy,#1b2a41)}.klj-ly .klj-teal{fill:var(--teal,#1f5d63)}.klj-ly .klj-red{fill:var(--red,#c8452c)}.klj-ly .klj-must{fill:var(--must,#e9a93a)}
+.klj-ly .klj-cbl{fill:none;stroke:var(--teal,#1f5d63);stroke-width:1.5}.klj-ly .klj-su{fill:none;stroke:var(--teal,#1f5d63);stroke-width:.5}
+.klj-ly .klj-arch{fill:var(--must,#e9a93a)}
+.klj-ly .klj-truss{fill:none;stroke:var(--navy,#1b2a41);stroke-width:2.6;stroke-linejoin:round}
+.klj-sun{left:57%}
+.klj-ly .klj-paper{fill:var(--paper,#f3e6c8)}.klj-ly .klj-paper2{fill:var(--paper2,#e9d7ad)}
+.klj-ly .klj-line-must{fill:none;stroke:var(--must,#e9a93a);stroke-width:.8}
+.klj-ly .klj-edge{stroke:var(--paper,#f3e6c8);stroke-width:1.1}
+.klj-ly .klj-su2{fill:none;stroke:var(--navy,#1b2a41);stroke-width:.9}
+.klj-ly text{font-family:var(--disp,"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif);font-weight:800}
+.klj-ly .klj-tx{letter-spacing:.04em}.klj-ly .klj-fpaper{fill:var(--paper,#f3e6c8)}
+
+/* ---- inside the car (option C's): two identical copies, each clipped to its half, which slide apart as doors.
+   Everything is placed from these measurements, so the two door leaves and the view outside always agree ---- */
+.kl-intro.kl-j{
+ --klj-wall:var(--teal,#1f5d63);
+ --klj-m:max(clamp(12px,2.4vw,34px),calc(50% - 760px));
+ --klj-ct:clamp(10px,1.8vh,18px);
+ --klj-ch:clamp(124px,23vh,214px);
+ --klj-sh:30px;
+ --klj-bh:clamp(64px,14vh,132px);
+ --klj-wt:calc(var(--klj-ct) + var(--klj-ch) + var(--klj-sh) + 32px);
+ --klj-wb:calc(var(--klj-bh) + 16px);
+ --klj-r:clamp(22px,3.4vw,46px);
+ --klj-bw:clamp(7px,.9vw,12px)}
+.klj-leaf{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;color:var(--paper,#f3e6c8);will-change:transform}
+.klj-leaf.klj-l{clip-path:inset(0 calc(100% - var(--klj-h,50%)) 0 0)}
+.klj-leaf.klj-r{clip-path:inset(0 0 0 var(--klj-h,50%))}
+/* paper grain, same recipe as the posters */
+.klj-grain{position:absolute;inset:0;display:block;pointer-events:none;z-index:6;opacity:0;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the window: a hole whose far-spreading shadow is the wall of the car. Unseen until the growing window reaches it */
+.klj-hole{position:absolute;left:var(--klj-m);right:var(--klj-m);top:var(--klj-wt);bottom:var(--klj-wb);border-radius:var(--klj-r);opacity:0;
+ border:var(--klj-bw) solid var(--paper,#f3e6c8);overflow:hidden;
+ box-shadow:inset 0 0 0 3px var(--navy,#1b2a41),0 0 0 3px var(--navy,#1b2a41),0 0 0 300vmax var(--klj-wall)}
+
+/* the car card: a destination sign */
+.klj-ccard{position:absolute;z-index:2;left:var(--klj-m);right:var(--klj-m);top:var(--klj-ct);height:var(--klj-ch);overflow:hidden;
+ background:var(--navy,#1b2a41);border:3px solid var(--paper,#f3e6c8);box-shadow:0 0 0 3px var(--navy,#1b2a41)}
+.klj-face{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:6px clamp(12px,3vw,48px);font:800 clamp(34px,5.1vw,74px)/.98 var(--disp,sans-serif);letter-spacing:.008em;text-transform:uppercase;text-wrap:balance;
+ will-change:transform}
+.klj-face em{font-style:normal;color:var(--must,#e9a93a)}
+.klj-big{margin:0;font:inherit;text-wrap:balance}
+.klj-sub{margin:clamp(6px,1.2vh,12px) 0 0;font:italic 400 clamp(14.5px,1.5vw,21px)/1.3 var(--serif,Georgia,"Times New Roman",serif);letter-spacing:0;text-transform:none;text-wrap:balance}
+.klj-pre{display:none;margin:0 0 8px;font:400 clamp(13.5px,1.3vw,18px)/1.35 var(--serif,Georgia,"Times New Roman",serif);letter-spacing:0;text-transform:none;max-width:40em;text-wrap:balance}
+
+/* overhead strip map */
+.klj-cstrip{position:absolute;z-index:2;left:var(--klj-m);right:var(--klj-m);top:calc(var(--klj-ct) + var(--klj-ch) + 14px);height:var(--klj-sh);
+ display:flex;align-items:center;justify-content:space-between;padding:0 clamp(8px,2vw,30px)}
+.klj-cstrip::before,.klj-fill{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--navy,#1b2a41)}
+.klj-fill{background:var(--must,#e9a93a);transform-origin:0 50%;height:2px;margin-top:-1px}
+.klj-cstrip b{position:relative;flex:none;width:clamp(22px,2.3vw,30px);height:clamp(22px,2.3vw,30px);border-radius:50%;display:grid;place-items:center;
+ font:700 clamp(13px,1.35vw,17px)/1 Helvetica,Arial,sans-serif;color:#fff;box-shadow:0 0 0 2.5px var(--klj-wall)}
+.klj-cstrip b.klj-k{color:#111}
+
+/* seat backs along the bottom, and a pole */
+.klj-bench{position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--klj-bh);display:flex;justify-content:center;gap:clamp(5px,.8vw,12px);padding-top:10px;
+ background:linear-gradient(transparent 0 calc(100% - 14px),var(--navy,#1b2a41) 0)}
+.klj-bench i{flex:none;width:clamp(74px,9vw,128px);height:100%;border:3px solid var(--navy,#1b2a41);border-bottom:0;border-radius:clamp(14px,1.8vw,24px) clamp(14px,1.8vw,24px) 0 0;
+ background:linear-gradient(var(--must,#e9a93a) 0 calc(100% - 30px),var(--orange,#e2622b) 0 calc(100% - 14px),var(--navy,#1b2a41) 0);
+ box-shadow:inset 0 9px 0 -3px #fff3}
+.klj-pole{position:absolute;z-index:4;left:calc(var(--klj-m) + 7.2%);top:calc(var(--klj-ct) + var(--klj-ch) + 14px + var(--klj-sh) / 2);bottom:0;width:15px;
+ background:linear-gradient(90deg,var(--paper,#f3e6c8) 0 55%,var(--paper2,#e9d7ad) 0);border:3px solid var(--navy,#1b2a41);border-width:0 3px}
+@media (max-width:699px){.klj-pole{display:none}}
+@media (max-height:600px){.kl-intro.kl-j{--klj-ch:clamp(92px,23vh,124px)}.klj-face{font-size:clamp(22px,min(5.1vw,6.4vh),40px)}.klj-sub{font-size:13.5px;margin-top:3px}}
+
+.klj-skip{position:absolute;z-index:5;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.6vh,30px);margin:0;cursor:pointer;
+ background:var(--paper,#f3e6c8);color:var(--navy,#1b2a41);border:2px solid var(--navy,#1b2a41);border-radius:0;padding:10px 16px 9px;
+ font:700 13px/1 var(--disp,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.klj-skip:hover{background:var(--navy,#1b2a41);color:var(--paper,#f3e6c8)}
+.klj-skip:focus-visible{outline:3px solid #0b3fa8;outline-offset:3px}
+
+/* still version (reduced motion): the train already at the station, all three sentences on the card, a Close button */
+.kl-j.klj-static{cursor:default;-webkit-user-select:text;user-select:text;--klj-ch:clamp(170px,30vh,250px)}
+.klj-static .klj-pre{display:block}
+.klj-static .klj-face{font-size:clamp(28px,4.4vw,62px)}
+.klj-static .klj-leaf{will-change:auto}
