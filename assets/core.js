@@ -67,5 +67,5 @@ function pages(host,label){const want=['About','Projects','Campus','Writing','Co
   const open=(t,h)=>{d.querySelector('b').textContent=t;d.querySelector('.pg').innerHTML=h;d.showModal();d.querySelector('.pg').scrollTop=0};
   if(host){host.classList.add('pgnav');host.innerHTML=(label?`<small>${label}</small>`:'')+P.map((p,i)=>`<button data-i="${i}">${p.sec}</button>`).join('');host.querySelectorAll('button').forEach(b=>b.onclick=()=>open(P[b.dataset.i].sec,P[b.dataset.i].html))}
   return open}
-const FINE='A personal site, not an official transit map. Shapes: US Census Bureau and &copy; OpenStreetMap contributors.';
+const FINE='Shapes: US Census Bureau and &copy; OpenStreetMap contributors.';
 return {HOME,LN,STN,LINE,ITEMS,TC,map,bul,trains,roleHTML,at,pages,FINE,G}})();

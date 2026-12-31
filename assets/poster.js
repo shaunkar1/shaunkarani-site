@@ -174,6 +174,6 @@ function dialog(){if(D)return D;D=document.createElement('dialog');D.id='dlg';D.
  D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(b&&nav)nav.go(b.dataset.go)});return D}
 /* show(html,label,hash,n): n = {prev,next,go} for poster paging, or null */
 function show(html,label,hash,n){dialog();body.innerHTML=html;D.setAttribute('aria-label',label);nav=n||null;if(!D.open)D.showModal();D.scrollTop=0;if(hash)history.replaceState(null,'',hash)}
-var FINE='A personal site, not an official transit map. Shapes: US Census Bureau and &copy; OpenStreetMap contributors.';
+var FINE='Shapes: US Census Bureau and &copy; OpenStreetMap contributors.';
 function foot(){[].forEach.call(document.querySelectorAll('.fine'),function(e){e.innerHTML=FINE})}
 return {esc:esc,draw:draw,station:station,stopName:stopName,page:page,projects:projects,show:show,foot:foot,FINE:FINE,set onclose(f){onclose=f}}})();
