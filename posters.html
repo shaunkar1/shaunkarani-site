@@ -30,10 +30,10 @@
 <script>
 (function(L){var i=0;function load(k){if(i>=L.length)return start();var s=document.createElement('script');s.src=L[i][0]+(k?'?r='+k:'');
  s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<(L[i][1]?1:5))setTimeout(function(){load(k+1)},200);else{i++;load(0)}};document.head.appendChild(s)}load(0)})
-([['assets/content.js'],['assets/map.js'],['assets/geo.js'],['assets/core.js'],['assets/poster.js'],['assets/alt-ffm.js',1],['assets/alt-bx.js',1],['assets/alt-pr.js',1],['assets/alt-bal.js',1]]);
+([['assets/content.js'],['assets/map.js'],['assets/geo.js'],['assets/core.js'],['assets/poster.js?v=4'],['assets/alt-ffm.js',1],['assets/alt-bx.js',1],['assets/alt-pr.js',1],['assets/alt-bal.js',1]]);
 function start(){var A=window.KLALT||{},esc=KL.esc,ST=[['ffm','Flushing Mini Food Market, with the train behind'],['bx','Main building'],['pr','Nassau Hall'],['bal','767 Fifth Avenue']];
  document.getElementById('rows').innerHTML=ST.map(function(x){var st=x[0],s=WORK.STN[st],alts=A[st]||[];
-  var opts=[{id:'keep',name:'On the site now',note:'The current poster.',svg:KL.station(st,1)}].concat(alts.map(function(a){var d=Object.create(a.d);d.stop=KL.stopName(st);return {id:a.id,name:a.name,note:a.note,svg:KL.draw(d,'Poster option: '+s.name+', '+a.name)}}));
+  var opts=[{id:'keep',name:'Original',note:'The first poster.',svg:KL.station(st,1,1)}].concat(alts.map(function(a){var d=Object.create(a.d);d.stop=KL.stopName(st);return {id:a.id,name:a.name,note:a.note,svg:KL.draw(d,'Poster option: '+s.name+', '+a.name)}}));
   return '<section class="row"><h2>'+esc(s.name)+'<small>'+esc(x[1])+'</small></h2>'+(alts.length?'':'<p>New options for this station are still being drawn.</p>')+
    '<div class="opts">'+opts.map(function(o){return '<figure class="opt"><span class="pw grain">'+o.svg+'</span><figcaption><b><code>'+st+'-'+o.id+'</code>'+esc(o.name)+'</b>'+esc(o.note||'')+'</figcaption></figure>'}).join('')+'</div>'+
    '<div class="thumbs"><span class="t">At wall size:</span>'+opts.map(function(o){return '<span class="pw">'+o.svg.replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"')+'</span>'}).join('')+'</div></section>'}).join('');

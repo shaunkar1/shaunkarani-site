@@ -143,7 +143,10 @@ function draw(d,label){var off=d.top?148:0,ty=d.top?0:272,L=d.lines,t='';
  '<text x="150" y="'+(ty+(d.top?136:134))+'" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="2.2" fill="'+d.acc+'">'+esc(d.sub.toUpperCase())+'</text>')+
  '<rect x="5" y="5" width="290" height="410" fill="none" stroke="'+C+'" stroke-width="10"/></svg>'}
 function stopName(st){var s=WORK.STN[st];return s.stop==s.name?s.stop+' \u00b7 NJ Transit':s.stop}
-function station(st,big){var d=Object.create(ART[st]),s=WORK.STN[st];d.stop=stopName(st);return draw(d,big?'Travel poster: '+s.name+', '+d.stop:'')}
+/* PICK: station posters redrawn from the real buildings (assets/alt-*.js); '' keeps the original art */
+var PICK={ffm:'print',bx:'print',pr:'print',bal:'print'};
+function pick(st){var a=(window.KLALT||{})[st]||[],i;for(i=0;i<a.length;i++)if(a[i].id==PICK[st])return a[i].d;return ART[st]}
+function station(st,big,orig){var d=Object.create(orig?ART[st]:pick(st)),s=WORK.STN[st];d.stop=stopName(st);return draw(d,big?'Travel poster: '+s.name+', '+d.stop:'')}
 var RE=[['End of the path. ',''],['This site is that ride','This map is every stop since'],['lined up like boats at the pier','one after another'],['Dock the bike and say hello','Last stop. Step off and say hello'],['The long, shady stretch. ',''],['Notes from under the great gray bridge. ','']];
 function page(sec){var s=SITE.stops.filter(function(x){return x.sec==sec})[0];return RE.reduce(function(t,r){return t.split(r[0]).join(r[1])},s.html)}
 /* the four projects, read from SITE's Projects page */
