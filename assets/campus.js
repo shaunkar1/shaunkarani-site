@@ -217,14 +217,14 @@ var HS=[
 var LOGOMODE=/[?&]cards=logos/.test(location.search);
 var TEXTMODE=!/[?&]cards=(posters|logos)/.test(location.search),TBD='Impact to add';
 /* option C bullets: real lines where known, placeholders (TBD) for Shaun to fill in. Two bullets for the bigger roles. */
-var BUL={'private-equity':[TBD,TBD],'claude-builder-club':[TBD,TBD],
- 'business-today':['Ran the 50th International Conference: 150 student leaders and business executives over three days.',TBD],
- 'hackprinceton':['Raised over $80,000 from partners including Capital One, D. E. Shaw and Google Cloud Security.','Helped build New to Tech, a track for first-time hackers.'],
+var BUL={'private-equity':['Built partnerships with private equity firms.','Led sessions for Princeton students on recapitalizations, leveraged buyouts, deal structures and value creation.'],'claude-builder-club':[TBD,TBD],
+ 'business-today':['Helped lead the largest undergraduate business conference in North America, selecting 150 students from a pool of 10,000.','Directed marketing to over 1 million students; the team secured over $500,000 in funding.'],
+ 'hackprinceton':['Led a 500-person international hackathon: schedules, spaces and resources.','Raised over $100,000 from corporate sponsors, funding early-career and CodeForAll initiatives.'],
  'career-development':['Ran workshops on resumes, networking, and breaking into tech and finance.'],
  'bse-interactors':[TBD],'outdoor-action':[TBD],'tower-club':['Built and maintain the club\u2019s website and member tools.'],
  'daily-princetonian':[TBD],'u-store':[TBD],
  'league-of-presidents':[TBD,TBD],'math-bulletin':[TBD,TBD],'senate':[TBD,TBD],
- 'cybersecurity-club':['National Cybersecurity Scholarship Foundation Scholar, twice.','Top 5% of 50,000 in CyberStart.'],
+ 'cybersecurity-club':['Founded the school\u2019s largest programming club, with 50+ members.','Designed and taught sessions on cryptography and social engineering.','Top 5% of 50,000 in the CyberStart competition.'],
  'advisory-board':[TBD],'big-sibs':[TBD],'national-honor-society':[TBD],
  'congressional-debate':['3\u00d7 national and 6\u00d7 regional finalist.','2\u00d7 Tournament of Champions qualifier.'],'research-program':[TBD]};
 
