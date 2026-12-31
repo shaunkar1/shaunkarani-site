@@ -77,7 +77,7 @@ function print(){var SK='#a9d6cd',T='#1f5d63',RD='#c93a2b',D='#8f2a22',PU='#b933
  s+=pa('M189,31Q100,58 -5,44M189,41Q110,64 -5,56M189,31Q250,46 305,34M189,41Q250,54 305,46','none',' stroke="'+NV+'" stroke-width="1"');
  s+=rc(186.5,16,5.5,Y.gr+4,NV)+rc(171,29,36,3.6,NV)+rc(176,39,26,3.2,NV);
  s+=rc(98,208,14,22,T)+rc(96.5,206,17,4,NV);
- return s}
+ return s.replace(/<text[^>]*>[^<]*<\/text>/g,'')} /* awning lettering removed at Shaun's request */
 
 /* 2. architect's ink */
 function ink(){var K='#232a3d',PP='#efe5cf',RD='#d4503f',s='',i;
