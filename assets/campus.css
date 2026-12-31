@@ -100,3 +100,14 @@ noscript ol{max-width:900px;margin:20px auto;padding:0 40px}
 .cgrid .crow h3{font-size:21px}.cgrid .crow p{font-size:15px;line-height:1.45}.cgrid .crow .rl{margin:3px 0 6px}
 .cpage{max-width:1760px}
 @media(max-width:1300px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* calmer wall: poster with name and role underneath, three across; what he did opens on click */
+.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.cgrid .crow{display:block}
+.cgrid .crow .body{margin-top:10px}
+.cgrid .crow h3{font-size:19px;line-height:1.1}
+.cgrid .crow .rl{font-size:14.5px;margin:3px 0 0}
+.cgrid .crow .body p:not(.rl){display:none}
+.ccols{gap:0 48px}.ccol h2{margin-bottom:28px}
+@media(max-width:1300px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}}
+@media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
