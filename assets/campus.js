@@ -220,7 +220,7 @@ var TEXTMODE=!/[?&]cards=(posters|logos)/.test(location.search),TBD='Impact to a
 var BUL={'private-equity':['Built partnerships with private equity firms.','Led sessions for Princeton students on recapitalizations, leveraged buyouts, deal structures and value creation.'],'claude-builder-club':['Introduced over 1,000 students to AI and Claude, teaching them how to supercharge their workflows with it.','Hosted workshops on Claude Code, Agent Skills, MCP, artifacts, prompt engineering and multi-agent teams, plus sessions for other campus clubs.','Hosted a 100-person hackathon with $5,000 in prizes.'],
  'business-today':['Helped lead the largest undergraduate business conference in North America, selecting 150 students from a pool of 10,000.','Directed marketing to over 1 million students; the team secured over $500,000 in funding.'],
  'hackprinceton':['Led a 500-person international hackathon: schedules, spaces and resources.','Raised over $100,000 from corporate sponsors, funding early-career and CodeForAll initiatives.'],
- 'career-development':['Ran workshops on resumes, networking, and breaking into tech and finance.'],
+ 'career-development':['Hosted over 200 coffee chats for first- and second-year students, teaching them about internships, LinkedIn and networking.','Ran workshops on resumes, networking, and breaking into tech and finance.'],
  'bse-interactors':[TBD],'outdoor-action':[TBD],'tower-club':['Built and maintain the club\u2019s website and member tools.'],
  'daily-princetonian':[TBD],'u-store':[TBD],
  'league-of-presidents':[TBD,TBD],'math-bulletin':[TBD,TBD],'senate':[TBD,TBD],
