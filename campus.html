@@ -37,9 +37,9 @@
 </main>
 <footer class="end"><p><a href="index.html">The Line</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="campus.html">Campus</a> &middot; <a href="index.html#postcard">Contact</a></p><p>&copy; Shaun Karani</p><p class="fine"></p></footer>
 <script>
-(function(L){var i=0;function load(k){if(i>=L.length)return campusStart();var s=document.createElement('script');s.src=L[i]+(k?'?r='+k:'');
- s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<5)setTimeout(function(){load(k+1)},200)};document.head.appendChild(s)}load(0)})
-(['assets/poster.js','assets/campus.js']);
+(function(L){var i=0;function load(k){if(i>=L.length)return campusStart();var s=document.createElement('script');s.src=L[i]+(k?(L[i].indexOf('?')<0?'?':'&')+'r='+k:'');
+ s.onload=function(){i++;load(0)};s.onerror=function(){s.remove();if(k<(/chero/.test(L[i])?1:5))setTimeout(function(){load(k+1)},200);else{i++;load(0)}};document.head.appendChild(s)}load(0)})
+(['assets/poster.js?v=6','assets/chero-map.js','assets/chero-ring.js','assets/chero-board.js','assets/chero-strip.js','assets/campus.js?v=2']);
 </script>
 <script src="assets/palette.js?v=2" defer></script>
 </body></html>

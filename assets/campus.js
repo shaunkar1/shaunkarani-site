@@ -167,6 +167,13 @@ window.campusStart=function(){
    '<text class="cnm cink chalo" x="'+tx+'" y="'+(p.y-1)+'" text-anchor="'+an+'">'+esc(p.short.toUpperCase())+'</text>'+
    '<text class="csub cmut chalo" x="'+tx+'" y="'+(p.y+15)+'" text-anchor="'+an+'">'+esc(p.d.sub.toUpperCase())+'</text></g>'});
  $('#cm').innerHTML=s+'</svg>';
+ /* draft: alternative hero posters, chosen with ?hero=<id> (assets/chero-*.js) */
+ (function(){var C=window.CHERO||{},ids=['map','ring','board','strip'].filter(function(k){return C[k]}),q=new URLSearchParams(location.search).get('hero'),h=C[q];
+  if(h){var H=$('.chero');H.classList.add('chero-'+q);if(h.css){var st=document.createElement('style');st.textContent=h.css;document.head.appendChild(st)}
+   $('#cm').innerHTML=h.render(P);var t=h.title||{},h1=H.querySelector('header h1'),sp=H.querySelector('header p');
+   if(t.big)h1.innerHTML=(t.small?'<small>'+esc(t.small)+'</small>':'')+esc(t.big);if(t.sub&&sp)sp.textContent=t.sub}
+  if(ids.length){var b=document.createElement('div');b.style.cssText='position:fixed;left:8px;bottom:44px;z-index:50;background:#fff;border:1.5px solid #111;border-radius:99px;padding:5px 10px;font:700 12px Helvetica,Arial,sans-serif;display:flex;gap:8px;align-items:center';
+   b.innerHTML='Poster &middot; draft '+[['','Current']].concat(ids.map(function(k){return [k,C[k].name||k]})).map(function(x){return '<a href="campus.html'+(x[0]?'?hero='+x[0]:'')+'" style="color:#111;padding:2px 7px;border-radius:99px;text-decoration:none;border:1px solid #111;'+((q||'')==x[0]||(!h&&!x[0])?'background:#111;color:#fff':'')+'">'+esc(x[1])+'</a>'}).join('');document.body.appendChild(b)}})();
 
  /* ---- wall of ten ---- */
  $('#cwall').innerHTML=P.map(function(p){return '<button class="po" data-id="'+p.id+'" aria-label="Stop '+p.n+', '+esc(p.org)+': open the poster"><span class="pw grain">'+p.svg()+'</span><span class="cap"><span>'+esc(p.org)+'<small>'+esc(p.role)+'</small></span></span></button>'}).join('');
