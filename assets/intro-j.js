@@ -184,10 +184,8 @@ function car(par,side,hidden){
  var card=h('div','klj-ccard',null,lf),f3=h('div','klj-face',null,card);
  h('p','klj-pre','Growing up, I was fascinated by the subway system. New York has always been home.',f3);
  var big=h('p','klj-big',null,f3);big.appendChild(D.createTextNode('So I made '));h('em',null,'my own system.',big);
- var sub=h('p','klj-sub','Every station is a place I\u2019ve worked or studied.',f3);
  A(card,[{transform:'translateY(-135%)'},{transform:'translateY(0)'}],T.zoom+420,760,IN);
  A(f3,[{transform:'translateY(108%)'},{transform:'translateY(0)'}],T.b3,520,ROLL);
- A(sub,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],T.sub,480);
  /* overhead strip map */
  var sm=h('div','klj-cstrip',null,lf);sm.setAttribute('aria-hidden','true');var fill=h('i','klj-fill',null,sm);
  A(fill,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],T.win,T.stop-T.win,'linear');
